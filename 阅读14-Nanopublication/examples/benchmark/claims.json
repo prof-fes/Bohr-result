@@ -1,0 +1,302 @@
+{
+ "paper": "fixture_paper.md",
+ "claims": [
+  {
+   "id": "b01",
+   "section": "Abstract",
+   "block_id": "p1_b3",
+   "subject": "this work",
+   "subject_scope": "this_work",
+   "relation": [
+    "reports"
+   ],
+   "object": "SparseFormer",
+   "quote": "We propose SparseFormer, a sequence-to-sequence model that replaces dense self-attention",
+   "note": "a proposal claim; the object is the contribution, not a result"
+  },
+  {
+   "id": "b02",
+   "section": "Abstract",
+   "block_id": "p1_b3",
+   "subject": "SparseFormer",
+   "relation": [
+    "achieves"
+   ],
+   "object": "27.1 BLEU",
+   "object_value": "27.1",
+   "object_unit": "BLEU",
+   "qualifiers": {
+    "dataset": [
+     "WMT 2014"
+    ],
+    "metric": [
+     "BLEU"
+    ]
+   },
+   "quote": "SparseFormer achieves 27.1 BLEU on the WMT 2014 English-to-German translation task"
+  },
+  {
+   "id": "b03",
+   "section": "Abstract",
+   "block_id": "p1_b3",
+   "subject": "SparseFormer",
+   "relation": [
+    "improves",
+    "outperforms"
+   ],
+   "object": "the Transformer baseline",
+   "qualifiers": {
+    "quantity": [
+     "by 1.4 BLEU"
+    ],
+    "metric": [
+     "BLEU"
+    ]
+   },
+   "quote": "improving over the Transformer baseline by 1.4 BLEU"
+  },
+  {
+   "id": "b04",
+   "section": "Abstract",
+   "block_id": "p1_b3",
+   "subject": "The model",
+   "relation": [
+    "usesMethod",
+    "reduces"
+   ],
+   "object": "38% less memory",
+   "object_value": "38",
+   "quote": "The model uses 38% less memory than the Transformer at inference time"
+  },
+  {
+   "id": "b05",
+   "section": "Abstract",
+   "block_id": "p1_b3",
+   "subject": "the learned sparse pattern",
+   "relation": [
+    "generalizesTo"
+   ],
+   "object": "English-to-French translation",
+   "quote": "the learned sparse pattern transfers to English-to-French translation"
+  },
+  {
+   "id": "b06",
+   "section": "Introduction",
+   "block_id": "p1_b5",
+   "subject": "Self-attention",
+   "relation": [
+    "hasProperty"
+   ],
+   "object": "the standard building block of sequence models",
+   "quote": "Self-attention has become the standard building block of sequence models"
+  },
+  {
+   "id": "b07",
+   "section": "Introduction",
+   "block_id": "p1_b5",
+   "subject": "Previous work",
+   "subject_scope": "prior_work",
+   "relation": [
+    "reports"
+   ],
+   "object": "attention weights can be pruned without large accuracy losses",
+   "quote": "Previous work has shown that attention weights can be pruned without large accuracy losses"
+  },
+  {
+   "id": "b08",
+   "section": "Introduction",
+   "block_id": "p1_b5",
+   "subject": "Smith et al. (2020)",
+   "subject_scope": "prior_work",
+   "relation": [
+    "reduces"
+   ],
+   "object": "training time",
+   "qualifiers": {
+    "quantity": [
+     "by 20%"
+    ]
+   },
+   "quote": "Smith et al. (2020) show that sparse attention reduces training time by 20% on machine translation"
+  },
+  {
+   "id": "b09",
+   "section": "Method",
+   "block_id": "p1_b7",
+   "subject": "SparseFormer",
+   "relation": [
+    "consistsOf"
+   ],
+   "object": "six encoder layers and six decoder layers",
+   "quote": "SparseFormer consists of six encoder layers and six decoder layers"
+  },
+  {
+   "id": "b10",
+   "section": "Method",
+   "block_id": "p1_b7",
+   "subject": "Each layer",
+   "relation": [
+    "usesMethod"
+   ],
+   "object": "a stride-2 sparse attention",
+   "qualifiers": {
+    "setting": [
+     "a local window of 32 tokens"
+    ]
+   },
+   "quote": "Each layer uses a stride-2 sparse attention that attends to every second position and to a local window of 32 tokens"
+  },
+  {
+   "id": "b11",
+   "section": "Method",
+   "block_id": "p1_b7",
+   "subject": "this work",
+   "subject_scope": "this_work",
+   "relation": [
+    "usesMethod"
+   ],
+   "object": "the Adam optimizer",
+   "qualifiers": {
+    "setting": [
+     "learning rate of 0.0007"
+    ]
+   },
+   "quote": "We train the model with the Adam optimizer and a learning rate of 0.0007"
+  },
+  {
+   "id": "b12",
+   "section": "Method",
+   "block_id": "p1_b7",
+   "subject": "The model",
+   "relation": [
+    "usesData"
+   ],
+   "object": "the WMT 2014 English-German dataset",
+   "quote": "The model is trained on the WMT 2014 English-German dataset"
+  },
+  {
+   "id": "b13",
+   "section": "Method",
+   "block_id": "p1_b7",
+   "subject": "the WMT 2014 English-German dataset",
+   "relation": [
+    "consistsOf"
+   ],
+   "object": "about 4.5 million sentence pairs",
+   "qualifiers": {
+    "quantity": [
+     "about 4.5 million sentence pairs"
+    ]
+   },
+   "quote": "which contains about 4.5 million sentence pairs"
+  },
+  {
+   "id": "b14",
+   "section": "Method",
+   "block_id": "p1_b7",
+   "subject": "the sparse pattern",
+   "relation": [
+    "undergoes",
+    "usesMethod",
+    "hasProperty"
+   ],
+   "object": "a straight-through estimator",
+   "quote": "The sparse pattern is learned with a straight-through estimator"
+  },
+  {
+   "id": "b15",
+   "section": "Results",
+   "block_id": "p1_b9",
+   "subject": "SparseFormer",
+   "relation": [
+    "achieves"
+   ],
+   "object": "27.1 BLEU",
+   "object_value": "27.1",
+   "object_unit": "BLEU",
+   "qualifiers": {
+    "dataset": [
+     "WMT 2014"
+    ],
+    "metric": [
+     "BLEU"
+    ]
+   },
+   "quote": "SparseFormer achieves 27.1 BLEU and the Transformer baseline achieves 25.7 BLEU"
+  },
+  {
+   "id": "b16",
+   "section": "Results",
+   "block_id": "p1_b9",
+   "subject": "The model",
+   "relation": [
+    "achieves"
+   ],
+   "object": "24.9 BLEU",
+   "object_value": "24.9",
+   "object_unit": "BLEU",
+   "qualifiers": {
+    "dataset": [
+     "English-to-French"
+    ],
+    "metric": [
+     "BLEU"
+    ]
+   },
+   "quote": "The model achieves 24.9 BLEU on English-to-French translation"
+  },
+  {
+   "id": "b17",
+   "section": "Results",
+   "block_id": "p1_b9",
+   "subject": "Inference memory",
+   "relation": [
+    "reduces"
+   ],
+   "object": "38%",
+   "object_value": "38",
+   "quote": "Inference memory is reduced by 38% relative to the Transformer"
+  },
+  {
+   "id": "b18",
+   "section": "Results",
+   "block_id": "p1_b9",
+   "subject": "removing the local window",
+   "relation": [
+    "reduces"
+   ],
+   "object": "BLEU by 2.3 points",
+   "qualifiers": {
+    "quantity": [
+     "by 2.3 points"
+    ]
+   },
+   "quote": "removing the local window lowers BLEU by 2.3 points"
+  },
+  {
+   "id": "b19",
+   "section": "Discussion",
+   "block_id": "p1_b11",
+   "subject": "the sparse pattern",
+   "relation": [
+    "undergoes",
+    "hasProperty"
+   ],
+   "object": "the first 5000 training steps",
+   "quote": "The sparse pattern is learned within the first 5000 training steps"
+  },
+  {
+   "id": "b20",
+   "section": "Discussion",
+   "block_id": "p1_b11",
+   "subject": "SparseFormer",
+   "relation": [
+    "failsOn",
+    "generalizesTo"
+   ],
+   "polarity": -1,
+   "object": "constituency parsing",
+   "quote": "SparseFormer does not generalize to constituency parsing"
+  }
+ ]
+}

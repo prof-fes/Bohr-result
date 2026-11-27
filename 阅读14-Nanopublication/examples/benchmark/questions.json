@@ -1,0 +1,69 @@
+{
+  "paper": "fixture_paper.md",
+  "questions": [
+    {
+      "id": "Q1",
+      "kind": "value",
+      "question": "What BLEU score does SparseFormer achieve on WMT 2014 English-to-German?",
+      "answer_must_contain": [
+        "27.1"
+      ],
+      "expected_block_ids": [
+        "p1_b3",
+        "p1_b9"
+      ],
+      "expected_status": "answered"
+    },
+    {
+      "id": "Q2",
+      "kind": "value",
+      "question": "How much does SparseFormer improve over the Transformer baseline?",
+      "answer_must_contain": [
+        "1.4"
+      ],
+      "expected_block_ids": [
+        "p1_b3",
+        "p1_b9"
+      ],
+      "expected_status": "answered"
+    },
+    {
+      "id": "Q3",
+      "kind": "value",
+      "question": "How much memory does the model save?",
+      "answer_must_contain": [
+        "38"
+      ],
+      "expected_block_ids": [
+        "p1_b3",
+        "p1_b9"
+      ],
+      "expected_status": "answered"
+    },
+    {
+      "id": "Q4",
+      "kind": "yes_no",
+      "question": "Does SparseFormer generalize to constituency parsing?",
+      "answer_must_contain": [
+        "does not generalize"
+      ],
+      "expected_block_ids": [
+        "p1_b11"
+      ],
+      "expected_status": "answered"
+    },
+    {
+      "id": "Q5",
+      "kind": "general",
+      "question": "What optimizer and learning rate are used?",
+      "answer_must_contain": [
+        "Adam",
+        "0.0007"
+      ],
+      "expected_block_ids": [
+        "p1_b7"
+      ],
+      "expected_status": "answered"
+    }
+  ]
+}

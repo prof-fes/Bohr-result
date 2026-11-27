@@ -1,0 +1,12 @@
+﻿{
+  "case_id": "example-minimal-001",
+  "inputs": ["../benchmark/fixture_paper.md"],
+  "output_contract": {
+    "fields": ["claims", "nanopublications", "evidence", "answers", "source"]
+  },
+  "questions": [
+    "What BLEU score does SparseFormer achieve on WMT 2014 English-to-German?",
+    "How much memory does the model save?",
+    "Does the model generalize to constituency parsing?"
+  ]
+}
