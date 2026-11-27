@@ -1,0 +1,1047 @@
+{
+  "case_id": "example-minimal",
+  "skill": {
+    "name": "citefix",
+    "version": "1.0.0",
+    "description": "citation and reference management with an auditable numbering, deduplication and verification trail"
+  },
+  "status": "ok",
+  "status_reasons": [],
+  "summary": {
+    "records": 4,
+    "cited_records": 3,
+    "markers": 4,
+    "markers_rewritten": 3,
+    "markers_unresolved": 0,
+    "entries_in_final_list": 3,
+    "style": "gbt7714-2015",
+    "duplicates_merged": 3,
+    "placement_findings": 1,
+    "verification_passed": true,
+    "status": "ok"
+  },
+  "input": {
+    "path": "D:\\coding\\玻尔挑战赛\\challenges\\product-arena-03-429cc14d\\submission\\examples\\minimal",
+    "case_file": {
+      "case_id": "example-minimal",
+      "manuscript": "manuscript.md",
+      "bibliography": "library.bib",
+      "citation_style": "GB/T 7714-2015",
+      "task": "The citation numbers no longer match the reference list: one reference was inserted, one was deleted and two entries describe the same paper. Renumber the in-text citations in order of first appearance, merge the duplicates, and render the list in GB/T 7714-2015.",
+      "output_contract": {
+        "fields": [
+          "manuscript",
+          "reference_list",
+          "duplicate_report",
+          "verification"
+        ]
+      }
+    },
+    "task_chars": 263,
+    "manuscript": "D:\\coding\\玻尔挑战赛\\challenges\\product-arena-03-429cc14d\\submission\\examples\\minimal\\manuscript.md",
+    "manuscript_format": "md",
+    "manuscript_stats": {
+      "format": "md",
+      "chars": 1094,
+      "blocks": 11,
+      "headings": 4,
+      "paragraphs": 4,
+      "sentences": 12,
+      "markers": 4,
+      "reference_entries": 3,
+      "sections": [
+        "Retrofitting retrieval into a compact summariser",
+        "Retrofitting retrieval into a compact summariser > 1 Introduction",
+        "Retrofitting retrieval into a compact summariser > 2 Method",
+        "Retrofitting retrieval into a compact summariser > References"
+      ],
+      "pages": 0
+    },
+    "libraries": [
+      "D:\\coding\\玻尔挑战赛\\challenges\\product-arena-03-429cc14d\\submission\\examples\\minimal\\library.bib"
+    ],
+    "library_formats": [
+      {
+        "file": "library.bib",
+        "format": "bibtex",
+        "records": 5
+      }
+    ],
+    "records_read": 4,
+    "list_entries_parsed": 3,
+    "list_detected_style": "gbt",
+    "other_files": [],
+    "notes": [
+      "manuscript reference list: 3 entries, detected style gbt (bracket numbering)",
+      "case file: case.json"
+    ],
+    "warnings": []
+  },
+  "deliverable": {
+    "manuscript": "manuscript.md",
+    "reference_list": "references.txt",
+    "reference_list_markdown": "references.md",
+    "cleaned_library": "library_cleaned.bib",
+    "editable": true,
+    "format": "md"
+  },
+  "manuscript_fixed": "# Retrofitting retrieval into a compact summariser\n\n## 1 Introduction\n\nSparse attention reduces the quadratic cost of self-attention over long inputs [1].\nRetrieval-augmented generation instead lets a language model condition on documents\nfetched at inference time [2]. Both families are now standard\nbuilding blocks in summarisation systems [2,3].\n\nReported systems cut attention memory by 37% while keeping 96% of their accuracy.\n\nOur own pipeline keeps the encoder frozen and trains only the retrieval scorer,\nwhich lowers measured latency by 11%.\n\n## 2 Method\n\nWe reuse the residual formulation without modification [3].\n\n## References\n\n[1] VASWANI A, SHAZEER N, PARMAR N, et al. Attention is All you Need[C]//Advances in Neural Information Processing Systems. 2017: 5998-6008.\n[2] LEWIS P, PEREZ E, PIKTUS A, et al. Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks[C]//Advances in Neural Information Processing Systems. Curran Associates, 2020: 9459-9474.\n[3] HE K, ZHANG X, REN S, et al. Deep Residual Learning for Image Recognition[C]//2016 IEEE Conference on Computer Vision and Pattern Recognition (CVPR). IEEE, 2016: 770-778. DOI:10.1109/cvpr.2016.90.\n",
+  "reference_list": [
+    "[1] VASWANI A, SHAZEER N, PARMAR N, et al. Attention is All you Need[C]//Advances in Neural Information Processing Systems. 2017: 5998-6008.",
+    "[2] LEWIS P, PEREZ E, PIKTUS A, et al. Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks[C]//Advances in Neural Information Processing Systems. Curran Associates, 2020: 9459-9474.",
+    "[3] HE K, ZHANG X, REN S, et al. Deep Residual Learning for Image Recognition[C]//2016 IEEE Conference on Computer Vision and Pattern Recognition (CVPR). IEEE, 2016: 770-778. DOI:10.1109/cvpr.2016.90."
+  ],
+  "reference_list_text": "[1] VASWANI A, SHAZEER N, PARMAR N, et al. Attention is All you Need[C]//Advances in Neural Information Processing Systems. 2017: 5998-6008.\n[2] LEWIS P, PEREZ E, PIKTUS A, et al. Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks[C]//Advances in Neural Information Processing Systems. Curran Associates, 2020: 9459-9474.\n[3] HE K, ZHANG X, REN S, et al. Deep Residual Learning for Image Recognition[C]//2016 IEEE Conference on Computer Vision and Pattern Recognition (CVPR). IEEE, 2016: 770-778. DOI:10.1109/cvpr.2016.90.",
+  "target_style": {
+    "id": "gbt7714-2015",
+    "label": "GB/T 7714-2015 (顺序编码制, numeric)",
+    "kind": "numeric",
+    "sort": "citation",
+    "max_authors": 3,
+    "pages_dash": "hyphen",
+    "intext_example": "[1]",
+    "style_source": "case.json field (GB/T 7714-2015)",
+    "style_candidates": [
+      "gbt7714-2015"
+    ],
+    "supported": [
+      "acs",
+      "apa7",
+      "gbt7714-2015",
+      "gbt7714-2015-author",
+      "harvard",
+      "ieee",
+      "nature",
+      "vancouver"
+    ]
+  },
+  "citation_map": [
+    {
+      "marker_id": "M0001",
+      "raw": "[2]",
+      "rewritten": "[1]",
+      "kind": "numeric",
+      "block_id": "b003",
+      "sentence_id": 0,
+      "section": "Retrofitting retrieval into a compact summariser > 1 Introduction",
+      "source_start": 79,
+      "source_end": 82,
+      "numbers_before": [
+        2
+      ],
+      "numbers_after": [
+        1
+      ],
+      "records": [
+        {
+          "rid": "R003",
+          "title": "Attention is All you Need",
+          "year": "2017",
+          "doi": null
+        }
+      ],
+      "evidence_sentence": "Sparse attention reduces the quadratic cost of self-attention over long inputs [2].",
+      "status": "resolved"
+    },
+    {
+      "marker_id": "M0002",
+      "raw": "(Lewis et al., 2020)",
+      "rewritten": "[2]",
+      "kind": "author_year",
+      "block_id": "b003",
+      "sentence_id": 1,
+      "section": "Retrofitting retrieval into a compact summariser > 1 Introduction",
+      "source_start": 194,
+      "source_end": 214,
+      "numbers_before": [],
+      "numbers_after": [
+        2
+      ],
+      "records": [
+        {
+          "rid": "R001",
+          "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+          "year": "2020",
+          "doi": null
+        }
+      ],
+      "evidence_sentence": "Retrieval-augmented generation instead lets a language model condition on documents fetched at inference time (Lewis et al., 2020).",
+      "status": "resolved"
+    },
+    {
+      "marker_id": "M0003",
+      "raw": "[1, 3]",
+      "rewritten": "[2,3]",
+      "kind": "numeric",
+      "block_id": "b003",
+      "sentence_id": 2,
+      "section": "Retrofitting retrieval into a compact summariser > 1 Introduction",
+      "source_start": 288,
+      "source_end": 294,
+      "numbers_before": [
+        1,
+        3
+      ],
+      "numbers_after": [
+        2,
+        3
+      ],
+      "records": [
+        {
+          "rid": "R001",
+          "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+          "year": "2020",
+          "doi": null
+        },
+        {
+          "rid": "R004",
+          "title": "Deep Residual Learning for Image Recognition",
+          "year": "2016",
+          "doi": "10.1109/cvpr.2016.90"
+        }
+      ],
+      "evidence_sentence": "Both families are now standard building blocks in summarisation systems [1, 3].",
+      "status": "resolved"
+    },
+    {
+      "marker_id": "M0004",
+      "raw": "[3]",
+      "rewritten": "[3]",
+      "kind": "numeric",
+      "block_id": "b007",
+      "sentence_id": 0,
+      "section": "Retrofitting retrieval into a compact summariser > 2 Method",
+      "source_start": 55,
+      "source_end": 58,
+      "numbers_before": [
+        3
+      ],
+      "numbers_after": [
+        3
+      ],
+      "records": [
+        {
+          "rid": "R004",
+          "title": "Deep Residual Learning for Image Recognition",
+          "year": "2016",
+          "doi": "10.1109/cvpr.2016.90"
+        }
+      ],
+      "evidence_sentence": "We reuse the residual formulation without modification [3].",
+      "status": "resolved"
+    }
+  ],
+  "numbering": {
+    "order": "first_appearance",
+    "records": [
+      {
+        "rid": "R003",
+        "number": 1,
+        "title": "Attention is All you Need",
+        "year": "2017",
+        "doi": "",
+        "key": "vaswani2017attention",
+        "cited": true
+      },
+      {
+        "rid": "R001",
+        "number": 2,
+        "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+        "year": "2020",
+        "doi": "",
+        "key": "lewis2020rag",
+        "cited": true
+      },
+      {
+        "rid": "R004",
+        "number": 3,
+        "title": "Deep Residual Learning for Image Recognition",
+        "year": "2016",
+        "doi": "10.1109/cvpr.2016.90",
+        "key": "he2016resnet",
+        "cited": true
+      }
+    ],
+    "marker_changes": [
+      {
+        "block_id": "b003",
+        "sentence_id": 0,
+        "section": "Retrofitting retrieval into a compact summariser > 1 Introduction",
+        "kind": "numeric",
+        "before": "[2]",
+        "after": "[1]",
+        "old_numbers": [
+          2
+        ],
+        "new_numbers": [
+          1
+        ],
+        "records": [
+          "R003"
+        ],
+        "start": 150,
+        "end": 153
+      },
+      {
+        "block_id": "b003",
+        "sentence_id": 1,
+        "section": "Retrofitting retrieval into a compact summariser > 1 Introduction",
+        "kind": "author_year",
+        "before": "(Lewis et al., 2020)",
+        "after": "[2]",
+        "old_numbers": null,
+        "new_numbers": [
+          2
+        ],
+        "records": [
+          "R001"
+        ],
+        "start": 265,
+        "end": 285
+      },
+      {
+        "block_id": "b003",
+        "sentence_id": 2,
+        "section": "Retrofitting retrieval into a compact summariser > 1 Introduction",
+        "kind": "numeric",
+        "before": "[1, 3]",
+        "after": "[2,3]",
+        "old_numbers": [
+          1,
+          3
+        ],
+        "new_numbers": [
+          2,
+          3
+        ],
+        "records": [
+          "R001",
+          "R004"
+        ],
+        "start": 359,
+        "end": 365
+      }
+    ],
+    "record_changes": [
+      {
+        "rid": "R001",
+        "entry": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+        "old_number": 1,
+        "new_number": 2,
+        "action": "renumbered"
+      },
+      {
+        "rid": "R003",
+        "entry": "Attention is All you Need",
+        "old_number": 2,
+        "new_number": 1,
+        "action": "renumbered"
+      },
+      {
+        "rid": "R004",
+        "entry": "Deep Residual Learning for Image Recognition",
+        "old_number": 3,
+        "new_number": 3,
+        "action": "kept"
+      }
+    ],
+    "unresolved": [],
+    "dropped": [
+      {
+        "rid": "R005",
+        "title": "Long Short-Term Memory"
+      }
+    ],
+    "problems": []
+  },
+  "number_map": {
+    "R003": {
+      "number": 1,
+      "title": "Attention is All you Need",
+      "key": "vaswani2017attention"
+    },
+    "R001": {
+      "number": 2,
+      "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+      "key": "lewis2020rag"
+    },
+    "R004": {
+      "number": 3,
+      "title": "Deep Residual Learning for Image Recognition",
+      "key": "he2016resnet"
+    }
+  },
+  "dedupe": {
+    "summary": {
+      "records": 8,
+      "candidate_pairs": 5,
+      "merged_pairs": 4,
+      "clusters": 3,
+      "rejected_pairs": 0,
+      "thresholds": {
+        "auto_merge": 0.865,
+        "review": 0.66
+      },
+      "weights": {
+        "title": 0.46,
+        "authors": 0.2,
+        "year": 0.1,
+        "venue": 0.1,
+        "ids": 0.14
+      },
+      "merged_records": 7,
+      "final_records": 4
+    },
+    "clusters": [
+      {
+        "cluster_id": "C1",
+        "canonical": "R001",
+        "canonical_title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+        "size": 3,
+        "confidence": 0.944,
+        "merge_basis": [
+          "title effectively identical (1.00)",
+          "author overlap 1.00",
+          "same year",
+          "preprint/published version pair"
+        ],
+        "members": [
+          {
+            "rid": "R001",
+            "uid": "lewis2020rag",
+            "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+            "year": "2020",
+            "doi": "",
+            "source_file": "library.bib"
+          },
+          {
+            "rid": "E001",
+            "uid": "reference-list:1",
+            "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+            "year": "2020",
+            "doi": "",
+            "source_file": "manuscript.md"
+          },
+          {
+            "rid": "R002",
+            "uid": "lewis2020rag_arxiv",
+            "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+            "year": "2020",
+            "doi": "",
+            "source_file": "library.bib"
+          }
+        ],
+        "conflicts": []
+      },
+      {
+        "cluster_id": "C2",
+        "canonical": "R003",
+        "canonical_title": "Attention is All you Need",
+        "size": 2,
+        "confidence": 0.944,
+        "merge_basis": [
+          "title effectively identical (1.00)",
+          "author overlap 1.00",
+          "same year"
+        ],
+        "members": [
+          {
+            "rid": "R003",
+            "uid": "vaswani2017attention",
+            "title": "Attention is All you Need",
+            "year": "2017",
+            "doi": "",
+            "source_file": "library.bib"
+          },
+          {
+            "rid": "E002",
+            "uid": "reference-list:2",
+            "title": "Attention is all you need",
+            "year": "2017",
+            "doi": "",
+            "source_file": "manuscript.md"
+          }
+        ],
+        "conflicts": []
+      },
+      {
+        "cluster_id": "C3",
+        "canonical": "R004",
+        "canonical_title": "Deep Residual Learning for Image Recognition",
+        "size": 2,
+        "confidence": 0.831,
+        "merge_basis": [
+          "title effectively identical (1.00)",
+          "author overlap 1.00",
+          "same year"
+        ],
+        "members": [
+          {
+            "rid": "R004",
+            "uid": "he2016resnet",
+            "title": "Deep Residual Learning for Image Recognition",
+            "year": "2016",
+            "doi": "10.1109/cvpr.2016.90",
+            "source_file": "library.bib"
+          },
+          {
+            "rid": "E003",
+            "uid": "reference-list:3",
+            "title": "Deep residual learning for image recognition",
+            "year": "2016",
+            "doi": "",
+            "source_file": "manuscript.md"
+          }
+        ],
+        "conflicts": []
+      }
+    ],
+    "near_misses": [],
+    "rules": {
+      "auto_merge": 0.865,
+      "review": 0.66,
+      "note": "component scores are reported per pair; guards reject same-title/disjoint-author and same-author/distant-year pairs"
+    }
+  },
+  "placement": {
+    "findings": [
+      {
+        "kind": "claim_without_support",
+        "severity": "high",
+        "block_id": "b004",
+        "sentence_id": 0,
+        "section": "Retrofitting retrieval into a compact summariser > 1 Introduction",
+        "evidence": "Reported systems cut attention memory by 37% while keeping 96% of their accuracy.",
+        "claim_type": "quantitative",
+        "matched": "37%",
+        "suggestion": "attach a citation to this sentence (or state that the number is this work's own result)",
+        "needs_human": true,
+        "applied": false
+      }
+    ],
+    "summary": {
+      "total": 1,
+      "by_kind": {
+        "claim_without_support": 1
+      },
+      "needs_human": 1
+    }
+  },
+  "verification": {
+    "files": {
+      "manuscript": "manuscript.md",
+      "reference_list": "references.txt"
+    },
+    "spans": {
+      "checked": 6,
+      "mismatched": [],
+      "ok": true
+    },
+    "conservation": {
+      "identical": true,
+      "diff_chars": 0,
+      "source_chars": 603
+    },
+    "continuity": {
+      "ok": true,
+      "problems": [],
+      "records": 3,
+      "markers": 4,
+      "entries_rendered": 3
+    },
+    "residual_duplicates": {
+      "duplicates": [],
+      "pairs_checked": 3
+    },
+    "roundtrip": {
+      "checked": 3,
+      "lost_fields": [],
+      "preserved_rate": 1.0
+    },
+    "doi": {
+      "structural_valid": 1,
+      "structural_invalid": [],
+      "without_doi": 2,
+      "online_checked": [],
+      "note": "offline run: DOI strings are validated by syntax, not resolved"
+    },
+    "completeness": {
+      "entries": 3,
+      "complete_entries": 1,
+      "missing_by_field": {
+        "doi": 2
+      },
+      "incomplete": [
+        {
+          "rid": "R003",
+          "number": 1,
+          "missing": [
+            "doi"
+          ],
+          "complete": false
+        },
+        {
+          "rid": "R001",
+          "number": 2,
+          "missing": [
+            "doi"
+          ],
+          "complete": false
+        }
+      ]
+    },
+    "intext_style": {
+      "ok": true,
+      "offenders": [],
+      "markers_in_output": 4,
+      "left_unresolved": 0
+    },
+    "idempotence": {
+      "ok": true,
+      "markers_that_would_change": 0,
+      "entries_that_would_renumber": 0,
+      "examples": []
+    },
+    "support": {
+      "pairs": 5,
+      "weak": 0,
+      "context_level": 2,
+      "weakest": [
+        {
+          "marker": "[1, 3]",
+          "block_id": "b003",
+          "sentence_id": 2,
+          "rid": "R001",
+          "record": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+          "score": 0.0,
+          "level": "context",
+          "sentence": "Both families are now standard building blocks in summarisation systems [1, 3]."
+        },
+        {
+          "marker": "[1, 3]",
+          "block_id": "b003",
+          "sentence_id": 2,
+          "rid": "R004",
+          "record": "Deep Residual Learning for Image Recognition",
+          "score": 0.0,
+          "level": "context",
+          "sentence": "Both families are now standard building blocks in summarisation systems [1, 3]."
+        },
+        {
+          "marker": "[2]",
+          "block_id": "b003",
+          "sentence_id": 0,
+          "rid": "R003",
+          "record": "Attention is All you Need",
+          "score": 0.25,
+          "level": "strong",
+          "sentence": "Sparse attention reduces the quadratic cost of self-attention over long inputs [2]."
+        },
+        {
+          "marker": "[3]",
+          "block_id": "b007",
+          "sentence_id": 0,
+          "rid": "R004",
+          "record": "Deep Residual Learning for Image Recognition",
+          "score": 0.25,
+          "level": "strong",
+          "sentence": "We reuse the residual formulation without modification [3]."
+        },
+        {
+          "marker": "(Lewis et al., 2020)",
+          "block_id": "b003",
+          "sentence_id": 1,
+          "rid": "R001",
+          "record": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+          "score": 0.429,
+          "level": "strong",
+          "sentence": "Retrieval-augmented generation instead lets a language model condition on documents fetched at inference time (Lewis et al., 2020)."
+        }
+      ],
+      "method": "content-word overlap (sentence vs title+abstract+keywords). A low score means the two texts share no vocabulary -- it flags a citation for human review, it does not prove the claim is unsupported. Citations to a body of work ('both approaches are now standard') are scored as 'context'."
+    },
+    "failures": [],
+    "passed": true,
+    "checks": {
+      "spans": true,
+      "conservation": true,
+      "continuity": true,
+      "residual_duplicates": true,
+      "roundtrip": true,
+      "idempotence": true,
+      "intext_style": true
+    }
+  },
+  "changes": {
+    "in_text": [
+      {
+        "block_id": "b003",
+        "sentence_id": 0,
+        "section": "Retrofitting retrieval into a compact summariser > 1 Introduction",
+        "kind": "numeric",
+        "before": "[2]",
+        "after": "[1]",
+        "old_numbers": [
+          2
+        ],
+        "new_numbers": [
+          1
+        ],
+        "records": [
+          "R003"
+        ],
+        "start": 150,
+        "end": 153
+      },
+      {
+        "block_id": "b003",
+        "sentence_id": 1,
+        "section": "Retrofitting retrieval into a compact summariser > 1 Introduction",
+        "kind": "author_year",
+        "before": "(Lewis et al., 2020)",
+        "after": "[2]",
+        "old_numbers": null,
+        "new_numbers": [
+          2
+        ],
+        "records": [
+          "R001"
+        ],
+        "start": 265,
+        "end": 285
+      },
+      {
+        "block_id": "b003",
+        "sentence_id": 2,
+        "section": "Retrofitting retrieval into a compact summariser > 1 Introduction",
+        "kind": "numeric",
+        "before": "[1, 3]",
+        "after": "[2,3]",
+        "old_numbers": [
+          1,
+          3
+        ],
+        "new_numbers": [
+          2,
+          3
+        ],
+        "records": [
+          "R001",
+          "R004"
+        ],
+        "start": 359,
+        "end": 365
+      }
+    ],
+    "reference_entries": [
+      {
+        "rid": "R001",
+        "entry": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+        "old_number": 1,
+        "new_number": 2,
+        "action": "renumbered"
+      },
+      {
+        "rid": "R003",
+        "entry": "Attention is All you Need",
+        "old_number": 2,
+        "new_number": 1,
+        "action": "renumbered"
+      },
+      {
+        "rid": "R004",
+        "entry": "Deep Residual Learning for Image Recognition",
+        "old_number": 3,
+        "new_number": 3,
+        "action": "kept"
+      }
+    ],
+    "counts": {
+      "in_text_changed": 3,
+      "in_text_unchanged": 0,
+      "entries_renumbered": 2,
+      "entries_added": 0,
+      "entries_removed": 0,
+      "entries_kept": 1
+    }
+  },
+  "diff": "--- manuscript.md\n+++ manuscript.md\n@@ -3,8 +3,8 @@\n ## 1 Introduction\n \n-Sparse attention reduces the quadratic cost of self-attention over long inputs [2].\n+Sparse attention reduces the quadratic cost of self-attention over long inputs [1].\n Retrieval-augmented generation instead lets a language model condition on documents\n-fetched at inference time (Lewis et al., 2020). Both families are now standard\n-building blocks in summarisation systems [1, 3].\n+fetched at inference time [2]. Both families are now standard\n+building blocks in summarisation systems [2,3].\n \n Reported systems cut attention memory by 37% while keeping 96% of their accuracy.\n@@ -19,5 +19,5 @@\n ## References\n \n-[1] Lewis P, Perez E, Piktus A, et al. Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks[C]//Advances in Neural Information Processing Systems. 2020: 9459-9474.\n-[2] Vaswani A, Shazeer N, Parmar N, et al. Attention is all you need[C]//Advances in Neural Information Processing Systems. 2017: 5998-6008.\n-[3] He K, Zhang X, Ren S, et al. Deep residual learning for image recognition[C]//Proceedings of CVPR. 2016: 770-778.\n+[1] VASWANI A, SHAZEER N, PARMAR N, et al. Attention is All you Need[C]//Advances in Neural Information Processing Systems. 2017: 5998-6008.\n+[2] LEWIS P, PEREZ E, PIKTUS A, et al. Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks[C]//Advances in Neural Information Processing Systems. Curran Associates, 2020: 9459-9474.\n+[3] HE K, ZHANG X, REN S, et al. Deep Residual Learning for Image Recognition[C]//2016 IEEE Conference on Computer Vision and Pattern Recognition (CVPR). IEEE, 2016: 770-778. DOI:10.1109/cvpr.2016.90.\n",
+  "bibtex": "@inproceedings{lewis2020rag,\n  author       = {Patrick Lewis and Ethan Perez and Aleksandra Piktus and Fabio Petroni and Vladimir Karpukhin},\n  title        = {Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks},\n  booktitle    = {Advances in Neural Information Processing Systems},\n  publisher    = {Curran Associates},\n  year         = {2020},\n  pages        = {9459-9474},\n  eprint       = {2005.11401},\n  archivePrefix = {arXiv}\n}\n\n@inproceedings{vaswani2017attention,\n  author       = {Ashish Vaswani and Noam Shazeer and Niki Parmar and Jakob Uszkoreit and Llion Jones and Aidan N. Gomez and Łukasz Kaiser and Illia Polosukhin},\n  title        = {Attention is All you Need},\n  booktitle    = {Advances in Neural Information Processing Systems},\n  year         = {2017},\n  pages        = {5998-6008}\n}\n\n@inproceedings{he2016resnet,\n  author       = {Kaiming He and Xiangyu Zhang and Shaoqing Ren and Jian Sun},\n  title        = {Deep Residual Learning for Image Recognition},\n  booktitle    = {2016 IEEE Conference on Computer Vision and Pattern Recognition (CVPR)},\n  publisher    = {IEEE},\n  year         = {2016},\n  pages        = {770-778},\n  doi          = {10.1109/CVPR.2016.90}\n}\n\n@article{hochreiter1997lstm,\n  author       = {Sepp Hochreiter and Jürgen Schmidhuber},\n  title        = {Long Short-Term Memory},\n  journal      = {Neural Computation},\n  year         = {1997},\n  volume       = {9},\n  number       = {8},\n  pages        = {1735-1780},\n  doi          = {10.1162/neco.1997.9.8.1735}\n}\n",
+  "library_cleaned": [
+    "R001",
+    "R003",
+    "R004",
+    "R005"
+  ],
+  "sources": [
+    {
+      "role": "library",
+      "file": "library.bib",
+      "format": "bibtex",
+      "records": 5
+    },
+    {
+      "role": "manuscript",
+      "file": "manuscript.md",
+      "format": "md",
+      "records": 3
+    }
+  ],
+  "runtime": {
+    "seconds": 0.04,
+    "python": "3.13.5",
+    "skill_version": "1.0.0",
+    "mode": "offline"
+  },
+  "artifacts": [
+    {
+      "name": "blocked.json",
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "name": "changes.csv",
+      "bytes": 793,
+      "sha256": "588bf0462301d5e7f6c269d484364709dcb3180f1170738857c3e3075e2ef4db"
+    },
+    {
+      "name": "changes.jsonl",
+      "bytes": 1770,
+      "sha256": "de276a87b599b9ea1e6da5df2e897292877cb53330b2bf9c1aa03f87bb9e3d75"
+    },
+    {
+      "name": "citations.csv",
+      "bytes": 1261,
+      "sha256": "69a2193be21b3b1936f1682800a68117e79d312b18457b44fda522bcc5ef65e7"
+    },
+    {
+      "name": "diff.patch",
+      "bytes": 1668,
+      "sha256": "3b9437bedc26d57a1932b1d0aaa2b0e01338d2b9132bab9decff8fd44dfe40d6"
+    },
+    {
+      "name": "duplicates.json",
+      "bytes": 3450,
+      "sha256": "f7f5deff7cc75d92b7118ec57eb3e5ac4c777bc0bff7547b2a616e891cd37e6d"
+    },
+    {
+      "name": "duplicates.md",
+      "bytes": 1634,
+      "sha256": "eebfd3fb9b57e603bd676697e32e1b3a1985dad8505600394bd4b4f4d0cb3af8"
+    },
+    {
+      "name": "library_cleaned.bib",
+      "bytes": 1526,
+      "sha256": "20dd128b9561abcdafb2031ce91fc88d4cbc7b7b9f6acb7a1d8532c8281b87cc"
+    },
+    {
+      "name": "library_uncited.bib",
+      "bytes": 318,
+      "sha256": "e8cc0ca2a6cc5621c594cdc915845b361c6f99f904e9cfba5436e1868b8f0dd6"
+    },
+    {
+      "name": "manuscript.md",
+      "bytes": 1178,
+      "sha256": "cf69726246991895c7a8a4b15ace64e48022fe7053e144ced1e5edb64a943c64"
+    },
+    {
+      "name": "references.md",
+      "bytes": 537,
+      "sha256": "844cc7329210fcfc596fd15bb2eb949281e997c210abe3f00ef396e2cfed5a04"
+    },
+    {
+      "name": "references.txt",
+      "bytes": 537,
+      "sha256": "844cc7329210fcfc596fd15bb2eb949281e997c210abe3f00ef396e2cfed5a04"
+    },
+    {
+      "name": "report.md",
+      "bytes": 3602,
+      "sha256": "d460a185334f2de93198b8036ec4569a0da4dfbc99c7e9adbd24d05ff8adc0c4"
+    },
+    {
+      "name": "result.json",
+      "bytes": 37981,
+      "sha256": "f7a05efef4b0fe2e4845326c7560c99e523700874690445d42c7150a8413dba9"
+    },
+    {
+      "name": "uncertainty.json",
+      "bytes": 573,
+      "sha256": "74e134d022d450edac00da1b8fab7a30071c8353a858983b8770a7220e409739"
+    },
+    {
+      "name": "verification.json",
+      "bytes": 3804,
+      "sha256": "2e814a9998c0a8c49f0d04416b0b843213cdaf11e69ed644574c745b08dae64a"
+    }
+  ],
+  "output_contract": {
+    "fields": [
+      "manuscript",
+      "reference_list",
+      "duplicate_report",
+      "verification"
+    ],
+    "satisfied": [
+      "manuscript",
+      "reference_list",
+      "duplicate_report",
+      "verification"
+    ],
+    "missing": [],
+    "empty": []
+  },
+  "uncertainty": [
+    {
+      "kind": "uncited_records",
+      "needs_human": false,
+      "detail": "1 record(s) are in the library but cited nowhere; they are kept in library_cleaned.bib and excluded from the printed list"
+    },
+    {
+      "kind": "doi_not_resolved",
+      "needs_human": false,
+      "detail": "DOIs were validated by syntax only; existence was not resolved because this run had no network access (offline mode)"
+    },
+    {
+      "kind": "placement_high_severity",
+      "needs_human": true,
+      "detail": "1 sentence(s) make a quantitative or novelty claim with no citation attached"
+    }
+  ],
+  "gaps": [],
+  "blocked": [],
+  "report_markdown": "# Citation and reference report\n\nCase: `example-minimal` · status: **ok** · target style: **gbt7714-2015** (numeric)\n\n## 1. What was read\n\n| item | value |\n|-|-|\n| manuscript | `manuscript.md` (md, 1094 chars, 11 blocks) |\n| libraries | library.bib (bibtex, 5 records) |\n| manuscript reference list | 3 entries, detected gbt |\n| in-text markers | 4 |\n| final records | 4 (cited 3) |\n\n## 2. Numbering\n\nRewritten markers: **3** · unchanged: **0** · entries renumbered: **2** · added: **0** · removed: **0**\n\n| marker | before | after | records |\n|-|-|-|-|\n| b003#0 | `[2]` | `[1]` | R003 |\n| b003#1 | `(Lewis et al., 2020)` | `[2]` | R001 |\n| b003#2 | `[1, 3]` | `[2,3]` | R001, R004 |\n\n## 3. Reference list (gbt7714-2015)\n\n```\n[1] VASWANI A, SHAZEER N, PARMAR N, et al. Attention is All you Need[C]//Advances in Neural Information Processing Systems. 2017: 5998-6008.\n[2] LEWIS P, PEREZ E, PIKTUS A, et al. Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks[C]//Advances in Neural Information Processing Systems. Curran Associates, 2020: 9459-9474.\n[3] HE K, ZHANG X, REN S, et al. Deep Residual Learning for Image Recognition[C]//2016 IEEE Conference on Computer Vision and Pattern Recognition (CVPR). IEEE, 2016: 770-778. DOI:10.1109/cvpr.2016.90.\n```\n\n## 4. Duplicates\n\n8 records → 5 candidate pairs → 4 merged pairs → 3 clusters; 0 near misses left separate.\n\n- **C1** kept `R001` (Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks) — basis: title effectively identical (1.00); author overlap 1.00; same year; preprint/published version pair\n  - merged away: `E001` Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (DOI none)\n  - merged away: `R002` Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (DOI none)\n\n- **C2** kept `R003` (Attention is All you Need) — basis: title effectively identical (1.00); author overlap 1.00; same year\n  - merged away: `E002` Attention is all you need (DOI none)\n\n- **C3** kept `R004` (Deep Residual Learning for Image Recognition) — basis: title effectively identical (1.00); author overlap 1.00; same year\n  - merged away: `E003` Deep residual learning for image recognition (DOI none)\n\n## 5. Placement findings\n\n| severity | kind | evidence | suggestion |\n|-|-|-|-|\n| high | claim_without_support | Reported systems cut attention memory by 37% while keeping 96% of their accuracy. | attach a citation to this sentence (or state that the number is this work's own result) |\n\n## 6. Verification\n\n| check | result |\n|-|-|\n| spans | pass |\n| conservation | pass |\n| continuity | pass |\n| residual_duplicates | pass |\n| roundtrip | pass |\n| idempotence | pass |\n| intext_style | pass |\n\nAll checks passed on the files as written to disk.\n\n## 7. What needs a human\n\n- **placement_high_severity** — 1 sentence(s) make a quantitative or novelty claim with no citation attached\n\nNotes (no action implied):\n- uncited_records — 1 record(s) are in the library but cited nowhere; they are kept in library_cleaned.bib and excluded from the printed list\n- doi_not_resolved — DOIs were validated by syntax only; existence was not resolved because this run had no network access (offline mode)\n\n## 8. Artifacts\n\n- `manuscript.md` (1178 bytes)\n- `references.txt` (537 bytes)\n- `references.md` (537 bytes)\n- `library_cleaned.bib` (1526 bytes)\n- `library_uncited.bib` (318 bytes)\n- `diff.patch` (1668 bytes)\n- `citations.csv` (1261 bytes)\n- `changes.jsonl` (1770 bytes)\n- `changes.csv` (793 bytes)\n- `duplicates.json` (3450 bytes)\n- `duplicates.md` (1634 bytes)\n- `verification.json` (3804 bytes)\n",
+  "manuscript": "# Retrofitting retrieval into a compact summariser\n\n## 1 Introduction\n\nSparse attention reduces the quadratic cost of self-attention over long inputs [1].\nRetrieval-augmented generation instead lets a language model condition on documents\nfetched at inference time [2]. Both families are now standard\nbuilding blocks in summarisation systems [2,3].\n\nReported systems cut attention memory by 37% while keeping 96% of their accuracy.\n\nOur own pipeline keeps the encoder frozen and trains only the retrieval scorer,\nwhich lowers measured latency by 11%.\n\n## 2 Method\n\nWe reuse the residual formulation without modification [3].\n\n## References\n\n[1] VASWANI A, SHAZEER N, PARMAR N, et al. Attention is All you Need[C]//Advances in Neural Information Processing Systems. 2017: 5998-6008.\n[2] LEWIS P, PEREZ E, PIKTUS A, et al. Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks[C]//Advances in Neural Information Processing Systems. Curran Associates, 2020: 9459-9474.\n[3] HE K, ZHANG X, REN S, et al. Deep Residual Learning for Image Recognition[C]//2016 IEEE Conference on Computer Vision and Pattern Recognition (CVPR). IEEE, 2016: 770-778. DOI:10.1109/cvpr.2016.90.\n",
+  "duplicate_report": {
+    "summary": {
+      "records": 8,
+      "candidate_pairs": 5,
+      "merged_pairs": 4,
+      "clusters": 3,
+      "rejected_pairs": 0,
+      "thresholds": {
+        "auto_merge": 0.865,
+        "review": 0.66
+      },
+      "weights": {
+        "title": 0.46,
+        "authors": 0.2,
+        "year": 0.1,
+        "venue": 0.1,
+        "ids": 0.14
+      },
+      "merged_records": 7,
+      "final_records": 4
+    },
+    "clusters": [
+      {
+        "cluster_id": "C1",
+        "canonical": "R001",
+        "canonical_title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+        "size": 3,
+        "confidence": 0.944,
+        "merge_basis": [
+          "title effectively identical (1.00)",
+          "author overlap 1.00",
+          "same year",
+          "preprint/published version pair"
+        ],
+        "members": [
+          {
+            "rid": "R001",
+            "uid": "lewis2020rag",
+            "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+            "year": "2020",
+            "doi": "",
+            "source_file": "library.bib"
+          },
+          {
+            "rid": "E001",
+            "uid": "reference-list:1",
+            "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+            "year": "2020",
+            "doi": "",
+            "source_file": "manuscript.md"
+          },
+          {
+            "rid": "R002",
+            "uid": "lewis2020rag_arxiv",
+            "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+            "year": "2020",
+            "doi": "",
+            "source_file": "library.bib"
+          }
+        ],
+        "conflicts": []
+      },
+      {
+        "cluster_id": "C2",
+        "canonical": "R003",
+        "canonical_title": "Attention is All you Need",
+        "size": 2,
+        "confidence": 0.944,
+        "merge_basis": [
+          "title effectively identical (1.00)",
+          "author overlap 1.00",
+          "same year"
+        ],
+        "members": [
+          {
+            "rid": "R003",
+            "uid": "vaswani2017attention",
+            "title": "Attention is All you Need",
+            "year": "2017",
+            "doi": "",
+            "source_file": "library.bib"
+          },
+          {
+            "rid": "E002",
+            "uid": "reference-list:2",
+            "title": "Attention is all you need",
+            "year": "2017",
+            "doi": "",
+            "source_file": "manuscript.md"
+          }
+        ],
+        "conflicts": []
+      },
+      {
+        "cluster_id": "C3",
+        "canonical": "R004",
+        "canonical_title": "Deep Residual Learning for Image Recognition",
+        "size": 2,
+        "confidence": 0.831,
+        "merge_basis": [
+          "title effectively identical (1.00)",
+          "author overlap 1.00",
+          "same year"
+        ],
+        "members": [
+          {
+            "rid": "R004",
+            "uid": "he2016resnet",
+            "title": "Deep Residual Learning for Image Recognition",
+            "year": "2016",
+            "doi": "10.1109/cvpr.2016.90",
+            "source_file": "library.bib"
+          },
+          {
+            "rid": "E003",
+            "uid": "reference-list:3",
+            "title": "Deep residual learning for image recognition",
+            "year": "2016",
+            "doi": "",
+            "source_file": "manuscript.md"
+          }
+        ],
+        "conflicts": []
+      }
+    ],
+    "near_misses": [],
+    "rules": {
+      "auto_merge": 0.865,
+      "review": 0.66,
+      "note": "component scores are reported per pair; guards reject same-title/disjoint-author and same-author/distant-year pairs"
+    }
+  }
+}

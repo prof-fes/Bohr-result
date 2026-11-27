@@ -1,0 +1,10 @@
+{
+  "case_id": "example-minimal",
+  "manuscript": "manuscript.md",
+  "bibliography": "library.bib",
+  "citation_style": "GB/T 7714-2015",
+  "task": "The citation numbers no longer match the reference list: one reference was inserted, one was deleted and two entries describe the same paper. Renumber the in-text citations in order of first appearance, merge the duplicates, and render the list in GB/T 7714-2015.",
+  "output_contract": {
+    "fields": ["manuscript", "reference_list", "duplicate_report", "verification"]
+  }
+}
