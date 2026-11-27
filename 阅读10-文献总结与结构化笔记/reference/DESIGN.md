@@ -146,8 +146,14 @@ that mattered for notes, and all three are fixed here:
 2. **Hyphenation join** (`pdfkit/layout/ordering.py`). A line broken after a
    hyphen was always glued without it, so "English-" + "to-German" became
    "Englishto-German" — a mangled word inside a result claim. The join now keeps
-   the hyphen when the second half is capitalised, starts with a digit, or itself
-   contains a hyphen.
+   the hyphen when the second half is capitalised, starts with a digit, itself
+   contains a hyphen, or when the stub already carries a hyphen (a compound
+   boundary: "left-to-" + "right"). One residual case remains and is documented
+   rather than hidden: a compound broken after its first hyphen whose tail is a
+   plain lowercase word ("sentence-" + "level" → "sentencelevel") is
+   indistinguishable from a real hyphenation ("informa-" + "tion") without a
+   lexicon, so it is joined. The quote is still on the page; only the hyphen
+   moved.
 3. **Typeset ligatures** (`pdfkit/layout/formulas.py`). `ﬁ`/`ﬂ`/`ﬀ` were left as
    single glyphs, so notes read "speciﬁc" and "ﬁne-tuning". They are folded to
    letters at extraction; normalisation makes both forms compare equal, so

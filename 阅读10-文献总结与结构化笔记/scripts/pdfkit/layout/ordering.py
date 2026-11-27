@@ -214,8 +214,13 @@ def block_text(lines):
             continue
         if out.endswith("-") and len(out) > 1 and out[-2].isalnum():
             head = t.split()[0] if t.split() else t
-            plain_fragment = bool(t[:1].islower()) and "-" not in head \
-                and not t[:1].isdigit()
+            stub = out.rsplit(" ", 1)[-1]          # the word being built
+            # "pre-" + "existing", "left-to-" + "right", "Self-" + "Attention":
+            # the stub already carries a hyphen, so the break is at a compound
+            # boundary and the hyphen belongs to the word.
+            compound = "-" in stub[:-1]
+            plain_fragment = (bool(t[:1].islower()) and "-" not in head
+                              and not t[:1].isdigit() and not compound)
             if plain_fragment:
                 out = out[:-1] + t
             else:
