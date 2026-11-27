@@ -24,26 +24,38 @@ from . import model as M
 
 
 def collect_blocks(parse):
-    """Flatten every page's blocks into one reading-order list."""
+    """Flatten every page's blocks into one reading-order list.
+
+    Formats without page geometry (docx, pptx, markdown) arrive as a flat block
+    list with no ids; ids are synthesised here so the rest of the pipeline -- and
+    every anchor -- works the same way.
+    """
     out = []
+    source = []
     for page in parse.get("pages") or []:
         pno = page.get("page")
         for b in page.get("blocks") or []:
-            text = b.get("text") or ""
-            if not text.strip():
-                continue
-            out.append({
-                "id": b.get("id"),
-                "page": pno,
-                "order": b.get("order", len(out)),
-                "kind": b.get("kind") or "paragraph",
-                "level": b.get("level") or 0,
-                "bbox": b.get("bbox"),
-                "text": text,
-                "size": b.get("size"),
-                "bold": b.get("bold"),
-                "gidx": len(out),
-            })
+            source.append((pno, b))
+    if not source:
+        for b in parse.get("blocks") or []:
+            source.append((b.get("page"), b))
+    for pno, b in source:
+        text = b.get("text") or ""
+        if not text.strip():
+            continue
+        bid = b.get("id") or f"p{pno or 1}_b{len(out) + 1}"
+        out.append({
+            "id": bid,
+            "page": pno if pno is not None else 1,
+            "order": b.get("order", len(out)),
+            "kind": b.get("kind") or "paragraph",
+            "level": b.get("level") or 0,
+            "bbox": b.get("bbox"),
+            "text": text,
+            "size": b.get("size"),
+            "bold": b.get("bold"),
+            "gidx": len(out),
+        })
     return out
 
 
@@ -242,10 +254,18 @@ def _build_from_headings(blocks, headings, parse):
     first_page = blocks[0]["page"] if blocks else None
     zones = _zones_by_page(parse)
     # Keep only heading records that still exist as blocks, in reading order.
+    # Some readers (docx, markdown) hand back headings without ids; match those
+    # by text so a heading still becomes a section.
+    by_text = {}
+    for b in blocks:
+        by_text.setdefault(M.norm(b["text"]), b)
     heads, dropped, dup_titles = [], [], set()
     seen = set()
     for h in headings or []:
         hid = h.get("id") or h.get("block_id")
+        if not hid:
+            cand = by_text.get(M.norm(h.get("text") or ""))
+            hid = cand["id"] if cand else None
         if not hid or hid in seen:
             continue
         b = by_id.get(hid)

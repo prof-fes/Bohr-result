@@ -29,6 +29,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import sys
 import time
 import traceback
@@ -219,8 +220,13 @@ def _evidence_pool(sec):
     return [c for c in (sec.get("evidence") or []) if c.get("anchor")]
 
 
-def _resolve_refs(refs, sec):
-    """Turn `["p3_b7", "ev-anchor-id", "free text"]` into anchors."""
+def _resolve_refs(refs, sec, block_index=None):
+    """Turn `["p3_b7", "ev-anchor-id", "free text"]` into anchors.
+
+    A block id is resolved against the section's evidence first (which carries a
+    precise sentence span), then against the whole document: a model may cite any
+    block it read, not only the ones the extractor shortlisted.
+    """
     out, kinds = [], []
     pool = _evidence_pool(sec)
     by_block = {}
@@ -238,6 +244,12 @@ def _resolve_refs(refs, sec):
         if _BLOCK_ID.match(ref) and ref in by_block:
             out.append(by_block[ref]["anchor"])
             kinds.append("block-id")
+            continue
+        if _BLOCK_ID.match(ref) and block_index and ref in block_index:
+            b = block_index[ref]
+            out.append({"page": b["page"], "block_id": ref, "bbox": b.get("bbox"),
+                        "quote": (b.get("text") or "")[:400]})
+            kinds.append("block-id(document)")
             continue
         if ref in by_id:
             out.append(by_id[ref]["anchor"])
@@ -288,7 +300,8 @@ def _as_claim(value):
 
 
 def merge_agent(pack, agent, log):
-    """Fold the model's written layer into the seed, anchoring what can be."""
+    """Fold the model written layer into the seed, anchoring what can be."""
+    block_index = {b["id"]: b for b in SEC.collect_blocks(pack.get("parse") or {})}
     stats = {"section_slots": 0, "auto_anchored": 0, "unanchored": 0,
              "card_claims": 0, "knowledge_points": 0}
     unanchored = []
@@ -307,7 +320,7 @@ def merge_agent(pack, agent, log):
                 if slot == "key_points":
                     kps = []
                     for item in _as_claim(val):
-                        refs = _resolve_refs(item["quotes"], sec)
+                        refs = _resolve_refs(item["quotes"], sec, block_index)
                         if not refs:
                             a, sim = _auto_anchor(item["text"], sec)
                             if a:
@@ -330,7 +343,7 @@ def merge_agent(pack, agent, log):
             if not claims:
                 continue
             item = claims[0]
-            refs = _resolve_refs(item["quotes"], sec)
+            refs = _resolve_refs(item["quotes"], sec, block_index)
             if not refs:
                 a, sim = _auto_anchor(item["text"], sec)
                 if a:
@@ -375,7 +388,7 @@ def merge_agent(pack, agent, log):
         for item in _as_claim(val):
             refs = []
             for sec in pack.get("sections") or []:
-                refs = _resolve_refs(item["quotes"], sec)
+                refs = _resolve_refs(item["quotes"], sec, block_index)
                 if refs:
                     break
             if not refs:
@@ -408,7 +421,7 @@ def merge_agent(pack, agent, log):
             continue
         refs = []
         for sec in pack.get("sections") or []:
-            refs = _resolve_refs(item.get("quotes") or [], sec)
+            refs = _resolve_refs(item.get("quotes") or [], sec, block_index)
             if refs:
                 break
         key = M.norm_key(term)
@@ -519,7 +532,12 @@ def build_pack(parse, case, task_text, log, out_dir, explicit_paths=()):
     pack["knowledge_points"] = F.build_knowledge_points(sections, block_index)
     pack["evidence"] = E.evidence_rows(pack)
 
-    gaps = list(built["gaps"])
+    gaps = []
+    for g in built["gaps"]:
+        gaps.append({"kind": "alignment", "field": "alignment",
+                     "reason": g if isinstance(g, str) else str(g),
+                     "where_to_look": "parsed.md: check whether the headings are in the text",
+                     "machine_can_judge": False})
     gaps.extend(F.gaps_from(pack["paper_card"], pack["knowledge_points"], sections, coverage))
     pack["gaps"] = gaps
     pack["coverage"] = coverage
@@ -605,11 +623,12 @@ def _provenance_counts(pack):
 # verification
 # ---------------------------------------------------------------------------
 
-def run_verify(pack, pdf_path, log, reparse=True):
-    if reparse and pdf_path and os.path.exists(pdf_path):
-        log("verify: re-reading the PDF independently")
-        fresh = PD.analyse_pdf(pdf_path, want_ocr=False, want_previews=False,
-                               out_dir=None, logfile=None)
+def run_verify(pack, doc_path, log, reparse=True):
+    if reparse and doc_path and os.path.exists(doc_path):
+        log("verify: re-reading the document independently")
+        # the dispatcher, not analyse_pdf: a docx or a markdown paper has to be
+        # re-read with its own reader or the fresh parse would fail outright
+        fresh = analyse(doc_path, None, Log(None), no_ocr=True)
         reproduced = reproduce_sections(pack, fresh)
     else:
         fresh = pack.get("parse") or {}
@@ -790,6 +809,68 @@ def discover(case, input_path, explicit, task_path, out_dir=None):
     return kept
 
 
+_MD_HEADING = re.compile(r"^\s{0,3}(#{1,6})\s+(.*\S)\s*$")
+_MD_NUMBERED = re.compile(r"^\s{0,3}(\d{1,2}(?:\.\d{1,2}){0,3})\.?\s+(\S.{0,90})$")
+
+
+def _plain_to_parse(path, text):
+    """Markdown / plain text -> the same parse shape the PDF path produces.
+
+    The engine's plain reader is a passthrough with no blocks, which would make
+    a `.md` paper unreadable to the note pipeline.  Headings are recovered from
+    `#` levels and from numbered lines, so a markdown paper gets the same section
+    treatment as a PDF.
+    """
+    blocks = []
+    for raw in re.split(r"\n\s*\n", text):
+        chunk = raw.strip()
+        if not chunk:
+            continue
+        m = _MD_HEADING.match(chunk.splitlines()[0])
+        if m and len(chunk.splitlines()) == 1:
+            blocks.append({"kind": "heading", "level": min(6, len(m.group(1))),
+                           "text": m.group(2).strip()})
+            continue
+        m2 = _MD_NUMBERED.match(chunk.splitlines()[0])
+        if m2 and len(chunk.splitlines()) == 1 and len(m2.group(2).split()) <= 10:
+            blocks.append({"kind": "heading", "level": m2.group(1).count(".") + 1,
+                           "text": chunk})
+            continue
+        blocks.append({"kind": "paragraph", "level": 0,
+                       "text": re.sub(r"\s*\n\s*", " ", chunk)})
+    text_plain = "\n\n".join(b["text"] for b in blocks)
+    # one id per block, shared by the heading list and the block list, so an
+    # anchor taken from a heading resolves to the same block
+    for i, b in enumerate(blocks):
+        b["id"] = f"p1_b{i + 1}"
+        b["page"] = 1
+        b["order"] = i
+        b.setdefault("bbox", None)
+    return {
+        "page_count": 1,
+        "front_matter": {"title": (blocks[0]["text"][:200] if blocks else None),
+                         "title_block_id": (blocks[0]["id"] if blocks
+                                            and blocks[0]["kind"] == "heading" else None),
+                         "authors": [], "abstract": None, "keywords": []},
+        "headings": [b for b in blocks if b["kind"] == "heading"],
+        "outline": [], "tables": [], "formulas": [], "figures": [], "references": [],
+        "pages": [{"page": 1, "label": "1", "size": None, "rotation": 0,
+                   "text_layer": True,
+                   "stats": {"glyphs": len(text_plain), "lines": text_plain.count("\n") + 1,
+                             "blocks": len(blocks), "chars": len(text_plain)},
+                   "blocks": blocks,
+                   "tables": [], "formulas": [], "figures": [], "fonts": [],
+                   "margin_text": [], "warnings": []}],
+        "markdown": text,
+        "typography": {},
+        "quality": {"chars_extracted": len(text_plain), "block_coverage": 1.0,
+                    "pages_without_text": [], "warnings": [], "warning_count": 0,
+                    "unmapped_glyph_codes": 0, "repaired_xref": False, "encrypted": False},
+        "source": {"path": path, "sha256": PD.sha256(path), "bytes": os.path.getsize(path)},
+        "notes": ["plain-text input: no page geometry, headings from markdown levels"],
+    }
+
+
 def analyse(path, out_dir, log, no_ocr=False):
     ext = os.path.splitext(path)[1].lower()
     if ext == ".pdf":
@@ -797,7 +878,9 @@ def analyse(path, out_dir, log, no_ocr=False):
                               out_dir=out_dir, logfile=log.fh)
     if ext in (".docx", ".pptx", ".xlsx"):
         return PD.analyse_office(path, logfile=log.fh)
-    return PD.analyse_plain(path, logfile=log.fh)
+    text = PD.read_text(path)
+    log(f"{os.path.basename(path)}: plain text, {len(text)} chars")
+    return _plain_to_parse(path, text)
 
 
 def load_agent(path):

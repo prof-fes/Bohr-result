@@ -23,6 +23,9 @@ from . import model as M
 
 
 def _page_index(parse):
+    """Block id -> text.  Falls back to a flat block list for formats with no
+    page geometry (docx / pptx / markdown), where the same ids are synthesised
+    by the section builder."""
     idx = {}
     for page in parse.get("pages") or []:
         for b in page.get("blocks") or []:
@@ -36,6 +39,18 @@ def _page_index(parse):
                     "bbox": b.get("bbox"),
                     "kind": b.get("kind"),
                 }
+    if not idx:
+        for i, b in enumerate(parse.get("blocks") or []):
+            bid = b.get("id") or f"p{b.get('page') or 1}_b{i + 1}"
+            idx[bid] = {
+                "id": bid,
+                "page": b.get("page") or 1,
+                "text": b.get("text") or "",
+                "norm": M.norm(b.get("text") or ""),
+                "squash": M.squash(b.get("text") or ""),
+                "bbox": b.get("bbox"),
+                "kind": b.get("kind"),
+            }
     return idx
 
 
