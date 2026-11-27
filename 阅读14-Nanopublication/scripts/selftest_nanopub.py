@@ -397,10 +397,10 @@ def tamper_checks(s, pack, vocab, out_dir):
     if not claims:
         s.check("N0 claims available for tampering", False)
         return
+    fixture = os.path.join(out_dir.rstrip("\\/") + "_fixtures", "en", "paper.md")
     claims[0]["evidence"][0]["quote"] = "this sentence is not in the paper at all"
-    report = EV.verify(claims, DOC.build_doc(
-        P.analyse(os.path.join(out_dir, "fixtures", "en", "paper.md"), None,
-                  P.Log(None), no_ocr=True)))
+    report = EV.verify(claims, DOC.build_doc(P.analyse(fixture, None, P.Log(None),
+                                                       no_ocr=True)))
     s.check("N1 a tampered quote is caught (quote/span mismatch, not accepted)",
             (report.get("quote_mismatch", 0) + report.get("span_mismatch", 0)
              + report.get("block_missing", 0)) >= 1,
@@ -411,9 +411,8 @@ def tamper_checks(s, pack, vocab, out_dir):
 
     claims2 = [json.loads(json.dumps(c)) for c in _published_claims(pack)[:5]]
     claims2[0]["evidence"][0]["page"] = 99
-    report2 = EV.verify(claims2, DOC.build_doc(
-        P.analyse(os.path.join(out_dir, "fixtures", "en", "paper.md"), None,
-                  P.Log(None), no_ocr=True)))
+    report2 = EV.verify(claims2, DOC.build_doc(P.analyse(fixture, None, P.Log(None),
+                                                         no_ocr=True)))
     s.check("N3 a wrong page is caught as page_mismatch",
             report2.get("page_mismatch", 0) >= 1, report2.get("page_mismatch"))
 
