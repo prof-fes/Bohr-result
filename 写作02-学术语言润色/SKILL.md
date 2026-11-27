@@ -231,7 +231,7 @@ channels" design: the model may propose anything, the guard decides.
   automatically only for a declared term, an acronym, or an overwhelmingly
   dominant single token -- never for a multi-word phrase, because section titles
   and model names are legitimately capitalised while prose is not.
-* **Rule pack coverage is finite.** The shipped pack is 678 rules plus 92 in
+* **Rule pack coverage is finite.** The shipped pack is 686 rules plus 92 in
   code. Every `auto` rule that carries an example is audited against the guard by
   `selftest`; the rest rely on the runtime guard, which reverts anything that
   breaks an invariant.
