@@ -1,0 +1,16 @@
+{
+  "case_id": "example-fixture",
+  "inputs": ["fixture.pdf"],
+  "output_contract": {
+    "fields": [
+      "paper_card",
+      "research_question",
+      "data",
+      "method",
+      "findings",
+      "limitations",
+      "knowledge_points",
+      "evidence"
+    ]
+  }
+}
