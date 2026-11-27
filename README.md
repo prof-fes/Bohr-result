@@ -5,6 +5,7 @@ Bohrium / The Playground 比赛作品归档，按题目名称分类。
 | 题目 | 目录 | 作品 |
 |---|---|---|
 | 阅读01｜文献文档解析 | [阅读01-文献文档解析](./阅读01-文献文档解析/) | `paper-structure-parser`：科研 PDF 结构化解析 Skill |
+| 阅读03｜文献翻译 | [阅读03-文献翻译](./阅读03-文献翻译/) | `paper-bilingual-translator`：术语锁定 + 逐段核验的双语对照翻译 Skill |
 
 ## 目录约定
 

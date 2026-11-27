@@ -1,0 +1,13 @@
+{
+  "case_id": "example-synthetic-001",
+  "inputs": ["input.md"],
+  "target_language": "zh",
+  "output_contract": {
+    "fields": ["translation", "glossary", "status", "uncertainty"]
+  },
+  "glossary": [
+    {"source": "attention", "target": "注意力"},
+    {"source": "encoder", "target": "编码器"}
+  ],
+  "scope": {"sections": ["Method"]}
+}
