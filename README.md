@@ -7,6 +7,8 @@ Bohrium / The Playground 比赛作品归档，按题目名称分类。
 | 阅读01｜文献文档解析 | [阅读01-文献文档解析](./阅读01-文献文档解析/) | `paper-structure-parser`：科研 PDF 结构化解析 Skill |
 | 阅读03｜文献翻译 | [阅读03-文献翻译](./阅读03-文献翻译/) | `paper-bilingual-translator`：术语锁定 + 逐段核验的双语对照翻译 Skill |
 | 阅读10｜文献总结与结构化笔记 | [阅读10-文献总结与结构化笔记](./阅读10-文献总结与结构化笔记/) | `paper-section-notes`：章节对齐 + 锚点回链 + 可复核的结构化笔记 Skill |
+| 阅读14｜Nanopublication | [阅读14-Nanopublication](./阅读14-Nanopublication/) | `paper-nanopubs`：原子断言 + 最小充分证据 + nanopublication 导出 Skill |
+| 阅读15｜文献知识图谱构建 | [阅读15-文献知识图谱构建](./阅读15-文献知识图谱构建/) | `paper-kg`：带证据的实体关系图谱、跨篇对齐、查询与增量更新 Skill |
 
 ## 目录约定
 
