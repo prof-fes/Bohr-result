@@ -1,0 +1,7 @@
+{
+  "_note": "Example only. A model-layer draft: sentence_id -> proposed replacement. Every draft faces the same invariant guard as a rule edit, so one of these two is accepted and one is rejected. That is the point of shipping it.",
+  "sentences": {
+    "B03-S04": "The same pattern was observed on both low-resource collections we evaluated.",
+    "B07-S01": "Sparse adaptor tuning takes considerable effort, but the results are clear."
+  }
+}

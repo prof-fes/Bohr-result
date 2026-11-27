@@ -9,6 +9,7 @@ Bohrium / The Playground 比赛作品归档，按题目名称分类。
 | 阅读10｜文献总结与结构化笔记 | [阅读10-文献总结与结构化笔记](./阅读10-文献总结与结构化笔记/) | `paper-section-notes`：章节对齐 + 锚点回链 + 可复核的结构化笔记 Skill |
 | 阅读14｜Nanopublication | [阅读14-Nanopublication](./阅读14-Nanopublication/) | `paper-nanopubs`：原子断言 + 最小充分证据 + nanopublication 导出 Skill |
 | 阅读15｜文献知识图谱构建 | [阅读15-文献知识图谱构建](./阅读15-文献知识图谱构建/) | `paper-kg`：带证据的实体关系图谱、跨篇对齐、查询与增量更新 Skill |
+| 写作02｜学术语言润色 | [写作02-学术语言润色](./写作02-学术语言润色/) | `paper-polish`：限定强度守恒 + 术语全篇回扫 + 逐句可回溯的学术润色 Skill |
 
 ## 目录约定
 

@@ -1,0 +1,9 @@
+﻿{
+  "case_id": "example-minimal-sparse-adaptor",
+  "inputs": ["input.md"],
+  "instructions": "Polish this manuscript for an English-language journal: fix grammar and mechanics, unify terminology using the attached glossary, and do not change any claim strength, number, citation or figure reference. Deliver the polished text plus a sentence-by-sentence change log.",
+  "output_contract": {
+    "fields": ["polished_text", "changes", "glossary", "uncertainty", "status"]
+  },
+  "glossary": "glossary.csv"
+}
