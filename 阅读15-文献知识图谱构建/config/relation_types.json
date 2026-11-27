@@ -1,0 +1,351 @@
+{
+  "version": "1.0",
+  "comment": "Relation vocabulary. An edge is emitted only when a cue is found AND both endpoint mentions are found in the same sentence. Co-occurrence alone never creates an edge. Every relation declares the types it allows on each end, so a mistyped endpoint is rejected instead of silently joined.",
+  "direction_policy": "all relations are directed subject -> object as written in the sentence; the reading direction of a reversed cue (e.g. 'X is outperformed by Y') is normalised and the original cue is kept in evidence.cue",
+  "relations": [
+    {
+      "id": "uses",
+      "label_zh": "使用",
+      "definition": "The subject method/material employs the object method, material, dataset or tool.",
+      "subject_types": [
+        "method",
+        "material",
+        "conclusion"
+      ],
+      "object_types": [
+        "method",
+        "material",
+        "dataset",
+        "task"
+      ],
+      "reverse_cues": [],
+      "cues": [
+        "(?i)\\buse[sd]?\\b",
+        "(?i)\\busing\\b",
+        "(?i)\\bemploy(?:s|ed|ing)?\\b",
+        "(?i)\\badopt(?:s|ed|ing)?\\b",
+        "(?i)\\bleverag(?:e|es|ed|ing)\\b",
+        "(?i)\\brel(?:y|ies|ied|ying)\\s+on\\b",
+        "(?i)\\bbas(?:e|ed|es)\\s+on\\b",
+        "(?i)\\bbuild(?:s|ed|ing)?\\s+(?:on|upon)\\b",
+        "(?i)\\bimplement(?:s|ed|ing)?\\b",
+        "(?i)\\bapply|applies|applied\\b",
+        "(?i)\\bconstruct(?:s|ed|ing)?\\b",
+        "(?i)\\bprepared\\s+by\\b",
+        "(?i)\\bsynthesi[sz]ed\\s+(?:by|via|through)\\b",
+        "(?i)\\bincorporat(?:e|es|ed|ing)\\b",
+        "(?i)采用",
+        "(?i)使用",
+        "(?i)基于",
+        "(?i)利用",
+        "(?i)构建"
+      ]
+    },
+    {
+      "id": "evaluated_on",
+      "label_zh": "在…上评估",
+      "definition": "The subject method is trained, evaluated or tested on the object dataset or task. The object is a *condition* of the result, never evidence that the two papers share a sample.",
+      "subject_types": [
+        "method"
+      ],
+      "object_types": [
+        "dataset",
+        "task"
+      ],
+      "reverse_cues": [],
+      "cues": [
+        "(?i)\\bevaluat(?:e|es|ed|ing)\\s+(?:it\\s+|them\\s+)?(?:on|with|using)\\b",
+        "(?i)\\btest(?:s|ed|ing)?\\s+(?:on|against)\\b",
+        "(?i)\\butili[sz](?:e|es|ed|ing)\\s+(?:on|for)\\b",
+        "(?i)\\btrain(?:s|ed|ing)?\\s+(?:on|with|using)\\b",
+        "(?i)\\bbenchmark(?:s|ed|ing)?\\s+(?:on|against)\\b",
+        "(?i)\\bmeasur(?:e|es|ed|ing)\\s+(?:on|using|by)\\b",
+        "(?i)\\bon\\s+the\\s+[A-Za-z0-9-]+\\s+(?:task|dataset|benchmark)\\b",
+        "(?i)\\bexperiments?\\s+on\\b",
+        "(?i)在.{0,20}上(?:评估|测试|训练)",
+        "(?i)测试",
+        "(?i)评估",
+        "(?i)\\bevaluat(?:e|es|ed|ing|ion)\\b",
+        "(?i)\\bmeasur(?:e|es|ed|ing)\\b"
+      ]
+    },
+    {
+      "id": "compares_with",
+      "label_zh": "与…比较",
+      "definition": "The subject and object are compared under a stated condition. Comparison is symmetric in meaning but stored in the written direction.",
+      "subject_types": [
+        "method",
+        "material"
+      ],
+      "object_types": [
+        "method",
+        "material"
+      ],
+      "reverse_cues": [],
+      "cues": [
+        "(?i)\\bcompar(?:e|es|ed|ing)\\s+(?:with|to|against)\\b",
+        "(?i)\\bin\\s+comparison\\s+(?:with|to)\\b",
+        "(?i)\\bcompared\\s+(?:with|to|against)\\b",
+        "(?i)\\bversus\\b",
+        "(?i)\\bvs\\.?\\b",
+        "(?i)\\brelative\\s+to\\b",
+        "(?i)\\bagainst\\s+the\\s+[A-Za-z0-9-]+\\s+baseline\\b",
+        "(?i)对比",
+        "(?i)相比",
+        "(?i)比较",
+        "(?i)\\bcompar(?:e|es|ed|ing|ison)\\b"
+      ]
+    },
+    {
+      "id": "outperforms",
+      "label_zh": "优于",
+      "definition": "The subject is reported to be better than the object on a stated metric/dataset by a stated margin where reported. Requires a comparative cue plus a metric or dataset condition; a bare 'is good' never creates this edge.",
+      "subject_types": [
+        "method",
+        "material"
+      ],
+      "object_types": [
+        "method",
+        "material"
+      ],
+      "reverse_cues": [
+        "(?i)\\bis\\s+outperform(?:ed)?\\s+by\\b",
+        "(?i)\\bis\\s+(?:worse|weaker)\\s+than\\b"
+      ],
+      "cues": [
+        "(?i)\\boutperform(?:s|ed|ing)?\\b",
+        "(?i)\\bsurpass(?:es|ed|ing)?\\b",
+        "(?i)\\bexceed(?:s|ed|ing)?\\b",
+        "(?i)\\bbetter\\s+than\\b",
+        "(?i)\\bstronger\\s+than\\b",
+        "(?i)\\bhigher\\s+than\\b(?!\\s+the\\s+sum)",
+        "(?i)\\bimprov(?:e|es|ed|ing)\\s+(?:over|upon|on)\\b",
+        "(?i)\\bgains?\\s+over\\b",
+        "(?i)\\bbeat(?:s)?\\s+(?:the\\s+)?baseline\\b",
+        "(?i)\\bsuperior\\s+to\\b",
+        "(?i)优于",
+        "(?i)高于",
+        "(?i)超过",
+        "(?i)提升"
+      ]
+    },
+    {
+      "id": "supports",
+      "label_zh": "支持",
+      "definition": "The subject (a reported result, method or study) is evidence for the object conclusion. The conclusion must be an asserted proposition, and its polarity is carried on the conclusion node.",
+      "subject_types": [
+        "method",
+        "material",
+        "conclusion",
+        "researcher"
+      ],
+      "object_types": [
+        "conclusion"
+      ],
+      "reverse_cues": [],
+      "cues": [
+        "(?i)\\b(?:show|shows|showed|showing)\\s+that\\b",
+        "(?i)\\b(?:demonstrat|indicat|suggest|confirm|reveal|find|establish)(?:e|es|ed|ing|s)?\\s+that\\b",
+        "(?i)\\bprovid(?:e|es|ed|ing)\\s+(?:evidence|support)\\s+for\\b",
+        "(?i)\\bconsistent\\s+with\\b",
+        "(?i)\\bin\\s+line\\s+with\\b",
+        "(?i)\\b(?:these|our)\\s+(?:results?|findings?)\\s+(?:show|suggest|indicate|demonstrate)\\b",
+        "(?i)表明",
+        "(?i)说明",
+        "(?i)证明了",
+        "(?i)符合",
+        "(?i)\\bsupport(?:s|ed|ing)?\\s+(?:the\\s+)?(?:conclusion|claim|hypothesis|view|finding|notion)\\b"
+      ]
+    },
+    {
+      "id": "contradicts",
+      "label_zh": "矛盾",
+      "definition": "The subject result/claim conflicts with the object conclusion or with another paper's reported result. Emitted only on an explicit contrast cue; 'different number on a different dataset' is a scoped difference, not a contradiction.",
+      "subject_types": [
+        "method",
+        "material",
+        "conclusion"
+      ],
+      "object_types": [
+        "conclusion",
+        "method",
+        "material"
+      ],
+      "reverse_cues": [],
+      "cues": [
+        "(?i)\\bcontradict(?:s|ed|ing)?\\b",
+        "(?i)\\bconflict(?:s|ed|ing)?\\s+with\\b",
+        "(?i)\\binconsistent\\s+with\\b",
+        "(?i)\\bcontrary\\s+to\\b",
+        "(?i)\\bunlike\\b",
+        "(?i)\\bdiffer(?:s|ed|ing)?\\s+from\\b",
+        "(?i)与.{0,12}(?:矛盾|不一致)",
+        "(?i)相反",
+        "\\u4e0d\\u4e00\\u81f4",
+        "\\u76f8\\u53cd"
+      ]
+    },
+    {
+      "id": "reports",
+      "label_zh": "报告数值",
+      "definition": "The subject method/material reports the object metric at the literal value found in the text. The value is a literal string carried on the edge; it is never rounded, converted or re-normalised.",
+      "subject_types": [
+        "method",
+        "material"
+      ],
+      "object_types": [
+        "metric"
+      ],
+      "reverse_cues": [],
+      "cues": [
+        "(?i)\\bachiev(?:e|es|ed|ing)\\b",
+        "(?i)\\breach(?:es|ed|ing)?\\b",
+        "(?i)\\bobtain(?:s|ed|ing)?\\b",
+        "(?i)\\byield(?:s|ed|ing)?\\b",
+        "(?i)\\bdeliver(?:s|ed|ing)?\\b",
+        "(?i)\\battain(?:s|ed|ing)?\\b",
+        "(?i)\\breport(?:s|ed|ing)?\\b",
+        "(?i)\\bexhibit(?:s|ed|ing)?\\b",
+        "(?i)\\bimprov(?:e|es|ed|ing)\\s+(?:by|of)\\b",
+        "(?i)\\bgain(?:s|ed)?\\s+of\\b",
+        "(?i)达到",
+        "(?i)实现",
+        "(?i)获得",
+        "(?i)\\breproduc(?:e|es|ed|ing)\\b",
+        "(?i)\\breplicat(?:e|es|ed|ing)\\b",
+        "\\u5f97\\u5230",
+        "\\u83b7\\u5f97",
+        "\\u590d\\u73b0",
+        "\\u6d4b\\u5f97",
+        "\\u8bb0\\u5f55",
+        "\\u62a5\\u544a"
+      ]
+    },
+    {
+      "id": "extends",
+      "label_zh": "扩展",
+      "definition": "The subject method extends or builds on the object method. Distinguishes novel components from inherited ones.",
+      "subject_types": [
+        "method"
+      ],
+      "object_types": [
+        "method"
+      ],
+      "reverse_cues": [],
+      "cues": [
+        "(?i)\\bextend(?:s|ed|ing)?\\b",
+        "(?i)\\bbuild(?:s|ing)?\\s+(?:up)?on\\b",
+        "(?i)\\bgenerali[sz](?:e|es|ed|ing)\\b",
+        "(?i)\\bvariant\\s+of\\b",
+        "(?i)\\bmodif(?:y|ies|ied)\\b",
+        "(?i)扩展",
+        "(?i)改进"
+      ]
+    },
+    {
+      "id": "cites",
+      "label_zh": "引用/转述",
+      "definition": "The paper reports a statement made by another study (identified as an author group). The edge records the attribution boundary: a claim reached through this edge is *other-report*, not this paper's own result.",
+      "subject_types": [
+        "conclusion",
+        "method",
+        "material"
+      ],
+      "object_types": [
+        "researcher"
+      ],
+      "reverse_cues": [],
+      "cues": [
+        "(?i)\\bet\\s+al\\.?\\s*\\(?\\d{4}\\)?",
+        "(?i)\\bprior\\s+(?:work|studies)\\b",
+        "(?i)\\bprevious(?:ly)?\\s+(?:work|studies|research)\\b",
+        "(?i)\\breported\\s+by\\b",
+        "(?i)\\bas\\s+(?:shown|reported|described)\\s+(?:in|by)\\b",
+        "(?i)已有研究",
+        "(?i)此前",
+        "(?i)文献"
+      ]
+    }
+  ],
+  "qualifier_patterns": {
+    "dataset": [
+      "^(?i:\\s*(?:on|over|using|with)\\s+(?:the\\s+)?)(?P<v>[A-Z][A-Za-z0-9 .-]{1,60}?)(?=\\s*(?:task|dataset|benchmark|corpus|,|\\.|;|$))",
+      "^(?i:\\s*(?:on|over)\\s+)(?P<v>WMT\\s?\\d{4}(?:\\s+[A-Za-z-]+)?)"
+    ],
+    "task": [
+      "^\\s*(?i:(?:on|for)\\s+(?:the\\s+)?)(?P<v>[a-z][A-Za-z-]*(?:\\s+[a-z][A-Za-z-]*){0,3})\\s+(?i:task)\\b"
+    ],
+    "metric": [
+      "^\\s*(?i:(?:in|on|for)\\s+)(?P<v>[A-Z][A-Za-z0-9-]{1,12})\\s+(?i:(?:score|points))\\b"
+    ],
+    "delta": [
+      "^\\s*(?i:by\\s+)(?P<v>[+\\-]?\\d+(?:\\.\\d+)?\\s*(?:%|points?|BLEU|accuracy)?)"
+    ],
+    "condition": [
+      "^\\s*(?i:(?:under|at|with)\\s+)(?P<v>[^,.;]{3,60}?)(?=,|\\.|;|$)"
+    ]
+  },
+  "attribution_markers": {
+    "self": [
+      "(?i)\\bwe\\b",
+      "(?i)\\bour\\b",
+      "(?i)\\bthis\\s+work\\b",
+      "(?i)\\bin\\s+this\\s+(?:paper|study)\\b",
+      "(?i)\\bhere\\b",
+      "(?i)\\bpropose(?:d)?\\b",
+      "(?i)\\bintroduce(?:d)?\\b",
+      "(?i)本文",
+      "(?i)我们"
+    ],
+    "other": [
+      "(?i)\\bet\\s+al\\.?",
+      "(?i)\\bprevious(?:ly)?\\b",
+      "(?i)\\bprior\\b",
+      "(?i)\\bearlier\\b",
+      "(?i)\\breported\\s+by\\b",
+      "(?i)\\bas\\s+(?:shown|reported)\\b",
+      "(?i)\\bthem\\b",
+      "(?i)\\btheir\\b",
+      "(?i)已有",
+      "(?i)此前"
+    ]
+  },
+  "polarity": {
+    "positive_cues": [
+      "(?i)\\bimprov",
+      "(?i)\\benhanc",
+      "(?i)\\bincreas",
+      "(?i)\\bboost",
+      "(?i)\\bbetter",
+      "(?i)\\bsuperior",
+      "(?i)\\boutperform",
+      "(?i)提高",
+      "(?i)增强",
+      "(?i)优于"
+    ],
+    "negative_cues": [
+      "(?i)\\bdegrad",
+      "(?i)\\breduc",
+      "(?i)\\bworse",
+      "(?i)\\bdeclin",
+      "(?i)\\bfail",
+      "(?i)\\blow",
+      "(?i)\\bdecreas",
+      "(?i)降低",
+      "(?i)下降",
+      "(?i)失败"
+    ],
+    "unknown": "A conclusion whose polarity cue cannot be resolved is stored with polarity 'unknown' and listed in uncertainty."
+  },
+  "prefix_patterns": {
+    "comment": "Unanchored patterns run over the sentence preamble (the text before the cue). A condition usually arrives before the verb, so a value that is only peeled from the tail loses the dataset that produced it.",
+    "dataset": [
+      "(?i:(?:on|over|for)\\s+(?:the\\s+)?)(?P<v>WMT\\s?\\d{4}(?:\\s+[A-Za-z-]+)*?)(?=\\s*(?:task|dataset|benchmark|corpus|translation|,|\\.|;|$))",
+      "(?i:(?:on|over|for)\\s+(?:the\\s+)?)(?P<v>[A-Z][A-Za-z0-9 .-]{1,60}?)(?=\\s+(?:task|dataset|benchmark|corpus)\\b)",
+      "在(?P<v>WMT\\s?\\d{4}[A-Za-z\\u4e00-\\u9fff\\-]{0,20}?)(?=数据集|任务|语料库|上)"
+    ],
+    "task": [
+      "(?i:(?:on|for|in)\\s+(?:the\\s+)?)(?P<v>[a-z][A-Za-z-]*(?:\\s+[a-z][A-Za-z-]*){0,3})\\s+(?i:task)\\b"
+    ]
+  }
+}

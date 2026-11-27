@@ -1,0 +1,31 @@
+{
+  "doi": "10.5555/example.0002",
+  "title": "Revisiting Sparse Attention: A Reproduction Study",
+  "authors": [{"given": "Third", "surname": "Author"}],
+  "license": "CC-BY-4.0",
+  "comment": "Fictional example material. Reuses the method concept and reports a different value for the same dataset, which is what the value_conflict record is for.",
+  "article": {
+    "body": {
+      "sec": [
+        {
+          "title": "Results",
+          "p": [
+            {
+              "id": "ex-b-p1",
+              "text": "On the WMT 2014 English-to-German dataset we reproduce SparseFormer at 26.9 BLEU. Our model uses the same top-k gating as the original design."
+            }
+          ]
+        },
+        {
+          "title": "Discussion",
+          "p": [
+            {
+              "id": "ex-b-p2",
+              "text": "These findings contradict the conclusion that learned sparsity improves translation quality. Prior work reported larger gains, but our model fails to reach them."
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

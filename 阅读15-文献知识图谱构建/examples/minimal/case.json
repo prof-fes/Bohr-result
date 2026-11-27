@@ -1,0 +1,15 @@
+{
+  "case_id": "example-two-paragraph-papers",
+  "comment": "Minimal example input for paper-kg. Fictional material written for this example; not a real paper and not a test case.",
+  "inputs": [
+    "input/primary-material.json",
+    "input/secondary-material.json"
+  ],
+  "output_contract": {
+    "fields": ["entities", "relations", "evidence", "queries", "conflicts", "merges", "sources"]
+  },
+  "questions": [
+    "What does SparseFormer use, and where was it evaluated?",
+    "What BLEU values are reported for SparseFormer on WMT 2014 English-to-German?"
+  ]
+}

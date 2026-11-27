@@ -1,0 +1,34 @@
+{
+  "doi": "10.5555/example.0001",
+  "title": "SparseFormer: Learned Sparse Attention for Low-Resource Machine Translation",
+  "authors": [
+    {"given": "Example", "surname": "Author"},
+    {"given": "Second", "surname": "Author"}
+  ],
+  "license": "CC-BY-4.0",
+  "comment": "Fictional example material, written for this skill's example. Two paragraphs, enough to show node creation, a relation, a value with its condition, and a conclusion.",
+  "article": {
+    "body": {
+      "sec": [
+        {
+          "title": "Abstract",
+          "p": [
+            {
+              "id": "ex-a-p1",
+              "text": "We propose SparseFormer, a sparse attention architecture for low-resource machine translation. SparseFormer uses a learned sparsity mask and keeps the standard encoder-decoder structure of the Transformer."
+            }
+          ]
+        },
+        {
+          "title": "Results",
+          "p": [
+            {
+              "id": "ex-a-p2",
+              "text": "On the WMT 2014 English-to-German translation task, SparseFormer achieves 27.4 BLEU, outperforming the Transformer baseline by 1.1 BLEU. Our results support the conclusion that learned sparsity improves translation quality."
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
