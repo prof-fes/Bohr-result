@@ -1,0 +1,7 @@
+﻿{
+  "case_id": "example-001",
+  "inputs": ["../../../corpus/attention.pdf"],
+  "output_contract": {
+    "fields": ["title", "authors", "abstract", "page_count", "sections", "tables", "references"]
+  }
+}
