@@ -1,7 +1,7 @@
 ﻿# Benchmark: 20 claims + 5 questions on a synthetic paper
 
 `fixture_paper.md` is a short paper written for this skill. It is synthetic on
-purpose: every sentence is authored here, so the labels in `claims.jsonl` and
+purpose: every sentence is authored here, so the labels in `claims.json` and
 `questions.json` are ground truth that a reader can check by reading the source,
 not a dump of the extractor's own output.
 
@@ -9,7 +9,7 @@ not a dump of the extractor's own output.
 |-|-|
 | `fixture_paper.md` | the English fixture (5 sections, ~350 words, 8 numbers) |
 | `fixture_paper_zh.md` | the same paper in Chinese, for the CJK path |
-| `claims.jsonl` | 20 atomic assertions: subject, accepted relation ids, object, qualifiers, the **verbatim quote**, the block id |
+| `claims.json` | 20 atomic assertions: subject, accepted relation ids, object, qualifiers, the **verbatim quote**, the block id |
 | `questions.json` | 5 task questions with the answer string, the acceptable block ids and the expected status |
 | `run_benchmark.py` | runs the extractor on the fixture and scores it |
 
@@ -41,10 +41,10 @@ Measured on 2026-11-27 with `--now 2026-01-01T00:00:00+00:00`:
 
 ```
 claims_extracted        23
-claims_published        20
+claims_published        23
 label_recall            1.0     (20/20)
 matched_minimal_rate    0.9
-mean_quote_coverage     0.62
+mean_quote_coverage     0.77
 question_hit_rate       1.0     (5/5)
 verification            pass
 ```

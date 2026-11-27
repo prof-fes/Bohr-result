@@ -367,7 +367,7 @@ examples/benchmark/           20 labelled claims, 5 labelled questions, a runner
 `paper-structure-parser` 1.0.0, vendored unchanged except for three fixes found by
 running it on real papers (a paragraph-splitting bug when a page's body size
 differed from the document estimate, a hyphenation join that broke compounds, and
-typeset ligatures). Provenance and diffs are in `reference/DESIGN.md`.
+typeset ligatures). Provenance and diffs are in `reference/DESIGN_AND_TROUBLESHOOTING.md`.
 
 Version 1.0.0 · schema 1.0 · vocabulary 1.0 · Python 3.8+ · standard library only.
 Maintenance: add a relation or cue in `config/relations.json`, re-run

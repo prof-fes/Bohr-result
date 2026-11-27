@@ -65,7 +65,7 @@ claim is refused rather than published.
 `scripts/pdfkit/` and `scripts/parse_documents.py` come from
 `paper-structure-parser` 1.0.0 (written for the earlier 阅读01 challenge); they are
 vendored unchanged except for three fixes found by running the reader on real
-papers. `reference/DESIGN.md` records the diffs. The synthetic fixture papers in
+papers. `reference/DESIGN_AND_TROUBLESHOOTING.md` records the diffs. The synthetic fixture papers in
 `examples/benchmark/` were written for this skill and may be reused freely.
 
 Version 1.0.0 · schema 1.0 · vocabulary 1.0 · Python 3.8+ · no third-party runtime
