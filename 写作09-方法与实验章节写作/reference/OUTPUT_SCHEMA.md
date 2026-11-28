@@ -19,7 +19,7 @@
 | `changes` | list | `{kind, ...}`：`generated`/`reused_sentence`/`rejected_draft_sentence`/`conflict_resolution`/`trimmed_to_budget`/`verification_failure` |
 | `sources` | list | 每个材料：`source`、`kind`、`format`、`chars`、`lines` |
 | `artifacts` | obj | 文件名 → `{bytes}` |
-| `output_contract` | obj | `fields`、`satisfied`、`missing`、`empty`、`brief`、`routes` |
+| `output_contract` | obj | `fields`、`satisfied`、`missing`、`empty`、`brief`、`routes`；字段名先查别名表，再用关键词兜底（含 `split` → 划分、`baseline`/`comparison` → 对照、`param` → 参数表、`step` → 步骤、`limitation`/`failure` → 限制、`method`/`chapter` → 正文），仍匹配不到才写 `null` |
 | `verification` | obj | 同 `verification.json`（`status`、`checks_total`、`checks[]`） |
 | `<field>` | 任意 | case 要求的每个字段各一个顶层键；路由不到为 `null` |
 

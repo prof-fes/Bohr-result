@@ -76,9 +76,7 @@ def cmd_contract(args):
     fields = (analysis.case.output_contract or {}).get("fields") or []
     routable, unroutable = [], []
     for field in fields:
-        value, kind = pipeline.route_field(field, {})
-        key = pipeline._norm_field(field)
-        if key in pipeline.ROUTES or value is not None:
+        if pipeline.route_target(field) is not None:
             routable.append(field)
         else:
             unroutable.append(field)

@@ -26,7 +26,7 @@ description: Evidence-bound writing of the Methods and Experiments chapter (方�
 |---|---|
 | "根据这些配置、日志和代码写出第 4 章方法与实验" | `methods.md`：步骤表 + 参数表 + 数据集表 + 对照表 + 清单 + 限制 + 待确认 |
 | "把实验记录整理成可复现的方法章节" | 同上，另加 `claims.json`（逐句证据）与 `numbers.json` 等价物（`result.json.numbers`） |
-| "检查这一章和配置/日志对不对得上" | `check --dir OUT`：37 条不变量，不重写正文，只报告哪一条不成立 |
+| "检查这一章和配置/日志对不对得上" | `check --dir OUT`：28 条不变量（29 项检查），不重写正文，只报告哪一条不成立 |
 | "参数表/Dataset 表/复现清单要带来源" | `parameters.csv`、`datasets.csv`、`checklist.csv`，每行末列是 `文件:行号` |
 | "哪些材料还缺？需要作者补什么？" | `open_questions.md` + `gaps.csv`：每条缺口都有一句可回答的追问 |
 

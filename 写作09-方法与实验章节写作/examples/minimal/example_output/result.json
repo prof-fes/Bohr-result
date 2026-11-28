@@ -7,7 +7,7 @@
   ],
   "skill": "paper-methods",
   "version": "1.0.0",
-  "generated_at": "2026-11-28T18:39:47",
+  "generated_at": "2026-11-28T18:43:42",
   "input": {
     "root": "submission\\examples\\minimal",
     "case_path": "submission\\examples\\minimal\\case.json",
@@ -440,7 +440,7 @@
       "bytes": 1008
     },
     "result.json": {
-      "bytes": 24442
+      "bytes": 25731
     },
     "results.json": {
       "bytes": 244
@@ -495,7 +495,7 @@
     "routes": {
       "methods_section": "chapter:markdown",
       "parameter_table": "parameters:rows",
-      "dataset_split": "unrouted",
+      "dataset_split": "splits:rows",
       "reproducibility": "checklist:rows",
       "limitations": "limitations:rows",
       "open_questions": "questions:rows"
@@ -838,14 +838,72 @@
   ],
   "dataset_split": [
     {
-      "id": "D01",
+      "dataset_id": "D01",
       "name": "ToyMasks",
       "version": "v0.3",
-      "size": "1,400",
-      "split": "train=980 / val=210 / test=210（0.7 : 0.15 : 0.15）",
+      "total": 1400,
+      "counts": {
+        "train": 980,
+        "val": 210,
+        "test": 210
+      },
+      "ratios": {
+        "train": 0.7,
+        "val": 0.15,
+        "test": 0.15
+      },
+      "split_text": "train=980 / val=210 / test=210（0.7 : 0.15 : 0.15）",
       "split_method": "数据按 7:1.5:1.5 随机划分",
-      "preprocessing": "max_length=128, 归一化",
-      "source": "configs\\seg.json:6"
+      "preprocessing": [
+        "max_length=128",
+        "归一化"
+      ],
+      "purpose": "训练、验证与测试",
+      "sources": [
+        {
+          "source": "configs\\seg.json:5",
+          "what": "preprocessing"
+        },
+        {
+          "source": "configs\\seg.json:6",
+          "what": "dataset version"
+        },
+        {
+          "source": "configs\\seg.json:7",
+          "what": "train ratio"
+        },
+        {
+          "source": "configs\\seg.json:7",
+          "what": "val ratio"
+        },
+        {
+          "source": "configs\\seg.json:7",
+          "what": "test ratio"
+        },
+        {
+          "source": "logs\\train.log:6",
+          "what": "train size"
+        },
+        {
+          "source": "logs\\train.log:7",
+          "what": "val size"
+        },
+        {
+          "source": "logs\\train.log:8",
+          "what": "test size"
+        },
+        {
+          "source": "logs\\train.log:5",
+          "what": "total size"
+        },
+        {
+          "source": "notes\\procedure.md:9",
+          "what": "split method"
+        }
+      ],
+      "issues": [],
+      "name_source": "configs\\seg.json:6",
+      "notes": []
     }
   ],
   "reproducibility": [

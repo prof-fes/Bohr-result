@@ -235,24 +235,93 @@ ROUTES = {
     "status": ("status", "scalar"),
     "tables": ("tables", "text"),
     "表格": ("tables", "text"),
+    # synonyms seen in real output_contract lists
+    "methodsandexperiments": ("chapter", "markdown"),
+    "methodandexperiment": ("chapter", "markdown"),
+    "methodsexperiments": ("chapter", "markdown"),
+    "methodandexperiments": ("chapter", "markdown"),
+    "experimentsection": ("chapter", "markdown"),
+    "experimentchapter": ("chapter", "markdown"),
+    "experimentalsection": ("chapter", "markdown"),
+    "methodsandexperimentssection": ("chapter", "markdown"),
+    "paramtable": ("parameters", "rows"),
+    "parametertablecsv": ("parameters", "rows"),
+    "hyperparameterstable": ("parameters", "rows"),
+    "datasettable": ("datasets", "rows"),
+    "datasetsplit": ("splits", "rows"),
+    "datasplits": ("splits", "rows"),
+    "comparisontable": ("baselines", "rows"),
+    "comparisontables": ("baselines", "rows"),
+    "baselinetable": ("baselines", "rows"),
+    "baselinetables": ("baselines", "rows"),
+    "resultstable": ("results", "rows"),
+    "mainresults": ("results", "rows"),
+    "mainresult": ("results", "rows"),
+    "runcommand": ("commands", "list"),
+    "runcommands": ("commands", "list"),
+    "trainingcommand": ("commands", "list"),
+    "evaluationcommand": ("commands", "list"),
+    "failuremodes": ("limitations", "rows"),
+    "failures": ("limitations", "rows"),
+    "gaplist": ("gaps", "rows"),
+    "steptable": ("steps", "rows"),
+    "stepsequence": ("steps", "rows"),
+    "methodsteps": ("steps", "rows"),
+    "reproducibilityinfo": ("checklist", "rows"),
+    "reproductionchecklist": ("checklist", "rows"),
 }
+
+#: fallback keyword routing, most specific first (used only when no exact alias)
+TOKEN_ROUTES = [
+    (("split", "划分"), ("splits", "rows")),
+    (("baseline", "comparison", "compare", "对照", "基线", "对比"), ("baselines", "rows")),
+    (("limitation", "failure", "失效", "局限", "限制"), ("limitations", "rows")),
+    (("reproduc", "checklist", "复现"), ("checklist", "rows")),
+    (("hyperparam", "parameter", "param", "参数", "超参"), ("parameters", "rows")),
+    (("procedure", "step", "步骤", "流程"), ("steps", "rows")),
+    (("metric", "指标"), ("metrics", "list")),
+    (("seed", "种子"), ("seeds", "list")),
+    (("command", "命令"), ("commands", "list")),
+    (("hardware", "environment", "环境", "硬件"), ("environment", "dict")),
+    (("result", "score", "结果"), ("results", "rows")),
+    (("dataset", "corpus", "数据", "语料"), ("datasets", "rows")),
+    (("setup", "experiment", "实验"), ("setup", "text")),
+    (("question", "待确认", "追问"), ("questions", "rows")),
+    (("gap", "缺口"), ("gaps", "rows")),
+    (("uncertain", "不确定"), ("uncertainty", "dict")),
+    (("evidence", "provenance", "source", "证据", "来源"), ("evidence", "rows")),
+    (("verification", "校验"), ("verification", "dict")),
+    (("method", "chapter", "manuscript", "draft", "section", "方法", "章节", "正文", "稿件"),
+     ("chapter", "markdown")),
+]
 
 
 def _norm_field(name):
     return re.sub(r"[^0-9a-z\u4e00-\u9fff]+", "", str(name).lower())
 
 
-def route_field(name, ctx):
-    """Map a contract field name to something the run actually produced."""
+def route_target(name):
+    """Which produced artefact a contract field names, or ``None``."""
     key = _norm_field(name)
     if not key:
-        return None, None
+        return None
     route = ROUTES.get(key)
     if route is None:
         for alias, candidate in ROUTES.items():
             if len(alias) >= 4 and (key.startswith(alias) or key.endswith(alias)):
                 route = candidate
                 break
+    if route is None:
+        for keywords, candidate in TOKEN_ROUTES:
+            if any(word in key for word in keywords):
+                route = candidate
+                break
+    return route
+
+
+def route_field(name, ctx):
+    """Map a contract field name to something the run actually produced."""
+    route = route_target(name)
     if route is None:
         return None, None
     target, kind = route
