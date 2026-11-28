@@ -1,0 +1,10 @@
+{
+  "case_id": "demo-broken-manuscript",
+  "title": "Demo: a manuscript that does not compile",
+  "authors": ["Demo Author"],
+  "inputs": ["main.tex", "styles/shortcuts.sty", "refs.bib"],
+  "output_contract": {
+    "fields": ["main_tex", "pdf", "compile_status", "errors", "fixes", "gaps",
+               "checks", "toolchain", "reproduce"]
+  }
+}

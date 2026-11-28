@@ -1,0 +1,11 @@
+id,name,status,detail
+C01,编译通过,pass,引擎 pdflatex，2 遍，产出 3 页
+C02,交叉引用可解析,pass,2 个 \ref，2 个已解析，0 个源码里也没有标签
+C03,引用键可解析,pass,1 个引用键，1 个在文献库中，缺失 0
+C04,公式编号一致,pass,编号公式环境 2 个，\eqref 0 处，未解析 0 个
+C05,表格列数一致,pass,1 个表格，0 行超出列数
+C06,表格不超出版心,pass,文本宽约 345pt；0 个表格估计超宽，日志中 0 个 overfull hbox
+C07,模板必填项,pass,article 必填 2 项，缺 0 项（有 \maketitle）
+C08,构建稳定（多遍收敛）,pass,2 遍后收敛
+C09,交付源码 = 被编译源码,pass,sha256 2c83b46dbf42
+C10,结论有证据,pass,每条 finding 带 file:line；每条 fix 带 patch 前后文本

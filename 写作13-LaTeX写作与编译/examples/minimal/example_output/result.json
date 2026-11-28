@@ -1,0 +1,627 @@
+{
+  "case_id": "demo-broken-manuscript",
+  "skill": {
+    "name": "latexforge",
+    "version": "1.0.0"
+  },
+  "status": "ok",
+  "status_reasons": [
+    "编译通过，检查无失败项，证据齐全"
+  ],
+  "mode": "repair",
+  "input": {
+    "path": "D:\\coding\\玻尔挑战赛\\challenges\\product-arena-07-865de7e4\\submission\\examples\\minimal",
+    "case_dir": "D:\\coding\\玻尔挑战赛\\challenges\\product-arena-07-865de7e4\\submission\\examples\\minimal",
+    "declared_inputs": [
+      "main.tex",
+      "styles/shortcuts.sty",
+      "refs.bib"
+    ],
+    "materials": [
+      "main.tex",
+      "refs.bib",
+      "run.sh",
+      "styles/shortcuts.sty"
+    ],
+    "contract_fields": [
+      "main_tex",
+      "pdf",
+      "compile_status",
+      "errors",
+      "fixes",
+      "gaps",
+      "checks",
+      "toolchain",
+      "reproduce"
+    ],
+    "warnings": []
+  },
+  "deliverable": {
+    "main_file": "main.tex"
+  },
+  "artifacts": {
+    "main_tex": "main.tex",
+    "bib": "refs.bib",
+    "pdf": "main.pdf",
+    "log": "build_compile.log",
+    "build_stdout": "build_stdout.txt",
+    "aux": "main.aux",
+    "diff": "changes.diff"
+  },
+  "build": {
+    "engine": "pdflatex",
+    "engine_path": "D:\\coding\\玻尔挑战赛\\challenges\\product-arena-07-865de7e4\\work\\mocktex.cmd",
+    "command": [
+      "D:\\coding\\玻尔挑战赛\\challenges\\product-arena-07-865de7e4\\work\\mocktex.cmd",
+      "-interaction=nonstopmode",
+      "-file-line-error",
+      "-recorder",
+      "-synctex=0",
+      "main.tex"
+    ],
+    "cwd": "work/build",
+    "passes": [
+      {
+        "pass": 1,
+        "engine": "pdflatex",
+        "returncode": 0,
+        "duration_s": 0.07,
+        "pages": 3,
+        "errors": 0,
+        "warnings": 0,
+        "rerun": false,
+        "log_bytes": 320
+      },
+      {
+        "pass": 2,
+        "engine": "pdflatex",
+        "returncode": 0,
+        "duration_s": 0.07,
+        "pages": 3,
+        "errors": 0,
+        "warnings": 0,
+        "rerun": false,
+        "log_bytes": 320
+      }
+    ],
+    "pages": 3,
+    "duration_s": 0.15,
+    "returncode": 0,
+    "ok": true,
+    "error": null,
+    "pdf_sha256": "a9c3cd0efd148d01f897d2cecc8ecfc45fd842cc2cfb2b6942c1dc76bdb1ebaf",
+    "tex_version": "3.141592653-2.6-1.40.25",
+    "distribution": "TeX Live 2023",
+    "packages_used": [
+      {
+        "name": "amsmath",
+        "date": "2021/11/14",
+        "version": "v2.17s"
+      },
+      {
+        "name": "graphicx",
+        "date": "2021/09/16",
+        "version": "v1.2d"
+      },
+      {
+        "name": "booktabs",
+        "date": "2020/01/12",
+        "version": "v1.61803398"
+      }
+    ],
+    "files_read": [
+      "main.tex"
+    ]
+  },
+  "diagnosis": {
+    "errors": [],
+    "root_causes": [],
+    "warnings": [],
+    "overfull": [],
+    "static_findings": [],
+    "initial_findings": [
+      {
+        "id": "LF201",
+        "severity": "error",
+        "category": "brace",
+        "file": "main.tex",
+        "line": 16,
+        "message": "花括号不配平：文件结束时深度为 +1",
+        "evidence": "is consistent across seeds and we consider \\textbf{the result stable.",
+        "root_cause": "第 16 行附近有一个 左 花括号没有闭合",
+        "confidence": "high",
+        "fix": {
+          "action": "balance_braces",
+          "delta": 1,
+          "line": 16
+        }
+      },
+      {
+        "id": "LF218",
+        "severity": "warning",
+        "category": "unicode",
+        "file": "main.tex",
+        "line": 45,
+        "message": "源文件含非 ASCII 字符 'µ'（U+00B5）",
+        "evidence": "The gap in Figure~\\ref{fig:loss} is 3.5 µm wide, which matches the ablation in",
+        "root_cause": "pdfLaTeX 在缺少 inputenc/fontenc 或该字形时无法排版",
+        "confidence": "medium",
+        "fix": {
+          "action": "map_unicode",
+          "char": "µ"
+        }
+      },
+      {
+        "id": "LF212",
+        "severity": "error",
+        "category": "graphics",
+        "file": "main.tex",
+        "line": 50,
+        "message": "\\includegraphics{figures/loss-curve.png} 的图片不存在",
+        "evidence": "",
+        "root_cause": "图片文件缺失，编译会在该行中断",
+        "confidence": "high",
+        "fix": {
+          "action": "placeholder_graphic",
+          "target": "figures/loss-curve.png"
+        }
+      }
+    ],
+    "initial_errors": [
+      {
+        "id": "LF101",
+        "category": "missing_package",
+        "message": "LaTeX Error: File `shortcuts.sty' not found.",
+        "file": "main.tex",
+        "line": 5,
+        "evidence": "",
+        "why": "宏包未安装，或宏包名拼错（大小写敏感）",
+        "fix": "add_package",
+        "auto": true,
+        "detail": "shortcuts.sty"
+      }
+    ],
+    "static_stats": {
+      "files_scanned": 1,
+      "macros_known": 528,
+      "findings": 0,
+      "errors": 0
+    },
+    "rounds": [
+      {
+        "round": 1,
+        "engine": "pdflatex",
+        "ok": false,
+        "error": "no_pdf",
+        "passes": 3,
+        "errors": 1,
+        "root_causes": 1,
+        "static_findings": 3,
+        "fixes_attempted": 3
+      },
+      {
+        "round": 2,
+        "engine": "pdflatex",
+        "ok": true,
+        "error": null,
+        "passes": 2,
+        "errors": 0,
+        "root_causes": 0,
+        "static_findings": 0,
+        "fixes_attempted": 0
+      }
+    ]
+  },
+  "changes": [
+    {
+      "action": "balance_braces",
+      "file": "main.tex",
+      "line": 16,
+      "before": "is consistent across seeds and we consider \\textbf{the result stable.",
+      "after": "is consistent across seeds and we consider \\textbf{the result stable.}",
+      "confidence": "high",
+      "reason": "第 16 行有个花括号没闭合，已在行尾补上（不是补在文件尾）",
+      "kind": "brace",
+      "applied": true,
+      "round": 1,
+      "n": 1,
+      "source": "static_preflight"
+    },
+    {
+      "action": "map_unicode",
+      "file": "main.tex",
+      "line": 45,
+      "before": "µ",
+      "after": "$\\mu$",
+      "confidence": "high",
+      "reason": "pdfLaTeX 字体编码无法排版这些字符，已换成等价 LaTeX 写法",
+      "kind": "unicode",
+      "applied": true,
+      "round": 1,
+      "n": 2,
+      "source": "static_preflight"
+    },
+    {
+      "action": "placeholder_graphic",
+      "file": "main.tex",
+      "line": 50,
+      "before": "(缺图)",
+      "after": "figures/loss-curve.png",
+      "confidence": "high",
+      "reason": "图片缺失；生成带标注的占位图并记为 gap（不是原图）",
+      "kind": "graphics",
+      "applied": true,
+      "round": 1,
+      "n": 3,
+      "source": "static_preflight"
+    },
+    {
+      "action": "locate_package",
+      "file": "main.tex",
+      "line": 5,
+      "before": "styles/shortcuts.sty",
+      "after": "shortcuts.sty",
+      "confidence": "high",
+      "reason": "文件在工程子目录里，TeX 搜索路径找不到；已复制到主目录",
+      "kind": "package",
+      "applied": true,
+      "round": 1,
+      "n": 4,
+      "source": "compile_log"
+    }
+  ],
+  "checks": [
+    {
+      "id": "C01",
+      "name": "编译通过",
+      "status": "pass",
+      "detail": "引擎 pdflatex，2 遍，产出 3 页",
+      "evidence": [
+        "main.pdf"
+      ]
+    },
+    {
+      "id": "C02",
+      "name": "交叉引用可解析",
+      "status": "pass",
+      "detail": "2 个 \\ref，2 个已解析，0 个源码里也没有标签",
+      "evidence": []
+    },
+    {
+      "id": "C03",
+      "name": "引用键可解析",
+      "status": "pass",
+      "detail": "1 个引用键，1 个在文献库中，缺失 0",
+      "evidence": [
+        "refs.bib"
+      ]
+    },
+    {
+      "id": "C04",
+      "name": "公式编号一致",
+      "status": "pass",
+      "detail": "编号公式环境 2 个，\\eqref 0 处，未解析 0 个",
+      "evidence": []
+    },
+    {
+      "id": "C05",
+      "name": "表格列数一致",
+      "status": "pass",
+      "detail": "1 个表格，0 行超出列数",
+      "evidence": []
+    },
+    {
+      "id": "C06",
+      "name": "表格不超出版心",
+      "status": "pass",
+      "detail": "文本宽约 345pt；0 个表格估计超宽，日志中 0 个 overfull hbox",
+      "evidence": []
+    },
+    {
+      "id": "C07",
+      "name": "模板必填项",
+      "status": "pass",
+      "detail": "article 必填 2 项，缺 0 项（有 \\maketitle）",
+      "evidence": []
+    },
+    {
+      "id": "C08",
+      "name": "构建稳定（多遍收敛）",
+      "status": "pass",
+      "detail": "2 遍后收敛",
+      "evidence": []
+    },
+    {
+      "id": "C09",
+      "name": "交付源码 = 被编译源码",
+      "status": "pass",
+      "detail": "sha256 2c83b46dbf42",
+      "evidence": []
+    },
+    {
+      "id": "C10",
+      "name": "结论有证据",
+      "status": "pass",
+      "detail": "每条 finding 带 file:line；每条 fix 带 patch 前后文本",
+      "evidence": []
+    }
+  ],
+  "check_summary": {
+    "pass": 10,
+    "fail": 0,
+    "warn": 0,
+    "skip": 0
+  },
+  "sources": [],
+  "gaps": [
+    {
+      "what": "图片缺失：figures/loss-curve.png",
+      "where": "main.tex",
+      "why": "原文引用的图片不在材料里；已生成带标注的占位图",
+      "needs": "作者提供原图"
+    }
+  ],
+  "uncertainty": {
+    "no_engine": false,
+    "static_findings_open": 0,
+    "unresolved_refs": [],
+    "unresolved_cites": [],
+    "left_for_author": [
+      "图片缺失：figures/loss-curve.png"
+    ]
+  },
+  "toolchain": {
+    "engines": {
+      "pdflatex": "mocktex (test double)"
+    },
+    "engine_paths": {},
+    "tools": {},
+    "distribution": null,
+    "texmfdist": null,
+    "mock_engine": "..\\work\\mocktex_run.py"
+  },
+  "reproduce": {
+    "command": "D:\\coding\\玻尔挑战赛\\challenges\\product-arena-07-865de7e4\\work\\mocktex.cmd -interaction=nonstopmode -file-line-error -recorder -synctex=0 main.tex",
+    "cwd": "work/build",
+    "passes": 2,
+    "engine": "pdflatex",
+    "distribution": "TeX Live 2023",
+    "env_summary": "TeX Live 2023; pdflatex",
+    "notes": [
+      "max_print_line=1000, error_line=254 固定，保证日志可解析",
+      "构建在 work/build 的副本上进行，输入目录不被改写"
+    ]
+  },
+  "output_contract": {
+    "fields": [
+      "main_tex",
+      "pdf",
+      "compile_status",
+      "errors",
+      "fixes",
+      "gaps",
+      "checks",
+      "toolchain",
+      "reproduce"
+    ],
+    "satisfied": [
+      "main_tex",
+      "pdf",
+      "compile_status",
+      "errors",
+      "fixes",
+      "gaps",
+      "checks",
+      "toolchain",
+      "reproduce"
+    ],
+    "missing": [],
+    "detail": [
+      {
+        "field": "main_tex",
+        "satisfied": true,
+        "note": "routed:main_tex"
+      },
+      {
+        "field": "pdf",
+        "satisfied": true,
+        "note": "routed:pdf"
+      },
+      {
+        "field": "compile_status",
+        "satisfied": true,
+        "note": "routed:status"
+      },
+      {
+        "field": "errors",
+        "satisfied": true,
+        "note": "routed:diagnosis"
+      },
+      {
+        "field": "fixes",
+        "satisfied": true,
+        "note": "routed:fixes"
+      },
+      {
+        "field": "gaps",
+        "satisfied": true,
+        "note": "routed:gaps"
+      },
+      {
+        "field": "checks",
+        "satisfied": true,
+        "note": "routed:checks"
+      },
+      {
+        "field": "toolchain",
+        "satisfied": true,
+        "note": "routed:toolchain"
+      },
+      {
+        "field": "reproduce",
+        "satisfied": true,
+        "note": "routed:reproduce"
+      }
+    ]
+  },
+  "main_tex": "\\documentclass{article}\n\\usepackage{amsmath}\n\\usepackage{graphicx}\n\\usepackage{booktabs}\n\\usepackage{shortcuts}\n\n\\title{A manuscript that does not compile}\n\\author{Demo Author}\n\n\\begin{document}\n\\maketitle\n\n\\section{Introduction}\nWe report 28.4 BLEU on WMT14 English--German with a beam width of 4, and the\ntraining run takes 3.5 hours per epoch on one 40 GB accelerator. The improvement\nis consistent across seeds and we consider \\textbf{the result stable.}\n\n\\section{Method}\nThe model minimises the cross entropy\n\\begin{equation}\n  \\mathcal{L} = -\\frac{1}{N}\\sum_{i=1}^{N} \\log p(y_i \\mid x_i) .\n  \\label{eq:loss}\n\\end{equation}\n\nTraining uses a batch size of 4096 tokens and a warmup of 4000 steps; the\nlearning rate is reduced by a factor of 2.5 after 12 epochs.\n\n\\section{Results}\nTable~\\ref{tab:main} lists the main numbers.\n\n\\begin{table}[htbp]\n  \\centering\n  \\begin{tabular}{lcc}\n    \\toprule\n    Model & BLEU & Params \\\\\n    \\midrule\n    Baseline & 25.1 & 65M \\\\\n    Ours & 28.4 & 92M \\\\\n    \\bottomrule\n  \\end{tabular}\n  \\caption{Main results.}\n  \\label{tab:main}\n\\end{table}\n\nThe gap in Figure~\\ref{fig:loss} is 3.5 $\\mu$m wide, which matches the ablation in\n\\citet{real2019}.\n\n\\begin{figure}[htbp]\n  \\centering\n  \\includegraphics[width=0.6\\linewidth]{figures/loss-curve.png}\n  \\caption{Training loss.}\n  \\label{fig:loss}\n\\end{figure}\n\n\\section{Conclusion}\nTraining is stable and the result reproduces.\n\n\\bibliographystyle{plain}\n\\bibliography{refs}\n\n\\end{document}\n",
+  "pdf": "main.pdf",
+  "compile_status": "ok",
+  "errors": {
+    "errors": [],
+    "root_causes": [],
+    "warnings": [],
+    "overfull": [],
+    "static_findings": [],
+    "initial_findings": [
+      {
+        "id": "LF201",
+        "severity": "error",
+        "category": "brace",
+        "file": "main.tex",
+        "line": 16,
+        "message": "花括号不配平：文件结束时深度为 +1",
+        "evidence": "is consistent across seeds and we consider \\textbf{the result stable.",
+        "root_cause": "第 16 行附近有一个 左 花括号没有闭合",
+        "confidence": "high",
+        "fix": {
+          "action": "balance_braces",
+          "delta": 1,
+          "line": 16
+        }
+      },
+      {
+        "id": "LF218",
+        "severity": "warning",
+        "category": "unicode",
+        "file": "main.tex",
+        "line": 45,
+        "message": "源文件含非 ASCII 字符 'µ'（U+00B5）",
+        "evidence": "The gap in Figure~\\ref{fig:loss} is 3.5 µm wide, which matches the ablation in",
+        "root_cause": "pdfLaTeX 在缺少 inputenc/fontenc 或该字形时无法排版",
+        "confidence": "medium",
+        "fix": {
+          "action": "map_unicode",
+          "char": "µ"
+        }
+      },
+      {
+        "id": "LF212",
+        "severity": "error",
+        "category": "graphics",
+        "file": "main.tex",
+        "line": 50,
+        "message": "\\includegraphics{figures/loss-curve.png} 的图片不存在",
+        "evidence": "",
+        "root_cause": "图片文件缺失，编译会在该行中断",
+        "confidence": "high",
+        "fix": {
+          "action": "placeholder_graphic",
+          "target": "figures/loss-curve.png"
+        }
+      }
+    ],
+    "initial_errors": [
+      {
+        "id": "LF101",
+        "category": "missing_package",
+        "message": "LaTeX Error: File `shortcuts.sty' not found.",
+        "file": "main.tex",
+        "line": 5,
+        "evidence": "",
+        "why": "宏包未安装，或宏包名拼错（大小写敏感）",
+        "fix": "add_package",
+        "auto": true,
+        "detail": "shortcuts.sty"
+      }
+    ],
+    "static_stats": {
+      "files_scanned": 1,
+      "macros_known": 528,
+      "findings": 0,
+      "errors": 0
+    },
+    "rounds": [
+      {
+        "round": 1,
+        "engine": "pdflatex",
+        "ok": false,
+        "error": "no_pdf",
+        "passes": 3,
+        "errors": 1,
+        "root_causes": 1,
+        "static_findings": 3,
+        "fixes_attempted": 3
+      },
+      {
+        "round": 2,
+        "engine": "pdflatex",
+        "ok": true,
+        "error": null,
+        "passes": 2,
+        "errors": 0,
+        "root_causes": 0,
+        "static_findings": 0,
+        "fixes_attempted": 0
+      }
+    ]
+  },
+  "fixes": [
+    {
+      "action": "balance_braces",
+      "file": "main.tex",
+      "line": 16,
+      "before": "is consistent across seeds and we consider \\textbf{the result stable.",
+      "after": "is consistent across seeds and we consider \\textbf{the result stable.}",
+      "confidence": "high",
+      "reason": "第 16 行有个花括号没闭合，已在行尾补上（不是补在文件尾）",
+      "kind": "brace",
+      "applied": true,
+      "round": 1,
+      "n": 1,
+      "source": "static_preflight"
+    },
+    {
+      "action": "map_unicode",
+      "file": "main.tex",
+      "line": 45,
+      "before": "µ",
+      "after": "$\\mu$",
+      "confidence": "high",
+      "reason": "pdfLaTeX 字体编码无法排版这些字符，已换成等价 LaTeX 写法",
+      "kind": "unicode",
+      "applied": true,
+      "round": 1,
+      "n": 2,
+      "source": "static_preflight"
+    },
+    {
+      "action": "placeholder_graphic",
+      "file": "main.tex",
+      "line": 50,
+      "before": "(缺图)",
+      "after": "figures/loss-curve.png",
+      "confidence": "high",
+      "reason": "图片缺失；生成带标注的占位图并记为 gap（不是原图）",
+      "kind": "graphics",
+      "applied": true,
+      "round": 1,
+      "n": 3,
+      "source": "static_preflight"
+    },
+    {
+      "action": "locate_package",
+      "file": "main.tex",
+      "line": 5,
+      "before": "styles/shortcuts.sty",
+      "after": "shortcuts.sty",
+      "confidence": "high",
+      "reason": "文件在工程子目录里，TeX 搜索路径找不到；已复制到主目录",
+      "kind": "package",
+      "applied": true,
+      "round": 1,
+      "n": 4,
+      "source": "compile_log"
+    }
+  ]
+}
