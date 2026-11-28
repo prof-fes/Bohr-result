@@ -1,0 +1,8 @@
+{
+  "seed": 123,
+  "model": {"name": "ToySeg", "hidden_size": 64, "num_layers": 2, "num_heads": 2},
+  "optimizer": {"type": "adamw", "lr": 1e-3, "weight_decay": 0.05},
+  "train": {"batch_size": 16, "epochs": 6, "max_length": 128},
+  "data": {"dataset_name": "ToyMasks", "version": "v0.3",
+           "train_ratio": 0.7, "val_ratio": 0.15, "test_ratio": 0.15}
+}

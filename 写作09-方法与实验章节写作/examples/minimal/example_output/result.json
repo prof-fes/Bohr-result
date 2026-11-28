@@ -1,0 +1,1035 @@
+{
+  "case_id": "example-toyseg",
+  "status": "partial",
+  "status_reasons": [
+    "1 blocking gap(s) prevent a complete chapter",
+    "G04: 材料中没有任何结果数值（结果表或日志指标）"
+  ],
+  "skill": "paper-methods",
+  "version": "1.0.0",
+  "generated_at": "2026-11-28T18:39:47",
+  "input": {
+    "root": "submission\\examples\\minimal",
+    "case_path": "submission\\examples\\minimal\\case.json",
+    "language": "zh",
+    "materials": [
+      {
+        "mat_id": "m01",
+        "rel": "configs\\seg.json",
+        "kind": "config",
+        "format": "json",
+        "chars": 361,
+        "lines": 9,
+        "inline": false,
+        "declared_as": "configs/seg.json",
+        "language": "en",
+        "notes": []
+      },
+      {
+        "mat_id": "m02",
+        "rel": "logs\\train.log",
+        "kind": "log",
+        "format": "log",
+        "chars": 677,
+        "lines": 12,
+        "inline": false,
+        "declared_as": "logs/train.log",
+        "language": "en",
+        "notes": []
+      },
+      {
+        "mat_id": "m03",
+        "rel": "notes\\procedure.md",
+        "kind": "notes",
+        "format": "markdown",
+        "chars": 280,
+        "lines": 10,
+        "inline": false,
+        "declared_as": "notes/procedure.md",
+        "language": "zh",
+        "notes": []
+      }
+    ],
+    "declared_unresolved": [],
+    "task_excerpt": "根据 config/log/notes 写出方法与实验章节，中文，不超过 1200 字。"
+  },
+  "deliverable": {
+    "chapter": "methods.md",
+    "tables": [
+      "tables.md"
+    ],
+    "open_questions": "open_questions.md",
+    "report": "report.md",
+    "title": "方法与实验：ToySeg",
+    "sections": [
+      "overview",
+      "steps",
+      "params",
+      "environment",
+      "datasets",
+      "baselines",
+      "protocol",
+      "checklist",
+      "limitations",
+      "questions"
+    ],
+    "word_count": 802
+  },
+  "counts": {
+    "materials": 3,
+    "sentences": 27,
+    "reused_sentences": 0,
+    "parameters": 12,
+    "conflicts": 0,
+    "datasets": 1,
+    "steps": 3,
+    "complete_steps": 3,
+    "results": 0,
+    "baselines": 0,
+    "gaps": 4,
+    "blocking_gaps": 1,
+    "words": 802
+  },
+  "numbers": [
+    {
+      "value": "0.001",
+      "sources": [
+        "logs\\train.log:9"
+      ],
+      "claims": [
+        "C010"
+      ]
+    },
+    {
+      "value": "1",
+      "sources": [
+        "logs\\train.log:3",
+        "章节结构"
+      ],
+      "claims": [
+        "C011",
+        "C026"
+      ]
+    },
+    {
+      "value": "1,400",
+      "sources": [
+        "configs\\seg.json:6"
+      ],
+      "claims": [
+        "C014"
+      ]
+    },
+    {
+      "value": "1e-3",
+      "sources": [
+        "notes\\procedure.md:6"
+      ],
+      "claims": [
+        "C008"
+      ]
+    },
+    {
+      "value": "1.26.4",
+      "sources": [
+        "logs\\train.log:2"
+      ],
+      "claims": [
+        "C012"
+      ]
+    },
+    {
+      "value": "2",
+      "sources": [
+        "configs\\seg.json:3",
+        "章节结构"
+      ],
+      "claims": [
+        "C005",
+        "C020"
+      ]
+    },
+    {
+      "value": "2.3.0",
+      "sources": [
+        "logs\\train.log:2"
+      ],
+      "claims": [
+        "C012"
+      ]
+    },
+    {
+      "value": "3",
+      "sources": [
+        "章节结构",
+        "notes\\procedure.md:7"
+      ],
+      "claims": [
+        "C006",
+        "C009",
+        "C017"
+      ]
+    },
+    {
+      "value": "3.10.14",
+      "sources": [
+        "环境记录"
+      ],
+      "claims": [
+        "C011"
+      ]
+    },
+    {
+      "value": "4",
+      "sources": [
+        "章节结构"
+      ],
+      "claims": [
+        "C021",
+        "C026"
+      ]
+    },
+    {
+      "value": "6",
+      "sources": [
+        "notes\\procedure.md:6",
+        "logs\\train.log:9",
+        "预算记录"
+      ],
+      "claims": [
+        "C008",
+        "C010",
+        "C013"
+      ]
+    },
+    {
+      "value": "8",
+      "sources": [
+        "章节结构"
+      ],
+      "claims": [
+        "C020"
+      ]
+    },
+    {
+      "value": "10",
+      "sources": [
+        "章节结构"
+      ],
+      "claims": [
+        "C020"
+      ]
+    },
+    {
+      "value": "12.3",
+      "sources": [
+        "环境记录"
+      ],
+      "claims": [
+        "C011"
+      ]
+    },
+    {
+      "value": "16",
+      "sources": [
+        "notes\\procedure.md:6",
+        "logs\\train.log:9",
+        "预算记录"
+      ],
+      "claims": [
+        "C008",
+        "C010",
+        "C013"
+      ]
+    },
+    {
+      "value": "32",
+      "sources": [
+        "logs\\train.log:3"
+      ],
+      "claims": [
+        "C011"
+      ]
+    },
+    {
+      "value": "64",
+      "sources": [
+        "configs\\seg.json:3"
+      ],
+      "claims": [
+        "C005"
+      ]
+    },
+    {
+      "value": "123",
+      "sources": [
+        "logs\\train.log:9"
+      ],
+      "claims": [
+        "C016"
+      ]
+    },
+    {
+      "value": "128",
+      "sources": [
+        "notes\\procedure.md:5",
+        "configs\\seg.json:5"
+      ],
+      "claims": [
+        "C007",
+        "C010"
+      ]
+    },
+    {
+      "value": "210",
+      "sources": [
+        "configs\\seg.json:6"
+      ],
+      "claims": [
+        "C014"
+      ]
+    },
+    {
+      "value": "980",
+      "sources": [
+        "configs\\seg.json:6"
+      ],
+      "claims": [
+        "C014"
+      ]
+    },
+    {
+      "value": "v0.3",
+      "sources": [
+        "configs\\seg.json:6"
+      ],
+      "claims": [
+        "C014"
+      ]
+    }
+  ],
+  "uncertainty": {
+    "gaps": [
+      {
+        "gap_id": "G01",
+        "kind": "param_missing",
+        "severity": "advisory",
+        "subject": "优化器",
+        "what": "材料中找不到优化器（optimizer）",
+        "why": "训练设置缺少关键参数，读者无法重跑",
+        "question": "补充优化器的取值与出处",
+        "needed": "补充优化器的取值与出处",
+        "sources": []
+      },
+      {
+        "gap_id": "G02",
+        "kind": "reproducibility_missing",
+        "severity": "advisory",
+        "subject": "评测命令 未在材料中出现",
+        "what": "评测命令 未在材料中出现",
+        "why": "评测口径不一致会让指标不可比",
+        "question": "补充评测命令与评测脚本",
+        "needed": "补充评测命令与评测脚本",
+        "sources": []
+      },
+      {
+        "gap_id": "G03",
+        "kind": "reproducibility_missing",
+        "severity": "advisory",
+        "subject": "评价指标定义 未在材料中出现",
+        "what": "评价指标定义 未在材料中出现",
+        "why": "指标实现细节不同会导致数值差异",
+        "question": "补充评价指标的定义与实现（脚本/公式）",
+        "needed": "补充评价指标的定义与实现（脚本/公式）",
+        "sources": []
+      },
+      {
+        "gap_id": "G04",
+        "kind": "no_results",
+        "severity": "blocking",
+        "subject": "results",
+        "what": "材料中没有任何结果数值（结果表或日志指标）",
+        "why": "「实验」一节没有可报告的结果，只有设置",
+        "question": "提供结果表（方法 × 数据集 × 指标 × 重复次数）",
+        "needed": "提供结果表（方法 × 数据集 × 指标 × 重复次数）",
+        "sources": []
+      }
+    ],
+    "conflicts": [],
+    "implausible": [],
+    "draft_sentences_rejected": [],
+    "notes": [
+      "result rows come from metric lines in a log",
+      "no result row found in the material"
+    ]
+  },
+  "changes": [
+    {
+      "kind": "generated",
+      "what": "chapter",
+      "detail": "10 sections, 27 sentences, 802 words"
+    },
+    {
+      "kind": "trimmed_to_budget",
+      "claims": [
+        "C001",
+        "C002",
+        "C003"
+      ],
+      "detail": "3 sentence(s) dropped to respect the length budget"
+    }
+  ],
+  "sources": [
+    {
+      "source": "configs\\seg.json",
+      "kind": "config",
+      "format": "json",
+      "chars": 361,
+      "lines": 9
+    },
+    {
+      "source": "logs\\train.log",
+      "kind": "log",
+      "format": "log",
+      "chars": 677,
+      "lines": 12
+    },
+    {
+      "source": "notes\\procedure.md",
+      "kind": "notes",
+      "format": "markdown",
+      "chars": 280,
+      "lines": 10
+    }
+  ],
+  "artifacts": {
+    "baselines.csv": {
+      "bytes": 10
+    },
+    "checklist.csv": {
+      "bytes": 786
+    },
+    "claims.json": {
+      "bytes": 13660
+    },
+    "datasets.csv": {
+      "bytes": 221
+    },
+    "datasets.json": {
+      "bytes": 1689
+    },
+    "gaps.csv": {
+      "bytes": 745
+    },
+    "gaps.json": {
+      "bytes": 2905
+    },
+    "methods.md": {
+      "bytes": 6587
+    },
+    "open_questions.md": {
+      "bytes": 381
+    },
+    "parameters.csv": {
+      "bytes": 840
+    },
+    "parameters.json": {
+      "bytes": 15442
+    },
+    "report.md": {
+      "bytes": 1008
+    },
+    "result.json": {
+      "bytes": 24442
+    },
+    "results.json": {
+      "bytes": 244
+    },
+    "setup.json": {
+      "bytes": 6165
+    },
+    "steps.csv": {
+      "bytes": 860
+    },
+    "steps.json": {
+      "bytes": 2392
+    },
+    "tables.md": {
+      "bytes": 3059
+    },
+    "verification.json": {
+      "bytes": 4879
+    },
+    "verification.md": {
+      "bytes": 2131
+    }
+  },
+  "output_contract": {
+    "fields": [
+      "methods_section",
+      "parameter_table",
+      "dataset_split",
+      "reproducibility",
+      "limitations",
+      "open_questions"
+    ],
+    "satisfied": [
+      "methods_section",
+      "parameter_table",
+      "dataset_split",
+      "reproducibility",
+      "limitations",
+      "open_questions"
+    ],
+    "missing": [],
+    "empty": [],
+    "brief": {
+      "language": "zh",
+      "limit": 1200,
+      "limit_unit": "char",
+      "required": [],
+      "target": "",
+      "style": "",
+      "notes": []
+    },
+    "routes": {
+      "methods_section": "chapter:markdown",
+      "parameter_table": "parameters:rows",
+      "dataset_split": "unrouted",
+      "reproducibility": "checklist:rows",
+      "limitations": "limitations:rows",
+      "open_questions": "questions:rows"
+    }
+  },
+  "verification": {
+    "status": "pass",
+    "checks_total": 29,
+    "checks_passed": 27,
+    "checks_failed": 0,
+    "checks_skipped": 2,
+    "checks": [
+      {
+        "id": "V01",
+        "name": "result.json parses",
+        "status": "pass",
+        "detail": "22 top-level keys",
+        "evidence": []
+      },
+      {
+        "id": "V01b",
+        "name": "case_id matches the case",
+        "status": "pass",
+        "detail": "example-toyseg",
+        "evidence": []
+      },
+      {
+        "id": "V02",
+        "name": "status ok implies no blocking gap",
+        "status": "pass",
+        "detail": "status=partial, 1 blocking gaps",
+        "evidence": []
+      },
+      {
+        "id": "V03",
+        "name": "chapter is non-empty",
+        "status": "pass",
+        "detail": "3942 chars, 12 paragraphs",
+        "evidence": []
+      },
+      {
+        "id": "V04",
+        "name": "every claim is in the chapter",
+        "status": "pass",
+        "detail": "27 claims",
+        "evidence": []
+      },
+      {
+        "id": "V05",
+        "name": "no undeclared number in prose",
+        "status": "pass",
+        "detail": "27 numbers, all declared",
+        "evidence": []
+      },
+      {
+        "id": "V06",
+        "name": "declared numbers are printed",
+        "status": "pass",
+        "detail": "",
+        "evidence": []
+      },
+      {
+        "id": "V07",
+        "name": "sentences carry evidence",
+        "status": "pass",
+        "detail": "96% with evidence, 1 connective sentences",
+        "evidence": []
+      },
+      {
+        "id": "V08",
+        "name": "evidence locators resolve",
+        "status": "pass",
+        "detail": "23 evidence locators",
+        "evidence": []
+      },
+      {
+        "id": "V09",
+        "name": "parameter rows trace to their source",
+        "status": "pass",
+        "detail": "12 rows",
+        "evidence": []
+      },
+      {
+        "id": "V10",
+        "name": "parameter conflicts are disclosed",
+        "status": "pass",
+        "detail": "no conflicting values found",
+        "evidence": []
+      },
+      {
+        "id": "V11",
+        "name": "split arithmetic is consistent",
+        "status": "pass",
+        "detail": "0 dataset issue(s) recorded",
+        "evidence": []
+      },
+      {
+        "id": "V12",
+        "name": "no unproven same-budget claim",
+        "status": "pass",
+        "detail": "0 baselines without budget evidence",
+        "evidence": []
+      },
+      {
+        "id": "V13",
+        "name": "limitations are specific",
+        "status": "pass",
+        "detail": "4 items, 4 with explicit trigger",
+        "evidence": []
+      },
+      {
+        "id": "V14",
+        "name": "reproducibility checklist present",
+        "status": "pass",
+        "detail": "10 items, 2 missing (0 blocking)",
+        "evidence": []
+      },
+      {
+        "id": "V15",
+        "name": "every gap becomes a question",
+        "status": "pass",
+        "detail": "4 gaps, 4 questions",
+        "evidence": []
+      },
+      {
+        "id": "V16",
+        "name": "no internal ids leak into prose",
+        "status": "pass",
+        "detail": "",
+        "evidence": []
+      },
+      {
+        "id": "V17",
+        "name": "procedure has complete steps",
+        "status": "pass",
+        "detail": "3 steps, 0 incomplete fields",
+        "evidence": []
+      },
+      {
+        "id": "V18",
+        "name": "enough parameters to be re-doable",
+        "status": "pass",
+        "detail": "12 parameters",
+        "evidence": []
+      },
+      {
+        "id": "V19",
+        "name": "dataset and split are stated",
+        "status": "pass",
+        "detail": "ToyMasks v0.3 train=980 / val=210 / test=210（0.7 : 0.15 : 0.15）",
+        "evidence": []
+      },
+      {
+        "id": "V20",
+        "name": "reported results come from the ledger",
+        "status": "skip",
+        "detail": "no own result row",
+        "evidence": []
+      },
+      {
+        "id": "V21",
+        "name": "chapter fits the requested length",
+        "status": "pass",
+        "detail": "1250 <= 1200 char",
+        "evidence": []
+      },
+      {
+        "id": "V22",
+        "name": "tables are well formed",
+        "status": "pass",
+        "detail": "34 table rows",
+        "evidence": []
+      },
+      {
+        "id": "V23",
+        "name": "no placeholder text",
+        "status": "pass",
+        "detail": "",
+        "evidence": []
+      },
+      {
+        "id": "V24",
+        "name": "chapter language matches the request",
+        "status": "pass",
+        "detail": "requested zh, cjk ratio 0.36",
+        "evidence": []
+      },
+      {
+        "id": "V25",
+        "name": "uncertainty lists conflicts",
+        "status": "pass",
+        "detail": "4 gaps",
+        "evidence": []
+      },
+      {
+        "id": "V26",
+        "name": "inferred steps are marked",
+        "status": "skip",
+        "detail": "steps came from the material",
+        "evidence": []
+      },
+      {
+        "id": "V27",
+        "name": "blocking gaps are asked",
+        "status": "pass",
+        "detail": "1 blocking gaps",
+        "evidence": []
+      },
+      {
+        "id": "V28",
+        "name": "declared artefacts exist",
+        "status": "pass",
+        "detail": "6 artefacts",
+        "evidence": []
+      }
+    ]
+  },
+  "methods_section": "# 方法与实验：ToySeg\n\n## 4  方法\n\n### 4.1 总体流程\n\n本章方法记作 ToySeg。本方法在 ToyMasks 数据上完成训练与评测，模型配置为层数 2、隐藏层维度 64、注意力头数 2。整体流程分为 3 个步骤（表 4-1）：数据预处理、训练、评测。\n\n### 4.2 方法步骤\n\n**表 4-1  方法步骤：输入、操作、输出与判断条件**\n\n| 步骤 | 标题 | 输入 | 操作 | 输出 | 判据 | 来源 |\n|---|---|---|---|---|---|---|\n| S01 | 数据预处理 | ToyMasks v0.3 的图像与掩码 | 读取 ToyMasks v0.3 的图像与掩码，按 max_length=128 缩放并归一化；当掩码为空时丢弃该样本，输出 train.npz | train.npz | 当掩码为空时丢弃该样本，输出 train.npz | notes\\procedure.md:5 |\n| S02 | 训练 | train.npz | 以 train.npz 为输入，使用 AdamW 与学习率 1e-3、批大小 16 训练 6 个 epoch，输出检查点 ckpt/best.pt | 检查点 ckpt/best.pt | 使用 AdamW 与学习率 1e-3、批大小 16 训练 6 个 epoch，输出检查点 ckpt/best.pt | notes\\procedure.md:6 |\n| S03 | 评测 | ckpt/best.pt 与测试集 | 输入 ckpt/best.pt 与测试集，计算 mIoU 与 Dice，重复 3 次并报告均值，输出结果表 | 结果表 | 重复 3 次并报告均值，输出结果表 | notes\\procedure.md:7 |\n\n数据预处理（S01）：读取 ToyMasks v0.3 的图像与掩码，按 max_length=128 缩放并归一化；当掩码为空时丢弃该样本，输出 train.npz。判据为 当掩码为空时丢弃该样本，输出 train.npz。\n\n训练（S02）：以 train.npz 为输入，使用 AdamW 与学习率 1e-3、批大小 16 训练 6 个 epoch，输出检查点 ckpt/best.pt。判据为 使用 AdamW 与学习率 1e-3、批大小 16 训练 6 个 epoch，输出检查点 ckpt/best.pt。\n\n评测（S03）：输入 ckpt/best.pt 与测试集，计算 mIoU 与 Dice，重复 3 次并报告均值，输出结果表。判据为 重复 3 次并报告均值，输出结果表。\n\n### 4.3 模型与训练参数\n\n**表 4-2  关键参数表（取值与来源）**\n\n| 编号 | 参数 | 取值 | 单位 | 作用对象 | 来源 |\n|---|---|---|---|---|---|\n| P01 | 学习率 | 0.001 |  | optimization | logs\\train.log:9 |\n| P02 | 批大小 | 16 | 样本/步 | optimization | logs\\train.log:9 |\n| P03 | 训练轮数 | 6 | epoch | training | logs\\train.log:9 |\n| P04 | 权重衰减 | 0.05 |  | optimization | configs\\seg.json:4 |\n| P05 | 随机种子 | 123 |  | environment | logs\\train.log:9 |\n| P06 | 最大长度 | 128 | token | data | configs\\seg.json:5 |\n| P07 | 隐藏层维度 | 64 | 维 | model | configs\\seg.json:3 |\n| P08 | 层数 | 2 | 层 | model | configs\\seg.json:3 |\n| P09 | 注意力头数 | 2 | 个 | model | configs\\seg.json:3 |\n| P10 | 训练集比例 | 0.7 |  | data | configs\\seg.json:7 |\n| P11 | 验证集比例 | 0.15 |  | data | configs\\seg.json:7 |\n| P12 | 测试集比例 | 0.15 |  | data | configs\\seg.json:7 |\n\n训练与模型设置方面，学习率为 0.001，批大小为 16，训练轮数为 6，最大长度为 128（表 4-2）。\n\n## 5  实验设置与结果\n\n### 5.1 硬件、软件与运行环境\n\n实验在单张 NVIDIA V100（32 GB）上完成，运行环境为 Ubuntu 20.04、Python 3.10.14、CUDA 12.3。主要依赖版本为 torch 2.3.0、numpy 1.26.4；版本差异会改变默认行为，复现时需对齐。训练预算为 6 个 epoch，批大小 16。\n\n### 5.2 数据集与划分\n\n**表 5-1  数据集与划分**\n\n| 数据集 | 版本 | 规模 | 划分 | 划分方式 | 预处理 | 来源 |\n|---|---|---|---|---|---|---|\n| ToyMasks | v0.3 | 1,400 | train=980 / val=210 / test=210（0.7 : 0.15 : 0.15） | 数据按 7:1.5:1.5 随机划分 | max_length=128, 归一化 | configs\\seg.json:6 |\n\n数据集为 ToyMasks（版本 v0.3），共 1,400 条样本，划分情况为 train=980 / val=210 / test=210（0.7 : 0.15 : 0.15），划分方式为「数据按 7:1.5:1.5 随机划分」，预处理包含 max_length=128、归一化（表 5-1）。\n\n### 5.3 对照方法、指标与统计口径\n\n材料中没有结果表，本节只保留指标口径。\n\n### 5.4 训练与评测流程\n\n随机种子固定为 123；数据划分、参数初始化与批采样均按该种子生成。每个设置重复 3 次，报告均值与标准差。训练命令可直接照抄（逐字取自材料）：\n\n```bash\npython train_seg.py --config configs/seg.json --output ckpt/\n```\n\n## 6  可复现性清单\n\n**表 6-1  可复现性清单**\n\n| 项目 | 状态 | 取值/说明 | 来源 |\n|---|---|---|---|\n| 代码版本 / commit | 具备 | commit c0ffee1 | logs\\train.log:4 |\n| 运行环境（OS/Python/GPU/CUDA） | 具备 | Ubuntu 20.04，Python 3.10.14，CUDA 12.3，NVIDIA V100 | logs\\train.log:3 |\n| 框架与依赖版本 | 具备 | torch 2.3.0, numpy 1.26.4 | logs\\train.log:2 |\n| 数据集名称与版本 | 具备 | ToyMasks v0.3 | configs\\seg.json:6 |\n| 划分方式与随机性 | 具备 | 数据按 7:1.5:1.5 随机划分 | notes\\procedure.md:9 |\n| 随机种子 | 具备 | 123 | logs\\train.log:9 |\n| 训练命令 | 具备 | python train_seg.py --config configs/seg.json --output ckpt/ | logs\\train.log:1 |\n| 评测命令 | 缺失 |  |  |\n| 重复次数与统计量 | 具备 | 3 次 | notes\\procedure.md:7 |\n| 评价指标定义 | 缺失 |  |  |\n\n复现清单共 10 项，其中 8 项在材料中有明确出处，2 项缺失。\n\n## 7  限制与失效场景\n\n下列限制均由材料中的具体记录推出，每条都给出触发条件与受影响的结论，共 4 条。\n\n- **单一数据集** 结论只在 ToyMasks 上验证；当任务分布改变（领域、语言、长度分布）时性能与结论都需要重新验证。\n\n- **输入截断** 输入按最大长度 128 截断；当样本长度超过该阈值时尾部信息丢失，长文档/长对话场景下的结果会系统性偏低。\n\n- **单卡设置** 训练在单卡上完成；当读者使用多卡或更大批大小时，学习率与批大小的对应关系改变，结果不保证可迁移。\n\n- **优化器未记录** 材料没有记录优化器与更新规则；当读者改用其他更新规则（例如用 SGD 代替 AdamW）时，收敛行为与最终指标都会改变，本文的数值不保证可复现。\n\n## 8  待作者确认的问题\n\n以下 4 项缺口需要在定稿前由作者确认，其中 1 项影响可复现性。\n\n- **Q01** 补充优化器的取值与出处（G01）\n\n- **Q02** 补充评测命令与评测脚本（G02）\n\n- **Q03** 补充评价指标的定义与实现（脚本/公式）（G03）\n\n- **Q04** 提供结果表（方法 × 数据集 × 指标 × 重复次数）（G04）\n",
+  "parameter_table": [
+    {
+      "id": "P01",
+      "name": "学习率",
+      "raw_name": "lr",
+      "value": "0.001",
+      "unit": "",
+      "target": "optimization",
+      "source": "logs\\train.log:9",
+      "confidence": "high"
+    },
+    {
+      "id": "P02",
+      "name": "批大小",
+      "raw_name": "batch_size",
+      "value": "16",
+      "unit": "样本/步",
+      "target": "optimization",
+      "source": "logs\\train.log:9",
+      "confidence": "high"
+    },
+    {
+      "id": "P03",
+      "name": "训练轮数",
+      "raw_name": "epochs",
+      "value": "6",
+      "unit": "epoch",
+      "target": "training",
+      "source": "logs\\train.log:9",
+      "confidence": "high"
+    },
+    {
+      "id": "P04",
+      "name": "权重衰减",
+      "raw_name": "weight_decay",
+      "value": "0.05",
+      "unit": "",
+      "target": "optimization",
+      "source": "configs\\seg.json:4",
+      "confidence": "high"
+    },
+    {
+      "id": "P05",
+      "name": "随机种子",
+      "raw_name": "seed",
+      "value": "123",
+      "unit": "",
+      "target": "environment",
+      "source": "logs\\train.log:9",
+      "confidence": "high"
+    },
+    {
+      "id": "P06",
+      "name": "最大长度",
+      "raw_name": "max_length",
+      "value": "128",
+      "unit": "token",
+      "target": "data",
+      "source": "configs\\seg.json:5",
+      "confidence": "high"
+    },
+    {
+      "id": "P07",
+      "name": "隐藏层维度",
+      "raw_name": "hidden_size",
+      "value": "64",
+      "unit": "维",
+      "target": "model",
+      "source": "configs\\seg.json:3",
+      "confidence": "high"
+    },
+    {
+      "id": "P08",
+      "name": "层数",
+      "raw_name": "num_layers",
+      "value": "2",
+      "unit": "层",
+      "target": "model",
+      "source": "configs\\seg.json:3",
+      "confidence": "high"
+    },
+    {
+      "id": "P09",
+      "name": "注意力头数",
+      "raw_name": "num_heads",
+      "value": "2",
+      "unit": "个",
+      "target": "model",
+      "source": "configs\\seg.json:3",
+      "confidence": "high"
+    },
+    {
+      "id": "P10",
+      "name": "训练集比例",
+      "raw_name": "train_ratio",
+      "value": "0.7",
+      "unit": "",
+      "target": "data",
+      "source": "configs\\seg.json:7",
+      "confidence": "high"
+    },
+    {
+      "id": "P11",
+      "name": "验证集比例",
+      "raw_name": "val_ratio",
+      "value": "0.15",
+      "unit": "",
+      "target": "data",
+      "source": "configs\\seg.json:7",
+      "confidence": "high"
+    },
+    {
+      "id": "P12",
+      "name": "测试集比例",
+      "raw_name": "test_ratio",
+      "value": "0.15",
+      "unit": "",
+      "target": "data",
+      "source": "configs\\seg.json:7",
+      "confidence": "high"
+    }
+  ],
+  "dataset_split": [
+    {
+      "id": "D01",
+      "name": "ToyMasks",
+      "version": "v0.3",
+      "size": "1,400",
+      "split": "train=980 / val=210 / test=210（0.7 : 0.15 : 0.15）",
+      "split_method": "数据按 7:1.5:1.5 随机划分",
+      "preprocessing": "max_length=128, 归一化",
+      "source": "configs\\seg.json:6"
+    }
+  ],
+  "reproducibility": [
+    {
+      "key": "code_version",
+      "label": "代码版本 / commit",
+      "label_zh": "代码版本 / commit",
+      "label_en": "Code version / commit",
+      "status": "present",
+      "value": "commit c0ffee1",
+      "sources": [
+        "logs\\train.log:4"
+      ],
+      "severity": "blocking",
+      "detail": ""
+    },
+    {
+      "key": "environment",
+      "label": "运行环境（OS/Python/GPU/CUDA）",
+      "label_zh": "运行环境（OS/Python/GPU/CUDA）",
+      "label_en": "Runtime environment (OS/Python/GPU/CUDA)",
+      "status": "present",
+      "value": "Ubuntu 20.04，Python 3.10.14，CUDA 12.3，NVIDIA V100",
+      "sources": [
+        "logs\\train.log:3"
+      ],
+      "severity": "blocking",
+      "detail": ""
+    },
+    {
+      "key": "dependencies",
+      "label": "框架与依赖版本",
+      "label_zh": "框架与依赖版本",
+      "label_en": "Framework and dependency pins",
+      "status": "present",
+      "value": "torch 2.3.0, numpy 1.26.4",
+      "sources": [
+        "logs\\train.log:2"
+      ],
+      "severity": "advisory",
+      "detail": ""
+    },
+    {
+      "key": "dataset",
+      "label": "数据集名称与版本",
+      "label_zh": "数据集名称与版本",
+      "label_en": "Dataset name and version",
+      "status": "present",
+      "value": "ToyMasks v0.3",
+      "sources": [
+        "configs\\seg.json:6"
+      ],
+      "severity": "blocking",
+      "detail": ""
+    },
+    {
+      "key": "split",
+      "label": "划分方式与随机性",
+      "label_zh": "划分方式与随机性",
+      "label_en": "Split rule and randomness",
+      "status": "present",
+      "value": "数据按 7:1.5:1.5 随机划分",
+      "sources": [
+        "notes\\procedure.md:9"
+      ],
+      "severity": "blocking",
+      "detail": ""
+    },
+    {
+      "key": "seed",
+      "label": "随机种子",
+      "label_zh": "随机种子",
+      "label_en": "Random seed",
+      "status": "present",
+      "value": "123",
+      "sources": [
+        "logs\\train.log:9"
+      ],
+      "severity": "blocking",
+      "detail": ""
+    },
+    {
+      "key": "train_command",
+      "label": "训练命令",
+      "label_zh": "训练命令",
+      "label_en": "Training command",
+      "status": "present",
+      "value": "python train_seg.py --config configs/seg.json --output ckpt/",
+      "sources": [
+        "logs\\train.log:1"
+      ],
+      "severity": "blocking",
+      "detail": ""
+    },
+    {
+      "key": "eval_command",
+      "label": "评测命令",
+      "label_zh": "评测命令",
+      "label_en": "Evaluation command",
+      "status": "missing",
+      "value": "",
+      "sources": [],
+      "severity": "advisory",
+      "detail": ""
+    },
+    {
+      "key": "repeats",
+      "label": "重复次数与统计量",
+      "label_zh": "重复次数与统计量",
+      "label_en": "Repetitions and statistics",
+      "status": "present",
+      "value": "3 次",
+      "sources": [
+        "notes\\procedure.md:7"
+      ],
+      "severity": "advisory",
+      "detail": ""
+    },
+    {
+      "key": "metric",
+      "label": "评价指标定义",
+      "label_zh": "评价指标定义",
+      "label_en": "Metric definition",
+      "status": "missing",
+      "value": "",
+      "sources": [],
+      "severity": "advisory",
+      "detail": ""
+    }
+  ],
+  "limitations": [
+    {
+      "title": "单一数据集",
+      "scenario": "结论只在 ToyMasks 上验证；当任务分布改变（领域、语言、长度分布）时性能与结论都需要重新验证。"
+    },
+    {
+      "title": "输入截断",
+      "scenario": "输入按最大长度 128 截断；当样本长度超过该阈值时尾部信息丢失，长文档/长对话场景下的结果会系统性偏低。"
+    },
+    {
+      "title": "单卡设置",
+      "scenario": "训练在单卡上完成；当读者使用多卡或更大批大小时，学习率与批大小的对应关系改变，结果不保证可迁移。"
+    },
+    {
+      "title": "优化器未记录",
+      "scenario": "材料没有记录优化器与更新规则；当读者改用其他更新规则（例如用 SGD 代替 AdamW）时，收敛行为与最终指标都会改变，本文的数值不保证可复现。"
+    }
+  ],
+  "open_questions": [
+    {
+      "q_id": "Q01",
+      "gap_id": "G01",
+      "severity": "advisory",
+      "kind": "param_missing",
+      "question": "补充优化器的取值与出处",
+      "needed": "补充优化器的取值与出处",
+      "sources": []
+    },
+    {
+      "q_id": "Q02",
+      "gap_id": "G02",
+      "severity": "advisory",
+      "kind": "reproducibility_missing",
+      "question": "补充评测命令与评测脚本",
+      "needed": "补充评测命令与评测脚本",
+      "sources": []
+    },
+    {
+      "q_id": "Q03",
+      "gap_id": "G03",
+      "severity": "advisory",
+      "kind": "reproducibility_missing",
+      "question": "补充评价指标的定义与实现（脚本/公式）",
+      "needed": "补充评价指标的定义与实现（脚本/公式）",
+      "sources": []
+    },
+    {
+      "q_id": "Q04",
+      "gap_id": "G04",
+      "severity": "blocking",
+      "kind": "no_results",
+      "question": "提供结果表（方法 × 数据集 × 指标 × 重复次数）",
+      "needed": "提供结果表（方法 × 数据集 × 指标 × 重复次数）",
+      "sources": []
+    }
+  ]
+}

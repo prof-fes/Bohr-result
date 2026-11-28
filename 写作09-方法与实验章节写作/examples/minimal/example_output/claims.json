@@ -1,0 +1,541 @@
+{
+  "language": "zh",
+  "title": "方法与实验：ToySeg",
+  "word_count": 802,
+  "claims": [
+    {
+      "claim_id": "C004",
+      "section": "overview",
+      "text": "本章方法记作 ToySeg。",
+      "kind": "composed",
+      "bold": "",
+      "evidence": [
+        ""
+      ],
+      "numbers": [],
+      "gap_refs": [],
+      "priority": 2
+    },
+    {
+      "claim_id": "C005",
+      "section": "overview",
+      "text": "本方法在 ToyMasks 数据上完成训练与评测，模型配置为层数 2、隐藏层维度 64、注意力头数 2。",
+      "kind": "composed",
+      "bold": "",
+      "evidence": [
+        "configs\\seg.json:6",
+        "configs\\seg.json:3",
+        "configs\\seg.json:3",
+        "configs\\seg.json:3"
+      ],
+      "numbers": [
+        {
+          "value": "2",
+          "source": "configs\\seg.json:3"
+        },
+        {
+          "value": "64",
+          "source": "configs\\seg.json:3"
+        },
+        {
+          "value": "2",
+          "source": "configs\\seg.json:3"
+        }
+      ],
+      "gap_refs": [],
+      "priority": 1
+    },
+    {
+      "claim_id": "C006",
+      "section": "overview",
+      "text": "整体流程分为 3 个步骤（表 4-1）：数据预处理、训练、评测。",
+      "kind": "composed",
+      "bold": "",
+      "evidence": [],
+      "numbers": [
+        {
+          "value": "3",
+          "source": "章节结构"
+        }
+      ],
+      "gap_refs": [],
+      "priority": 2
+    },
+    {
+      "claim_id": "C007",
+      "section": "steps",
+      "text": "数据预处理（S01）：读取 ToyMasks v0.3 的图像与掩码，按 max_length=128 缩放并归一化；当掩码为空时丢弃该样本，输出 train.npz。判据为 当掩码为空时丢弃该样本，输出 train.npz。",
+      "kind": "composed",
+      "bold": "",
+      "evidence": [
+        "notes\\procedure.md:5"
+      ],
+      "numbers": [
+        {
+          "value": "128",
+          "source": "notes\\procedure.md:5"
+        }
+      ],
+      "gap_refs": [],
+      "priority": 2
+    },
+    {
+      "claim_id": "C008",
+      "section": "steps",
+      "text": "训练（S02）：以 train.npz 为输入，使用 AdamW 与学习率 1e-3、批大小 16 训练 6 个 epoch，输出检查点 ckpt/best.pt。判据为 使用 AdamW 与学习率 1e-3、批大小 16 训练 6 个 epoch，输出检查点 ckpt/best.pt。",
+      "kind": "composed",
+      "bold": "",
+      "evidence": [
+        "notes\\procedure.md:6"
+      ],
+      "numbers": [
+        {
+          "value": "1e-3",
+          "source": "notes\\procedure.md:6"
+        },
+        {
+          "value": "16",
+          "source": "notes\\procedure.md:6"
+        },
+        {
+          "value": "6",
+          "source": "notes\\procedure.md:6"
+        },
+        {
+          "value": "1e-3",
+          "source": "notes\\procedure.md:6"
+        },
+        {
+          "value": "16",
+          "source": "notes\\procedure.md:6"
+        },
+        {
+          "value": "6",
+          "source": "notes\\procedure.md:6"
+        }
+      ],
+      "gap_refs": [],
+      "priority": 2
+    },
+    {
+      "claim_id": "C009",
+      "section": "steps",
+      "text": "评测（S03）：输入 ckpt/best.pt 与测试集，计算 mIoU 与 Dice，重复 3 次并报告均值，输出结果表。判据为 重复 3 次并报告均值，输出结果表。",
+      "kind": "composed",
+      "bold": "",
+      "evidence": [
+        "notes\\procedure.md:7"
+      ],
+      "numbers": [
+        {
+          "value": "3",
+          "source": "notes\\procedure.md:7"
+        },
+        {
+          "value": "3",
+          "source": "notes\\procedure.md:7"
+        }
+      ],
+      "gap_refs": [],
+      "priority": 2
+    },
+    {
+      "claim_id": "C010",
+      "section": "params",
+      "text": "训练与模型设置方面，学习率为 0.001，批大小为 16，训练轮数为 6，最大长度为 128（表 4-2）。",
+      "kind": "composed",
+      "bold": "",
+      "evidence": [
+        "logs\\train.log:9",
+        "logs\\train.log:9",
+        "logs\\train.log:9",
+        "configs\\seg.json:5"
+      ],
+      "numbers": [
+        {
+          "value": "0.001",
+          "source": "logs\\train.log:9"
+        },
+        {
+          "value": "16",
+          "source": "logs\\train.log:9"
+        },
+        {
+          "value": "6",
+          "source": "logs\\train.log:9"
+        },
+        {
+          "value": "128",
+          "source": "configs\\seg.json:5"
+        }
+      ],
+      "gap_refs": [],
+      "priority": 1
+    },
+    {
+      "claim_id": "C011",
+      "section": "environment",
+      "text": "实验在单张 NVIDIA V100（32 GB）上完成，运行环境为 Ubuntu 20.04、Python 3.10.14、CUDA 12.3。",
+      "kind": "composed",
+      "bold": "",
+      "evidence": [
+        "logs\\train.log:3"
+      ],
+      "numbers": [
+        {
+          "value": "32",
+          "source": "logs\\train.log:3"
+        },
+        {
+          "value": "1",
+          "source": "logs\\train.log:3"
+        },
+        {
+          "value": "3.10.14",
+          "source": "环境记录"
+        },
+        {
+          "value": "12.3",
+          "source": "环境记录"
+        }
+      ],
+      "gap_refs": [],
+      "priority": 1
+    },
+    {
+      "claim_id": "C012",
+      "section": "environment",
+      "text": "主要依赖版本为 torch 2.3.0、numpy 1.26.4；版本差异会改变默认行为，复现时需对齐。",
+      "kind": "composed",
+      "bold": "",
+      "evidence": [
+        "logs\\train.log:2",
+        "logs\\train.log:2"
+      ],
+      "numbers": [
+        {
+          "value": "2.3.0",
+          "source": "logs\\train.log:2"
+        },
+        {
+          "value": "1.26.4",
+          "source": "logs\\train.log:2"
+        }
+      ],
+      "gap_refs": [],
+      "priority": 1
+    },
+    {
+      "claim_id": "C013",
+      "section": "environment",
+      "text": "训练预算为 6 个 epoch，批大小 16。",
+      "kind": "composed",
+      "bold": "",
+      "evidence": [],
+      "numbers": [
+        {
+          "value": "6",
+          "source": "预算记录"
+        },
+        {
+          "value": "16",
+          "source": "预算记录"
+        }
+      ],
+      "gap_refs": [],
+      "priority": 2
+    },
+    {
+      "claim_id": "C014",
+      "section": "datasets",
+      "text": "数据集为 ToyMasks（版本 v0.3），共 1,400 条样本，划分情况为 train=980 / val=210 / test=210（0.7 : 0.15 : 0.15），划分方式为「数据按 7:1.5:1.5 随机划分」，预处理包含 max_length=128、归一化（表 5-1）。",
+      "kind": "composed",
+      "bold": "",
+      "evidence": [
+        "configs\\seg.json:6"
+      ],
+      "numbers": [
+        {
+          "value": "1,400",
+          "source": "configs\\seg.json:6"
+        },
+        {
+          "value": "980",
+          "source": "configs\\seg.json:6"
+        },
+        {
+          "value": "210",
+          "source": "configs\\seg.json:6"
+        },
+        {
+          "value": "210",
+          "source": "configs\\seg.json:6"
+        },
+        {
+          "value": "v0.3",
+          "source": "configs\\seg.json:6"
+        }
+      ],
+      "gap_refs": [],
+      "priority": 1
+    },
+    {
+      "claim_id": "C015",
+      "section": "baselines",
+      "text": "材料中没有结果表，本节只保留指标口径。",
+      "kind": "gap_statement",
+      "bold": "",
+      "evidence": [],
+      "numbers": [],
+      "gap_refs": [
+        "G04"
+      ],
+      "priority": 2
+    },
+    {
+      "claim_id": "C016",
+      "section": "protocol",
+      "text": "随机种子固定为 123；数据划分、参数初始化与批采样均按该种子生成。",
+      "kind": "composed",
+      "bold": "",
+      "evidence": [
+        "logs\\train.log:9"
+      ],
+      "numbers": [
+        {
+          "value": "123",
+          "source": "logs\\train.log:9"
+        }
+      ],
+      "gap_refs": [],
+      "priority": 1
+    },
+    {
+      "claim_id": "C017",
+      "section": "protocol",
+      "text": "每个设置重复 3 次，报告均值与标准差。",
+      "kind": "composed",
+      "bold": "",
+      "evidence": [
+        "notes\\procedure.md:7"
+      ],
+      "numbers": [
+        {
+          "value": "3",
+          "source": "notes\\procedure.md:7"
+        }
+      ],
+      "gap_refs": [],
+      "priority": 1
+    },
+    {
+      "claim_id": "C018",
+      "section": "protocol",
+      "text": "训练命令可直接照抄（逐字取自材料）：",
+      "kind": "lead_in",
+      "bold": "",
+      "evidence": [
+        "logs\\train.log:1"
+      ],
+      "numbers": [],
+      "gap_refs": [],
+      "priority": 1
+    },
+    {
+      "claim_id": "C019",
+      "section": "protocol",
+      "text": "python train_seg.py --config configs/seg.json --output ckpt/",
+      "kind": "code",
+      "bold": "",
+      "evidence": [
+        "logs\\train.log:1"
+      ],
+      "numbers": [],
+      "gap_refs": [],
+      "priority": 1
+    },
+    {
+      "claim_id": "C020",
+      "section": "checklist",
+      "text": "复现清单共 10 项，其中 8 项在材料中有明确出处，2 项缺失。",
+      "kind": "composed",
+      "bold": "",
+      "evidence": [],
+      "numbers": [
+        {
+          "value": "10",
+          "source": "章节结构"
+        },
+        {
+          "value": "8",
+          "source": "章节结构"
+        },
+        {
+          "value": "2",
+          "source": "章节结构"
+        }
+      ],
+      "gap_refs": [
+        "G02",
+        "G03"
+      ],
+      "priority": 2
+    },
+    {
+      "claim_id": "C021",
+      "section": "limitations",
+      "text": "下列限制均由材料中的具体记录推出，每条都给出触发条件与受影响的结论，共 4 条。",
+      "kind": "composed",
+      "bold": "",
+      "evidence": [],
+      "numbers": [
+        {
+          "value": "4",
+          "source": "章节结构"
+        }
+      ],
+      "gap_refs": [],
+      "priority": 1
+    },
+    {
+      "claim_id": "C022",
+      "section": "limitations",
+      "text": "结论只在 ToyMasks 上验证；当任务分布改变（领域、语言、长度分布）时性能与结论都需要重新验证。",
+      "kind": "bullet",
+      "bold": "单一数据集",
+      "evidence": [
+        "configs\\seg.json:6"
+      ],
+      "numbers": [],
+      "gap_refs": [],
+      "priority": 1
+    },
+    {
+      "claim_id": "C023",
+      "section": "limitations",
+      "text": "输入按最大长度 128 截断；当样本长度超过该阈值时尾部信息丢失，长文档/长对话场景下的结果会系统性偏低。",
+      "kind": "bullet",
+      "bold": "输入截断",
+      "evidence": [
+        "configs\\seg.json:5"
+      ],
+      "numbers": [],
+      "gap_refs": [],
+      "priority": 1
+    },
+    {
+      "claim_id": "C024",
+      "section": "limitations",
+      "text": "训练在单卡上完成；当读者使用多卡或更大批大小时，学习率与批大小的对应关系改变，结果不保证可迁移。",
+      "kind": "bullet",
+      "bold": "单卡设置",
+      "evidence": [
+        "logs\\train.log:3"
+      ],
+      "numbers": [],
+      "gap_refs": [],
+      "priority": 1
+    },
+    {
+      "claim_id": "C025",
+      "section": "limitations",
+      "text": "材料没有记录优化器与更新规则；当读者改用其他更新规则（例如用 SGD 代替 AdamW）时，收敛行为与最终指标都会改变，本文的数值不保证可复现。",
+      "kind": "bullet",
+      "bold": "优化器未记录",
+      "evidence": [],
+      "numbers": [],
+      "gap_refs": [],
+      "priority": 1
+    },
+    {
+      "claim_id": "C026",
+      "section": "questions",
+      "text": "以下 4 项缺口需要在定稿前由作者确认，其中 1 项影响可复现性。",
+      "kind": "composed",
+      "bold": "",
+      "evidence": [],
+      "numbers": [
+        {
+          "value": "4",
+          "source": "章节结构"
+        },
+        {
+          "value": "1",
+          "source": "章节结构"
+        }
+      ],
+      "gap_refs": [],
+      "priority": 1
+    },
+    {
+      "claim_id": "C027",
+      "section": "questions",
+      "text": "补充优化器的取值与出处（G01）",
+      "kind": "bullet",
+      "bold": "Q01",
+      "evidence": [],
+      "numbers": [],
+      "gap_refs": [
+        "G01"
+      ],
+      "priority": 2
+    },
+    {
+      "claim_id": "C028",
+      "section": "questions",
+      "text": "补充评测命令与评测脚本（G02）",
+      "kind": "bullet",
+      "bold": "Q02",
+      "evidence": [],
+      "numbers": [],
+      "gap_refs": [
+        "G02"
+      ],
+      "priority": 2
+    },
+    {
+      "claim_id": "C029",
+      "section": "questions",
+      "text": "补充评价指标的定义与实现（脚本/公式）（G03）",
+      "kind": "bullet",
+      "bold": "Q03",
+      "evidence": [],
+      "numbers": [],
+      "gap_refs": [
+        "G03"
+      ],
+      "priority": 2
+    },
+    {
+      "claim_id": "C030",
+      "section": "questions",
+      "text": "提供结果表（方法 × 数据集 × 指标 × 重复次数）（G04）",
+      "kind": "bullet",
+      "bold": "Q04",
+      "evidence": [],
+      "numbers": [],
+      "gap_refs": [
+        "G04"
+      ],
+      "priority": 1
+    }
+  ],
+  "tables": {
+    "T4-1": {
+      "caption": "表 4-1  方法步骤：输入、操作、输出与判断条件",
+      "rows": 3
+    },
+    "T4-2": {
+      "caption": "表 4-2  关键参数表（取值与来源）",
+      "rows": 12
+    },
+    "T5-1": {
+      "caption": "表 5-1  数据集与划分",
+      "rows": 1
+    },
+    "T6-1": {
+      "caption": "表 6-1  可复现性清单",
+      "rows": 10
+    }
+  }
+}

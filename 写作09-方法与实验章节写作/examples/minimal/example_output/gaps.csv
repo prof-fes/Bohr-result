@@ -1,0 +1,5 @@
+id,severity,kind,what,why,question,sources
+G01,advisory,param_missing,材料中找不到优化器（optimizer）,训练设置缺少关键参数，读者无法重跑,补充优化器的取值与出处,
+G02,advisory,reproducibility_missing,评测命令 未在材料中出现,评测口径不一致会让指标不可比,补充评测命令与评测脚本,
+G03,advisory,reproducibility_missing,评价指标定义 未在材料中出现,指标实现细节不同会导致数值差异,补充评价指标的定义与实现（脚本/公式）,
+G04,blocking,no_results,材料中没有任何结果数值（结果表或日志指标）,「实验」一节没有可报告的结果，只有设置,提供结果表（方法 × 数据集 × 指标 × 重复次数）,
