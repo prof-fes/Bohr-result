@@ -62,7 +62,7 @@ python3 "$SKILL/scripts/methforge.py" verify --result "$OUT/result.json" --input
 # 5. 解释台账里的某一条（参数/步骤/数据集/结果/缺口/句子）
 python3 "$SKILL/scripts/methforge.py" explain --result "$OUT/result.json" --id P03
 
-# 6. 安装是否完好（37 条不变量，7 组自生成 fixture + 6 条反例）
+# 6. 安装是否完好（37 项自测，7 组自生成 fixture + 6 条反例）
 python3 "$SKILL/scripts/methforge.py" selftest --out /app/work/selftest
 ```
 
