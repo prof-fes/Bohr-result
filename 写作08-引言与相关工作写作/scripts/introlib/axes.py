@@ -143,6 +143,16 @@ def build(library, structure, language="en"):
         target.notes.append("%s folded in: no second work shares its method family"
                             % work.work_id)
     residual = [w for w in leftovers if not w.group_id]
+    if residual and groups:
+        # one work cannot be a group, and a residual group of one would make the
+        # related-work paragraph a list again: attach it to the largest group and say
+        # so, rather than inventing a group for it
+        target = max(groups, key=lambda g: len(g.works))
+        for work in residual:
+            target.works.append(work)
+            target.notes.append("%s folded in: no group of its own (residual)"
+                                % work.work_id)
+        residual = []
     if residual:
         group = Group("G%d" % (len(groups) + 1), "problem",
                       "其他相关工作" if language == "zh" else "further related work", "other")

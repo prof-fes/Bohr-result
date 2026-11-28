@@ -85,6 +85,20 @@ def _looks_like_authors(segment):
     return True
 
 
+_AUTHOR_START_RE = re.compile(
+    r"^(?:"
+    r"[A-Z][A-Za-z\u00c0-\u024f'\u2019\-]+,\s*(?:[A-Z]\.|[A-Z][a-z]+)"      # Surname, X.
+    r"|(?:[A-Z][a-z]+\s+){1,3}[A-Z][a-z]+(?:\s*,\s*|\s+(?:and|&)\s+)"        # First Last, / First Last and
+    r"|(?:and|&)\s+[A-Z]"                                                    # continuation of a list
+    r"|[A-Z]\.[,\s]"                                                         # a bare initial
+    r")")
+
+
+def _starts_like_author(segment):
+    """True when ``segment`` still looks like part of the author list."""
+    return bool(_AUTHOR_START_RE.match((segment or "").strip()))
+
+
 def _split_author_title(text):
     """Return (authors_str, rest) using the year anchor when it is early."""
     for match in YEAR_ANCHOR.finditer(text):
@@ -98,6 +112,17 @@ def _split_author_title(text):
         if _looks_like_authors(authors):
             rest = after.lstrip(".) ").strip()
             return authors, rest, match.group(1)
+    # An author list ends where a period is followed by something that is not more
+    # author list.  A period after an initial ("Levskaya, A.") makes the naive
+    # sentence split useless here, so every ". " is tested in order.
+    for split in re.finditer(r"\.\s+", text):
+        left = text[:split.start()].strip()
+        right = text[split.end():].strip()
+        if len(right) < 20 or not _looks_like_authors(left):
+            continue
+        if _starts_like_author(right):
+            continue
+        return left, right, ""
     parts = _sentence_split(text)
     if len(parts) >= 2 and _looks_like_authors(parts[0]):
         cut = text.find(parts[0])

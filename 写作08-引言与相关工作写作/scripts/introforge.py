@@ -190,19 +190,13 @@ def cmd_explain(args):
     result = None
     path = Path(args.result) if args.result else None
     if path and path.is_file():
-        try:
-            result = json.loads(T.read_text(path))
-        except ValueError:
-            result = None
+        result = T.read_json(path)
     out = path.parent if path else Path(".")
     claims = None
     for name in ("claims.json",):
         candidate = out / name
         if candidate.is_file():
-            try:
-                claims = json.loads(T.read_text(candidate))
-            except ValueError:
-                claims = None
+            claims = T.read_json(candidate)
     if not claims:
         _print({"error": "claims.json not found next to %s" % path})
         return EXIT_USAGE

@@ -8,8 +8,8 @@
   },
   "language": "en",
   "input": {
-    "root": "examples\\minimal",
-    "case_path": "examples\\minimal\\case.json",
+    "root": "D:\\coding\\玻尔挑战赛\\challenges\\product-arena-04-4b82ad21\\work\\md_case",
+    "case_path": "D:\\coding\\玻尔挑战赛\\challenges\\product-arena-04-4b82ad21\\work\\md_case\\case.json",
     "case_id": "md-fixture-01",
     "task_chars": 293,
     "task_excerpt": "Write the introduction and the related-work section for this paper. Group prior work by technical route rather than by year, derive the research gap from the cited work, and bind every contribution to a figure, table, metric or experiment in the paper. Render the reference list in IEEE style.",
@@ -26,7 +26,7 @@
     "docs": [
       {
         "doc_id": "d01",
-        "path": "examples\\minimal\\paper.md",
+        "path": "D:\\coding\\玻尔挑战赛\\challenges\\product-arena-04-4b82ad21\\work\\md_case\\paper.md",
         "name": "paper.md",
         "role": "primary",
         "source_format": "text",
@@ -51,124 +51,124 @@
   },
   "outputs": {
     "introduction": {
-      "path": "D:\\coding\\玻尔挑战赛\\challenges\\product-arena-04-4b82ad21\\work\\ex_out\\introduction.md",
+      "path": "D:\\coding\\玻尔挑战赛\\challenges\\product-arena-04-4b82ad21\\work\\final\\md_fixture\\introduction.md",
       "chars": 1603
     },
     "related_work": {
-      "path": "D:\\coding\\玻尔挑战赛\\challenges\\product-arena-04-4b82ad21\\work\\ex_out\\related_work.md",
-      "chars": 1856
+      "path": "D:\\coding\\玻尔挑战赛\\challenges\\product-arena-04-4b82ad21\\work\\final\\md_fixture\\related_work.md",
+      "chars": 1986
     },
     "research_gap": {
-      "path": "D:\\coding\\玻尔挑战赛\\challenges\\product-arena-04-4b82ad21\\work\\ex_out\\gap_analysis.md",
+      "path": "D:\\coding\\玻尔挑战赛\\challenges\\product-arena-04-4b82ad21\\work\\final\\md_fixture\\gap_analysis.md",
       "chars": 1516
     },
     "contributions": {
-      "path": "D:\\coding\\玻尔挑战赛\\challenges\\product-arena-04-4b82ad21\\work\\ex_out\\contributions.md",
+      "path": "D:\\coding\\玻尔挑战赛\\challenges\\product-arena-04-4b82ad21\\work\\final\\md_fixture\\contributions.md",
       "chars": 318
     },
     "related_work_matrix": {
-      "path": "D:\\coding\\玻尔挑战赛\\challenges\\product-arena-04-4b82ad21\\work\\ex_out\\related_work_matrix.md",
-      "chars": 1619
+      "path": "D:\\coding\\玻尔挑战赛\\challenges\\product-arena-04-4b82ad21\\work\\final\\md_fixture\\related_work_matrix.md",
+      "chars": 1631
     },
     "related_work_matrix_csv": {
-      "path": "D:\\coding\\玻尔挑战赛\\challenges\\product-arena-04-4b82ad21\\work\\ex_out\\related_work_matrix.csv",
+      "path": "D:\\coding\\玻尔挑战赛\\challenges\\product-arena-04-4b82ad21\\work\\final\\md_fixture\\related_work_matrix.csv",
       "rows": 7
     },
     "references": {
-      "path": "D:\\coding\\玻尔挑战赛\\challenges\\product-arena-04-4b82ad21\\work\\ex_out\\references.md",
+      "path": "D:\\coding\\玻尔挑战赛\\challenges\\product-arena-04-4b82ad21\\work\\final\\md_fixture\\references.md",
       "entries": 7,
       "missing_fields": 0
     },
     "references_json": {
-      "path": "D:\\coding\\玻尔挑战赛\\challenges\\product-arena-04-4b82ad21\\work\\ex_out\\references.json",
-      "chars": 1746
+      "path": "D:\\coding\\玻尔挑战赛\\challenges\\product-arena-04-4b82ad21\\work\\final\\md_fixture\\references.json",
+      "chars": 1787
     },
     "claims": {
-      "path": "D:\\coding\\玻尔挑战赛\\challenges\\product-arena-04-4b82ad21\\work\\ex_out\\claims.json",
-      "chars": 52928
+      "path": "D:\\coding\\玻尔挑战赛\\challenges\\product-arena-04-4b82ad21\\work\\final\\md_fixture\\claims.json",
+      "chars": 53350
     },
     "coverage": {
-      "path": "D:\\coding\\玻尔挑战赛\\challenges\\product-arena-04-4b82ad21\\work\\ex_out\\citation_coverage.csv",
+      "path": "D:\\coding\\玻尔挑战赛\\challenges\\product-arena-04-4b82ad21\\work\\final\\md_fixture\\citation_coverage.csv",
       "works": 7
     },
     "groups": {
-      "path": "D:\\coding\\玻尔挑战赛\\challenges\\product-arena-04-4b82ad21\\work\\ex_out\\groups.json",
+      "path": "D:\\coding\\玻尔挑战赛\\challenges\\product-arena-04-4b82ad21\\work\\final\\md_fixture\\groups.json",
       "chars": 1298
     },
     "uncertainty": {
-      "path": "D:\\coding\\玻尔挑战赛\\challenges\\product-arena-04-4b82ad21\\work\\ex_out\\uncertainty.json",
+      "path": "D:\\coding\\玻尔挑战赛\\challenges\\product-arena-04-4b82ad21\\work\\final\\md_fixture\\uncertainty.json",
       "chars": 207
     },
     "report": {
-      "path": "D:\\coding\\玻尔挑战赛\\challenges\\product-arena-04-4b82ad21\\work\\ex_out\\report.md",
-      "chars": 2893
+      "path": "D:\\coding\\玻尔挑战赛\\challenges\\product-arena-04-4b82ad21\\work\\final\\md_fixture\\report.md",
+      "chars": 2934
     }
   },
   "artifacts": {
     "introduction": {
-      "path": "D:\\coding\\玻尔挑战赛\\challenges\\product-arena-04-4b82ad21\\work\\ex_out\\introduction.md",
+      "path": "D:\\coding\\玻尔挑战赛\\challenges\\product-arena-04-4b82ad21\\work\\final\\md_fixture\\introduction.md",
       "chars": 1603
     },
     "related_work": {
-      "path": "D:\\coding\\玻尔挑战赛\\challenges\\product-arena-04-4b82ad21\\work\\ex_out\\related_work.md",
-      "chars": 1856
+      "path": "D:\\coding\\玻尔挑战赛\\challenges\\product-arena-04-4b82ad21\\work\\final\\md_fixture\\related_work.md",
+      "chars": 1986
     },
     "research_gap": {
-      "path": "D:\\coding\\玻尔挑战赛\\challenges\\product-arena-04-4b82ad21\\work\\ex_out\\gap_analysis.md",
+      "path": "D:\\coding\\玻尔挑战赛\\challenges\\product-arena-04-4b82ad21\\work\\final\\md_fixture\\gap_analysis.md",
       "chars": 1516
     },
     "contributions": {
-      "path": "D:\\coding\\玻尔挑战赛\\challenges\\product-arena-04-4b82ad21\\work\\ex_out\\contributions.md",
+      "path": "D:\\coding\\玻尔挑战赛\\challenges\\product-arena-04-4b82ad21\\work\\final\\md_fixture\\contributions.md",
       "chars": 318
     },
     "related_work_matrix": {
-      "path": "D:\\coding\\玻尔挑战赛\\challenges\\product-arena-04-4b82ad21\\work\\ex_out\\related_work_matrix.md",
-      "chars": 1619
+      "path": "D:\\coding\\玻尔挑战赛\\challenges\\product-arena-04-4b82ad21\\work\\final\\md_fixture\\related_work_matrix.md",
+      "chars": 1631
     },
     "related_work_matrix_csv": {
-      "path": "D:\\coding\\玻尔挑战赛\\challenges\\product-arena-04-4b82ad21\\work\\ex_out\\related_work_matrix.csv",
+      "path": "D:\\coding\\玻尔挑战赛\\challenges\\product-arena-04-4b82ad21\\work\\final\\md_fixture\\related_work_matrix.csv",
       "rows": 7
     },
     "references": {
-      "path": "D:\\coding\\玻尔挑战赛\\challenges\\product-arena-04-4b82ad21\\work\\ex_out\\references.md",
+      "path": "D:\\coding\\玻尔挑战赛\\challenges\\product-arena-04-4b82ad21\\work\\final\\md_fixture\\references.md",
       "entries": 7,
       "missing_fields": 0
     },
     "references_json": {
-      "path": "D:\\coding\\玻尔挑战赛\\challenges\\product-arena-04-4b82ad21\\work\\ex_out\\references.json",
-      "chars": 1746
+      "path": "D:\\coding\\玻尔挑战赛\\challenges\\product-arena-04-4b82ad21\\work\\final\\md_fixture\\references.json",
+      "chars": 1787
     },
     "claims": {
-      "path": "D:\\coding\\玻尔挑战赛\\challenges\\product-arena-04-4b82ad21\\work\\ex_out\\claims.json",
-      "chars": 52928
+      "path": "D:\\coding\\玻尔挑战赛\\challenges\\product-arena-04-4b82ad21\\work\\final\\md_fixture\\claims.json",
+      "chars": 53350
     },
     "coverage": {
-      "path": "D:\\coding\\玻尔挑战赛\\challenges\\product-arena-04-4b82ad21\\work\\ex_out\\citation_coverage.csv",
+      "path": "D:\\coding\\玻尔挑战赛\\challenges\\product-arena-04-4b82ad21\\work\\final\\md_fixture\\citation_coverage.csv",
       "works": 7
     },
     "groups": {
-      "path": "D:\\coding\\玻尔挑战赛\\challenges\\product-arena-04-4b82ad21\\work\\ex_out\\groups.json",
+      "path": "D:\\coding\\玻尔挑战赛\\challenges\\product-arena-04-4b82ad21\\work\\final\\md_fixture\\groups.json",
       "chars": 1298
     },
     "uncertainty": {
-      "path": "D:\\coding\\玻尔挑战赛\\challenges\\product-arena-04-4b82ad21\\work\\ex_out\\uncertainty.json",
+      "path": "D:\\coding\\玻尔挑战赛\\challenges\\product-arena-04-4b82ad21\\work\\final\\md_fixture\\uncertainty.json",
       "chars": 207
     },
     "report": {
-      "path": "D:\\coding\\玻尔挑战赛\\challenges\\product-arena-04-4b82ad21\\work\\ex_out\\report.md",
-      "chars": 2893
+      "path": "D:\\coding\\玻尔挑战赛\\challenges\\product-arena-04-4b82ad21\\work\\final\\md_fixture\\report.md",
+      "chars": 2934
     },
     "verification": {
-      "path": "D:\\coding\\玻尔挑战赛\\challenges\\product-arena-04-4b82ad21\\work\\ex_out\\verification.md",
-      "chars": 2673
+      "path": "D:\\coding\\玻尔挑战赛\\challenges\\product-arena-04-4b82ad21\\work\\final\\md_fixture\\verification.md",
+      "chars": 2672
     }
   },
   "deliverable": {
-    "introduction": "D:\\coding\\玻尔挑战赛\\challenges\\product-arena-04-4b82ad21\\work\\ex_out\\introduction.md",
-    "related_work": "D:\\coding\\玻尔挑战赛\\challenges\\product-arena-04-4b82ad21\\work\\ex_out\\related_work.md",
-    "research_gap": "D:\\coding\\玻尔挑战赛\\challenges\\product-arena-04-4b82ad21\\work\\ex_out\\gap_analysis.md",
-    "contributions": "D:\\coding\\玻尔挑战赛\\challenges\\product-arena-04-4b82ad21\\work\\ex_out\\contributions.md",
-    "references": "D:\\coding\\玻尔挑战赛\\challenges\\product-arena-04-4b82ad21\\work\\ex_out\\references.md"
+    "introduction": "D:\\coding\\玻尔挑战赛\\challenges\\product-arena-04-4b82ad21\\work\\final\\md_fixture\\introduction.md",
+    "related_work": "D:\\coding\\玻尔挑战赛\\challenges\\product-arena-04-4b82ad21\\work\\final\\md_fixture\\related_work.md",
+    "research_gap": "D:\\coding\\玻尔挑战赛\\challenges\\product-arena-04-4b82ad21\\work\\final\\md_fixture\\gap_analysis.md",
+    "contributions": "D:\\coding\\玻尔挑战赛\\challenges\\product-arena-04-4b82ad21\\work\\final\\md_fixture\\contributions.md",
+    "references": "D:\\coding\\玻尔挑战赛\\challenges\\product-arena-04-4b82ad21\\work\\final\\md_fixture\\references.md"
   },
   "counts": {
     "works": 7,
@@ -194,7 +194,7 @@
   "sources": [
     {
       "doc_id": "d01",
-      "path": "examples\\minimal\\paper.md",
+      "path": "D:\\coding\\玻尔挑战赛\\challenges\\product-arena-04-4b82ad21\\work\\md_case\\paper.md",
       "role": "primary",
       "chars": 6317,
       "sections": 11,
@@ -223,7 +223,7 @@
     "seconds": 0.0,
     "log": [
       "[0.00s] introduction: 1603 chars",
-      "[0.00s] related work: 1856 chars",
+      "[0.00s] related work: 1986 chars",
       "[0.00s] references: 7 entries (0 with a missing field)",
       "[0.02s] result.json written"
     ]
@@ -247,10 +247,10 @@
     "empty": []
   },
   "introduction": "# 1 Introduction\n\n## 1.1 Research background\n\nLong-document summarisation is limited by the quadratic cost of attention, which makes sequence lengths beyond roughly eight thousand tokens impractical on a single device. Transformer summarisers attend to every pair of tokens, so the cost of encoding a document grows quadratically with its length.\n\nExisting work falls into three lines of attack; the split follows method lines rather than publication order. One line of work is Efficient attention ([1]-[3]). One line of work is Retrieval-augmented summarisation ([4], [5]). One line of work is Mixture-of-experts models ([6], [7]).\n\n## 1.2 Related work\n\nThe grouping above follows method lines rather than chronology: work inside one line shares a problem setting, while the lines part company on how the problem is modelled ([1], [2], [4]-[7]).\n\n## 1.3 Research gap\n\nAcross these lines, the same limitation recurs: a restricted scope of application ([1]-[3]). To that end, the work reported here is aimed directly at this gap; the method and its evidence are set out in Section 1.4.\n\nNone of the existing work covers compute and memory efficiency, training stability ([4], [5]).\n\nNone of the existing work covers long-range dependency modelling, training stability ([6], [7]).\n\n## 1.4 Contributions of this work\n\n1. A sparse routing layer that keeps per-token compute constant as document length grows.\n2. An auxiliary balancing loss that prevents expert collapse on long inputs.\n3. An evaluation on three long-document summarisation benchmarks that reports both summary quality and inference latency.\n",
-  "related_work": "# 2 Related Work\n\nWork along the Efficient attention line has explored several implementations ([1]-[3]). Linformer [3] in particular projects keys and values to a fixed rank, which works when the rank is chosen per dataset and fails when a single model is applied across datasets. Work by Beltagy, Peters studies arXiv preprint arXiv:2004.05150, 2020 ([1]). Work by Wang, Li studies arXiv preprint arXiv:2006.04768, 2020 ([2]). Compared with the Retrieval-augmented summarisation line, this line reports more consistent results ([1]-[3]). What these methods have in common is a restricted scope of application ([1]-[3]).\n\nWork along the Retrieval-augmented summarisation line has explored several implementations ([4], [5]). Dense passage retrieval [4] was designed for question answering rather than summarisation, and its top-k recall on long documents is only reported for a single benchmark. Work by Karpukhin, Oguz studies dense passage retrieval for open-domain question answering ([4]). Work by Lewis, Perez studies in Advances in Neural Information Processing Systems, 2020 ([5]). Unlike the Efficient attention line, the works here are grouped by the problem setting itself (Retrieval-augmented summarisation) rather than by a shared technique ([4], [5]).\n\nWork along the Mixture-of-experts models line has explored several implementations ([6], [7]). Switch Transformer [6] routes each token to a single expert and adds a load-balancing loss, and GShard [7] extends the idea to a mixture over several thousand experts. Work by Fedus, Zoph studies arXiv preprint arXiv:2101.03961, 2021 ([6]). GShard [7] extends the idea to a mixture over several thousand experts. Unlike the Retrieval-augmented summarisation line, the works here are grouped by the problem setting itself (Mixture-of-experts models) rather than by a shared technique ([6], [7]).\n",
+  "related_work": "# 2 Related Work\n\nWork along the Efficient attention line has explored several implementations ([1]-[3]). Linformer [3] in particular projects keys and values to a fixed rank, which works when the rank is chosen per dataset and fails when a single model is applied across datasets. Work by Beltagy, Peters studies longformer: The long-document transformer ([1]). Work by Wang, Li studies linformer: Self-attention with linear complexity ([2]). Compared with the Retrieval-augmented summarisation line, this line reports more consistent results ([1]-[3]). What these methods have in common is a restricted scope of application ([1]-[3]).\n\nWork along the Retrieval-augmented summarisation line has explored several implementations ([4], [5]). Dense passage retrieval [4] was designed for question answering rather than summarisation, and its top-k recall on long documents is only reported for a single benchmark. Work by Karpukhin, Oguz studies dense passage retrieval for open-domain question answering ([4]). Work by Lewis, Perez studies retrieval-augmented generation for knowledge-intensive NLP tasks ([5]). Compared with the Efficient attention line, this group is more heterogeneous in method (it spans 2 method families), which is why it is compared by line rather than technique by technique ([4], [5]).\n\nWork along the Mixture-of-experts models line has explored several implementations ([6], [7]). Switch Transformer [6] routes each token to a single expert and adds a load-balancing loss, and GShard [7] extends the idea to a mixture over several thousand experts. Work by Fedus, Zoph studies switch transformers: Scaling to trillion parameter models with simple and efficient sparsity ([6]). GShard [7] extends the idea to a mixture over several thousand experts. Compared with the Retrieval-augmented summarisation line, this group is more homogeneous in method (it spans 1 method families), which is why it is compared by line rather than technique by technique ([6], [7]).\n",
   "research_gap": "# Research gap and its derivation\n\n## The gap, as stated in the paper\n\nAcross these lines, the same limitation recurs: a restricted scope of application ([1]-[3]). To that end, the work reported here is aimed directly at this gap; the method and its evidence are set out in Section 1.4.\n\nNone of the existing work covers compute and memory efficiency, training stability ([4], [5]).\n\nNone of the existing work covers long-range dependency modelling, training stability ([6], [7]).\n\n## Derivation and evidence\n\n| Gap | Kind | Basis works | Shared limitation / uncovered | Evidence | Answered by | Status |\n|---|---|---|---|---|---|---|\n| GAP1 | shared limitation | W01, W02, W03 | a restricted scope of application | Efficient attention methods reduce the cost of the attention matrix, either by restricting / Efficient attention methods reduce the cost of the attention matrix, either by restricting | C009 | addressed |\n| GAP2 | uncovered setting | W04, W05 | compute and memory efficiency, training stability | Dense passage retrieval [4] was designed for question answering rather than summarisation, / Retrieval-augmented systems select a small set of sentences with a dense retriever and sum | C005 | addressed |\n| GAP3 | uncovered setting | W06, W07 | long-range dependency modelling, training stability | Switch Transformer [6] routes each token to a single expert and adds a load-balancing loss / Switch Transformer [6] routes each token to a single expert and adds a load-balancing loss | C009 | addressed |\n",
   "contributions": "# Contributions of this work\n\n1. A sparse routing layer that keeps per-token compute constant as document length grows.\n2. An auxiliary balancing loss that prevents expert collapse on long inputs.\n3. An evaluation on three long-document summarisation benchmarks that reports both summary quality and inference latency.\n",
-  "references": "# References\n\n[1] [1] I. Beltagy, M. E. Peters, and A. L. T. L.-D. T. Cohan, \"arXiv preprint arXiv:2004.05150, 2020,\" arXiv preprint arXiv:2004.05150, 2020.\n[2] [2] S. Wang, B. Z. Li, M. Khabsa, H. Fang, and H. L. S.-A. W. L. C. Ma, \"arXiv preprint arXiv:2006.04768, 2020,\" arXiv preprint arXiv:2006.04768, 2020.\n[3] [3] N. Kitaev, L. Kaiser, and A. R. T. E. T. Levskaya, \"In International Conference on Learning Representations, 2020,\" In International Conference on Learning Representations, 2020, 2020.\n[4] [4] V. Karpukhin et al., \"Dense passage retrieval for open-domain question answering,\" in In Proceedings of EMNLP, , 2020, 2020, pp. 6769–6781.\n[5] [5] P. Lewis et al., \"In Advances in Neural Information Processing Systems, 2020,\" in In Advances in Neural Information Processing Systems, 2020, 2020.\n[6] [6] W. Fedus, B. Zoph, and E. sparsity, \"arXiv preprint arXiv:2101.03961, 2021,\" arXiv preprint arXiv:2101.03961, 2021.\n[7] [7] D. Lepikhin et al., \"In International Conference on Learning Representations, 2021,\" In International Conference on Learning Representations, 2021, 2021.\n",
+  "references": "# References\n\n[1] [1] I. Beltagy, M. E. Peters, Cohan, and A, \"Longformer: The long-document transformer,\" arXiv preprint arXiv:2004.05150, 2020, 2020.\n[2] [2] S. Wang, B. Z. Li, M. Khabsa, H. Fang, Ma, and H, \"Linformer: Self-attention with linear complexity,\" arXiv preprint arXiv:2006.04768, 2020, 2020.\n[3] [3] N. Kitaev, L. Kaiser, Levskaya, and A, \"Reformer: The efficient transformer,\" In International Conference on Learning Representations, 2020, 2020.\n[4] [4] V. Karpukhin et al., \"Dense passage retrieval for open-domain question answering,\" in In Proceedings of EMNLP, , 2020, 2020, pp. 6769–6781.\n[5] [5] P. Lewis et al., \"Retrieval-augmented generation for knowledge-intensive NLP tasks,\" in In Advances in Neural Information Processing Systems, 2020, 2020.\n[6] [6] W. Fedus, B. Zoph, Shazeer, and N, \"Switch transformers: Scaling to trillion parameter models with simple and efficient sparsity,\" arXiv preprint arXiv:2101.03961, 2021, 2021.\n[7] [7] D. Lepikhin et al., \"GShard: Scaling giant models with conditional computation and automatic sharding,\" In International Conference on Learning Representations, 2021, 2021.\n",
   "verification": {
     "status": "pass",
     "checks_total": 25,
@@ -280,7 +280,7 @@
         "id": "V04",
         "description": "the prose is in the requested language",
         "ok": true,
-        "detail": "cjk=0 latin=3959"
+        "detail": "cjk=0 latin=4111"
       },
       {
         "id": "V05",
@@ -328,7 +328,7 @@
         "id": "V12",
         "description": "every number in the prose is traceable to the evidence ledger",
         "ok": true,
-        "detail": "12 numeric tokens, all traceable"
+        "detail": "7 numeric tokens, all traceable"
       },
       {
         "id": "V13",

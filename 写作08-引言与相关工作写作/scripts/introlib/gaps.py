@@ -157,9 +157,14 @@ def derive(structure, library, groups, claims, language="en", max_gaps=4):
             gap.fill = _find_fill(own_claims, [best_statement.get("kind") or "scope"],
                                   gap.works, language)
             if (gap.kind, gap.shared.get("detail")) not in emitted:
-                emitted.add((gap.kind, gap.shared.get("detail")))
-                group_kinds.add(gap.kind)
-                gaps.append(gap)
+                if not gap.quotes:
+                    structure.notes.append(
+                        "dropped a shared-limitation gap for %s: the source sentence was "
+                        "not usable as verbatim evidence" % group.gid)
+                else:
+                    emitted.add((gap.kind, gap.shared.get("detail")))
+                    group_kinds.add(gap.kind)
+                    gaps.append(gap)
 
         # -- 1. a limitation two or more works admit -----------------------
         if best_statement is None:
@@ -179,10 +184,16 @@ def derive(structure, library, groups, claims, language="en", max_gaps=4):
                 gap.strength = len(works) * 2
                 gap.fill = _find_fill(own_claims, [kind], [w.work_id for w in works], language)
                 key = (gap.kind, gap.shared.get("detail"))
-                if key not in emitted:
-                    emitted.add(key)
-                    group_kinds.add(gap.kind)
-                    gaps.append(gap)
+                if key in emitted:
+                    continue
+                if not gap.quotes:
+                    structure.notes.append(
+                        "dropped a shared-limitation gap for %s: no usable verbatim "
+                        "evidence survived the filters" % group.gid)
+                    continue
+                emitted.add(key)
+                group_kinds.add(gap.kind)
+                gaps.append(gap)
 
         # -- 2. a setting the cited works do not cover ---------------------
         # only when this group has not already contributed a shared limitation:

@@ -27,7 +27,7 @@
       "id": "V04",
       "description": "the prose is in the requested language",
       "ok": true,
-      "detail": "cjk=0 latin=3959"
+      "detail": "cjk=0 latin=4111"
     },
     {
       "id": "V05",
@@ -75,7 +75,7 @@
       "id": "V12",
       "description": "every number in the prose is traceable to the evidence ledger",
       "ok": true,
-      "detail": "12 numeric tokens, all traceable"
+      "detail": "7 numeric tokens, all traceable"
     },
     {
       "id": "V13",
