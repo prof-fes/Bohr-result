@@ -48,7 +48,7 @@ scripts/
     report.py                # result.json + 报告 + CSV 证据
     pipeline.py              # 编排：预检 → 编译 → 根因 → 修复 → 复核
     verify.py                # 独立审计 V01–V09（重读磁盘，不信 run）
-    selftest.py              # 33 条不变量
+    selftest.py              # 34 条不变量
     bench.py                 # 8 个坏工程基准
     mocktex.py               # 测试替身：复刻 TeX 日志协议（selftest/bench 用，不参与生产）
 reference/                   # 设计、方法、契约、错误目录、排错、验证、清单

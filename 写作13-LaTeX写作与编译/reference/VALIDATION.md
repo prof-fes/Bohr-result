@@ -21,7 +21,7 @@
 
 ```
 python3 scripts/latexforge.py selftest --out work/selftest
-selftest: 33/33 invariants passed
+selftest: 34/34 invariants passed
 ```
 
 覆盖范围（每条都是可失败的断言，不是快照）：
@@ -32,7 +32,7 @@ selftest: 33/33 invariants passed
 | 日志解析 | 7 | `-file-line-error` 拿到 `line=42` 与 `undefined_cs`；经典 `! … l.N` 拿 `LF101`；2 条错误（含 `Emergency stop`）归并成 1 条根因；`Overfull 14.5pt`；7 页与 2 个宏包版本；`.blg` 缺条目；`.aux` 标签/引用 |
 | 修复原语 | 7 | 宏包插到 `\begin{document}` 之前；子目录 `.sty` 复制到主目录；`subfigure→subcaption`；括号补在该行；`µ→$\mu$`；占位 PDF 是合法单页 PDF；`drop_option` 只删目标选项 |
 | 端到端 | 9 | 坏工程修复后编译且**输入目录哈希不变**；干净工程 0 改动；列数超限 → `C05` fail + `partial`；缺包 → 缺口而非假成功；材料 → `main.tex`（含 `\section`/`tabular`/`% src:`）；无引擎 → `partial` 且理由含"引擎"；契约路由 4 条 + 未知字段为 `null`；两次运行状态/改动数/检查完全一致；`verify` 正例过、删掉 PDF 必须失败 |
-| 其它 | 4 | 8 个产物与 14 个 result 键齐全；真实引擎冒烟（本机跳过）；28 条错误签名都是合法正则；7 条真实 TeX 消息归到正确类别 |
+| 其它 | 5 | 8 个产物与 14 个 result 键齐全；真实引擎冒烟（本机跳过）；28 条错误签名都是合法正则；7 条真实 TeX 消息归到正确类别 |
 
 ## 2. 基准（8 个坏工程，每类一种故障）
 

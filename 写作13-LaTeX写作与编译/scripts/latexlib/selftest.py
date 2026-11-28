@@ -692,6 +692,39 @@ def t_catalog_matches(tmp, log):
     return "%d signatures matched" % len(cases)
 
 
+def t_frontmatter(tmp, log):
+    """The packaged SKILL.md must carry parseable YAML frontmatter.
+
+    A plain YAML scalar may not contain ": " (or " #"), and this description is
+    long enough to hit that by accident - it did once, which is why the rule is
+    asserted here rather than trusted.
+    """
+    lib = os.path.dirname(os.path.abspath(__file__))
+    root = os.path.dirname(os.path.dirname(lib))
+    path = os.path.join(root, "SKILL.md")
+    if not os.path.isfile(path):
+        return "skipped (SKILL.md is not next to scripts/)"
+    text, _ = textutil.read_text(path, "")
+    m = re.match(r"^---\n(.*?)\n---\n", text, re.S)
+    _ok(m is not None, "SKILL.md has no YAML frontmatter")
+    keys = {}
+    for i, line in enumerate(m.group(1).split("\n")):
+        if not line.strip():
+            continue
+        mm = re.match(r"^([A-Za-z_][A-Za-z0-9_-]*): (.*)$", line)
+        _ok(mm is not None, "frontmatter line %d is not a simple key: value: %r"
+            % (i + 1, line[:50]))
+        val = mm.group(2)
+        _ok(": " not in val, "%s contains ': ' which breaks a plain YAML scalar" % mm.group(1))
+        _ok(" #" not in val, "%s contains ' #' which YAML reads as a comment" % mm.group(1))
+        _ok(val[:1] not in "-?:,[]{}#&*!|>'\"%@`",
+            "%s starts with a YAML indicator character" % mm.group(1))
+        keys[mm.group(1)] = val
+    _ok("name" in keys and "description" in keys, "frontmatter needs name and description")
+    _ok(len(keys["description"]) > 100, "description is too short to trigger the skill")
+    return "name=%s description=%d chars" % (keys["name"], len(keys["description"]))
+
+
 CHECKS = [
     ("static: broken fixture reports brace/macro/graphic/unicode", t_static_codes),
     ("static: clean fixture has no error-level findings", t_static_clean),
@@ -726,6 +759,7 @@ CHECKS = [
     ("engine: real TeX smoke test (when installed)", t_real_engine_smoke),
     ("catalog: every error signature is a valid regex", t_catalog_regexes),
     ("catalog: known TeX messages map to the right category", t_catalog_matches),
+    ("package: SKILL.md frontmatter parses and carries name/description", t_frontmatter),
 ]
 
 

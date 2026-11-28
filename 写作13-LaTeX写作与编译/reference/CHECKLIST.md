@@ -5,7 +5,7 @@
 ## A. 跑起来（5 分钟）
 
 - [ ] `python3 "$SKILL/scripts/latexforge.py" probe` —— 有引擎 / 没引擎都算正常，只要能说清
-- [ ] `selftest`：`33/33 invariants passed`
+- [ ] `selftest`：`34/34 invariants passed`
 - [ ] `bench`：`9/9 expectations met`（有 TeX 时不带 `--mock-engine`，数字会变但期望不变）
 - [ ] `examples/minimal` 跑完 `run` + `verify`：`verdict: pass`
 - [ ] `result.json` 能被 `python -c "import json;json.load(open(...))"` 读，无 NaN/Infinity
