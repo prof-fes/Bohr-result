@@ -186,6 +186,7 @@ def run(input_path, out_dir, work_dir=None, opts=None):
             build = engine.BuildResult()
             build.error = "no_tex_engine"
             build.engine = None
+            build.cwd = os.path.dirname(main_path)
             break
 
         if os.path.isfile(main_path) and rnd == 1 and opts.get("listfiles"):

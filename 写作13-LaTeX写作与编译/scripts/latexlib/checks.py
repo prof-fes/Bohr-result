@@ -71,20 +71,21 @@ def run_checks(build, project, facts, artifacts=None):
     cites = sorted({c["key"] for c in facts["cites"]})
     bib_keys = set()
     bib_paths = []
+    search_root = build.cwd or ""
     for name in {b["name"] for b in facts["bibfiles"]} | set(facts.get("addbibresources") or []):
         for cand in (name, name + ".bib"):
-            p = os.path.join(build.cwd, cand)
+            p = os.path.join(search_root, cand) if search_root else cand
             if os.path.isfile(p):
                 keys, _ = logparse.parse_bib_keys(p)
                 bib_keys |= set(keys)
                 bib_paths.append(os.path.basename(p))
                 break
     bbl_keys = set()
-    if build.cwd:
-        for name in os.listdir(build.cwd):
+    if search_root and os.path.isdir(search_root):
+        for name in os.listdir(search_root):
             if name.endswith(".bbl"):
                 try:
-                    with open(os.path.join(build.cwd, name), "r", encoding="utf-8",
+                    with open(os.path.join(search_root, name), "r", encoding="utf-8",
                               errors="replace") as fh:
                         bbl_keys |= set(re.findall(r"\\bibitem(?:\[[^\]]*\])?\{([^}]*)\}", fh.read()))
                 except OSError:

@@ -542,7 +542,13 @@ def t_e2e_compose(tmp, log):
 
 
 def t_no_engine(tmp, log):
-    d = make_case(tmp, "noengine", {"main.tex": CLEAN_MAIN})
+    # a bib is deliberately present: the citation check used to crash when the
+    # build had no working directory (no engine).
+    d = make_case(tmp, "noengine", {
+        "main.tex": CLEAN_MAIN.replace("\\end{document}",
+                                       "See \\citet{vaswani2017attention}.\n\\bibliographystyle{plain}\n"
+                                       "\\bibliography{refs}\n\\end{document}"),
+        "refs.bib": COMPOSE_BIB})
     out = os.path.join(tmp, "out_noengine")
     ctx = pipeline.run(d, out, os.path.join(tmp, "work_noengine"),
                        {"engine": "definitely-not-an-engine", "max_rounds": 1,
