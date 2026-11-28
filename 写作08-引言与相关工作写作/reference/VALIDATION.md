@@ -78,7 +78,24 @@ Two observations worth stating honestly:
 * the `md` case is what a clean input looks like, and there the run is `ok` — every
   contribution bound, every gap derived from the literature.
 
-## 4. What was rejected along the way
+## 4. Input shapes
+
+The same 7-reference paper, supplied five different ways. Every one ends `ok` with
+25/25 verifications:
+
+| Input | Shape | Status | Works / groups / contributions |
+|-|-|-|-|
+| Markdown file declared in `paper` | `{"paper": "paper.md"}` | `ok` | 7 / 3 / 3 |
+| LaTeX file declared in `manuscript` | `\section{…}` + a compact reference list | `ok` | 7 / 3 / 3 |
+| DOCX (python-docx) declared in `paper` | headings + paragraphs | `ok` | 7 / 3 / 3 |
+| in-line prose inside `case.json` | `{"materials": [{"name": "paper", "text": "<whole paper>"}]}` | `ok` | 5 / 2 / 3 |
+| Chinese Markdown | 中文标题 + `（1）…` 贡献列表 | `ok` | 7 / 2 / 2 |
+
+Plus the harness layout the evaluator uses: the skill installed at `skills/weekly-skill`,
+`case.json` + `task.md` + `paper.md` under `input/`, run from an unrelated working
+directory with `--out app/output`. Six of six contract fields routed, 25/25 checks.
+
+## 5. What was rejected along the way
 
 Recorded because a validation log that only lists successes is not one:
 
@@ -91,7 +108,7 @@ Recorded because a validation log that only lists successes is not one:
 | `2 相关工作` was not recognised as a heading | the heading filter required ≥3 letters and CJK titles can be 2 characters | a short title that matches a known section alias is accepted |
 | the same sentence appeared in §1.4 and §1.3 | the gap answer and the contribution restated one claim | `_dedupe_sentences` drops the later copy; `V24` enforces it |
 
-## 5. Reproduce
+## 6. Reproduce
 
 ```bash
 # self-test (generates its own fixtures)
@@ -107,7 +124,7 @@ python3 scripts/introforge.py run --input /path/to/attention.pdf --out /tmp/pdfr
 python3 scripts/introforge.py verify --result /tmp/pdfrun/result.json
 ```
 
-## 6. Provenance of the vendored modules
+## 7. Provenance of the vendored modules
 
 | Module | Origin | Change |
 |-|-|-|

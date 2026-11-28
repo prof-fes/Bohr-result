@@ -557,7 +557,13 @@ def _reference_entries(structure, doc):
     for section in structure.by_role("references"):
         lines = []
         for block in section.blocks:
-            lines.extend(block.text.split("\n"))
+            text = block.text
+            # a reference list written without blank lines arrives as one paragraph:
+            # put the entry boundary back before splitting into lines
+            if len(re.findall(r"\[\s*\d{1,3}\s*\]", text)) >= 2:
+                text = re.sub(r"\s*(?=\[\s*\d{1,3}\s*\]\s*[A-Z\u4e00-\u9fff])",
+                              "\n", text).strip()
+            lines.extend(text.split("\n"))
         entries.extend(split_reference_text(lines))
     if entries:
         structure.notes.append("references: %d entries" % len(entries))

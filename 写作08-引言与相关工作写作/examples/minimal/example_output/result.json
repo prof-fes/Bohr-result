@@ -160,7 +160,7 @@
     },
     "verification": {
       "path": "D:\\coding\\玻尔挑战赛\\challenges\\product-arena-04-4b82ad21\\work\\final\\md_fixture\\verification.md",
-      "chars": 2672
+      "chars": 2671
     }
   },
   "deliverable": {
@@ -352,7 +352,7 @@
         "id": "V16",
         "description": "each related-work paragraph contains a comparative move",
         "ok": true,
-        "detail": "every paragraph contains a comparison"
+        "detail": "3 of 3 paragraphs carry a comparison"
       },
       {
         "id": "V17",

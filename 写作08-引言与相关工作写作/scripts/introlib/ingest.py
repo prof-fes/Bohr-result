@@ -336,14 +336,33 @@ def _looks_like_debris(chunk):
 
 
 def _split_tex(text):
+    """LaTeX -> blocks, keeping the heading structure.
+
+    ``latex_to_text`` collapses whitespace, so it has to run *after* the document is
+    cut into blocks: applying it first turns the whole paper into one line and every
+    heading disappears with it.
+    """
     text = re.sub(r"(?<!\\)%.*$", "", text, flags=re.M)
-    text = re.sub(r"\\(?:begin|end)\{(?:document|abstract)\}", "", text)
-    text = re.sub(r"\\(?:section|subsection|subsubsection|paragraph)\*?\{([^{}]*)\}",
-                  lambda m: "\n\n### " + m.group(1) + "\n\n", text)
+    text = re.sub(r"\\begin\{abstract\}", "\n\n## Abstract\n\n", text)
+    text = re.sub(r"\\end\{abstract\}", "\n\n", text)
+    text = re.sub(r"\\(?:begin|end)\{(?:document)\}", "", text)
     text = re.sub(r"\\title\{([^{}]*)\}", lambda m: "\n\n# " + m.group(1) + "\n\n", text)
-    text = re.sub(r"\\(?:cite|citep|citet|ref|label|footnote)\*?\{[^{}]*\}", " ", text)
-    for line in _split_markdown(T.latex_to_text(text)):
-        yield line
+    text = re.sub(r"\\section\*?\{([^{}]*)\}",
+                  lambda m: "\n\n# " + m.group(1) + "\n\n", text)
+    text = re.sub(r"\\subsection\*?\{([^{}]*)\}",
+                  lambda m: "\n\n## " + m.group(1) + "\n\n", text)
+    text = re.sub(r"\\subsubsection\*?\{([^{}]*)\}",
+                  lambda m: "\n\n### " + m.group(1) + "\n\n", text)
+    text = re.sub(r"\\paragraph\*?\{([^{}]*)\}",
+                  lambda m: "\n\n#### " + m.group(1) + "\n\n", text)
+    text = re.sub(r"\\(?:cite|citep|citet|ref|label|footnote|thanks)\*?\{[^{}]*\}", " ", text)
+    text = re.sub(r"\\begin\{(?:itemize|enumerate)\}", "\n", text)
+    text = re.sub(r"\\end\{(?:itemize|enumerate)\}", "\n", text)
+    text = re.sub(r"\\item\s+", "\n- ", text)
+    for kind, chunk in _split_markdown(text):
+        rendered = T.latex_to_text(chunk).strip()
+        if rendered:
+            yield (kind, rendered)
 
 
 def _split_docx(path):
@@ -441,9 +460,10 @@ def load_document(path, doc_id, role="other"):
             else:
                 pieces = []
                 for label, value in _flatten_json_prose(payload):
-                    value = value.strip()
-                    kind = "heading" if HEADING_MD_RE.match(value) else "para"
-                    pieces.append((kind, re.sub(r"^#+\s*", "", value)))
+                    # prose carried inside the JSON keeps whatever structure it has:
+                    # a whole paper stored in one string still has headings
+                    for kind, text in _split_markdown(value.strip()):
+                        pieces.append((kind, text))
                 doc.source_format = "json"
         elif ext in (".csv", ".tsv"):
             raw = T.read_str(path)

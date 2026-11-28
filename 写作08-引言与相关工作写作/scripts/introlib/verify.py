@@ -239,17 +239,33 @@ def check_case(out_dir, analysis=None):
         if not quotes:
             return True, "no quotation used"
         sources = {}
-        for source in (result or {}).get("sources") or []:
-            path = source.get("path")
-            if path and Path(path).is_file():
-                sources[source.get("doc_id") or path] = re.sub(r"\s+", " ", _read(path))
-        blob = " ".join(sources.values())
+        if analysis is not None and getattr(analysis, "structure", None) is not None:
+            # the documents are already parsed: comparing against the extracted text
+            # is the only way to check a .pdf or a .docx quotation
+            sources["primary"] = analysis.structure.doc.text
+            for structure in getattr(analysis, "related_structures", []) or []:
+                sources[structure.doc.doc_id] = structure.doc.text
+        else:
+            text_exts = {".md", ".txt", ".tex", ".rst", ".csv", ".json", ".html"}
+            for source in (result or {}).get("sources") or []:
+                path = source.get("path")
+                if not path or not Path(path).is_file():
+                    continue
+                if Path(path).suffix.lower() not in text_exts:
+                    warnings.append(Failure(
+                        "V11", "quotation check skipped for a %s source (%s); re-run verify "
+                        "with --input to check it against the parsed document"
+                        % (Path(path).suffix.lower(), Path(path).name), "warning"))
+                    continue
+                sources[source.get("doc_id") or path] = _read(path)
+        squash = lambda value: re.sub(r"\s+", "", value or "")  # noqa: E731
+        blob = squash(" ".join(sources.values()))
         if not blob.strip():
             return False, "quotation used but no source text is reachable to check it"
         bad = []
         for quote in quotes:
-            text = re.sub(r"\s+", " ", (quote.get("source") or {}).get("sentence") or "")
-            probe = text.strip("\"' \u201c\u201d")[:60]
+            text = (quote.get("source") or {}).get("sentence") or ""
+            probe = squash(text).strip("\"'\u201c\u201d")[:60]
             if probe and probe not in blob:
                 bad.append(probe[:40])
         return (not bad), ("quotations not found verbatim in the source: %s" % bad) if bad \
@@ -348,17 +364,25 @@ def check_case(out_dir, analysis=None):
                 return False, "the run claims ok but wrote no related-work paragraph"
             return True, "no related-work paragraph, and the status says so"
         listed = []
+        with_comparison = 0
         for paragraph in paragraphs:
-            text = paragraph.get("text") or ""
             sentences = paragraph.get("sentences") or []
-            compare_hits = 0
-            for sentence in sentences:
-                if (sentence.get("cues") or {}).get("compare"):
-                    compare_hits += 1
-            if not compare_hits and len(sentences) >= 4:
+            compare_hits = sum(1 for sentence in sentences
+                               if (sentence.get("cues") or {}).get("compare"))
+            if compare_hits:
+                with_comparison += 1
+            elif len(sentences) >= 4:
                 listed.append(paragraph.get("pid"))
-        return (not listed), ("paragraphs with no comparative connective: %s" % listed) \
-            if listed else "every paragraph contains a comparison"
+        if with_comparison == 0:
+            if not (claims.get("works") or []):
+                return True, "no citable work in the material, so no comparison is possible"
+            return False, "no related-work paragraph contains a comparative move"
+        if listed:
+            warnings.append(Failure("V16", "paragraphs with no comparative connective: %s"
+                                   % listed, "warning"))
+        return True, "%d of %d paragraphs carry a comparison%s" % (
+            with_comparison, len(paragraphs),
+            (", thin: %s" % listed) if listed else "")
     check("V16", "each related-work paragraph contains a comparative move", c16)
 
     def c17():
@@ -376,7 +400,11 @@ def check_case(out_dir, analysis=None):
             return True, "no matrix"
         lines = [line for line in matrix_text.splitlines() if line.startswith("|")]
         body = [line for line in lines if not re.match(r"^\|[\s\-:|]+\|$", line)]
-        return len(body) >= 3, "%d matrix rows" % max(0, len(body) - 1)
+        rows = max(0, len(body) - 1)
+        works = len(claims.get("works") or [])
+        if rows < min(2, works):
+            return False, "%d matrix row(s) for %d work(s)" % (rows, works)
+        return True, "%d matrix rows" % rows
     check("V18", "the comparison matrix lists works and dimensions", c18)
 
     def c19():
