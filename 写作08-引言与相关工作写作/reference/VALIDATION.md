@@ -67,9 +67,9 @@ Plus five **negative** checks that tamper with a good run — the verifier must 
 
 | Case | Material | Status | Wall clock | Checks | Works / groups / gaps / contributions | Notes |
 |-|-|-|-|-|-|-|
-| `attention` | `Attention Is All You Need` (15 pp, LaTeX PDF, 2.2 MB) | `partial` | 0.65 s | 25/25 | 32 / 4 / 2 / 5 | the PDF lost the bracket glyph, so `[13]` arrives as `[ 13`; citation attribution drops to paragraph scope and says so; 32 reference entries recovered |
-| `bert` | `BERT` (16 pp, Word-export PDF, 776 KB) | `partial` | 0.88 s | 25/25 | 55 / 3 / 1 / 3 | 55 reference entries recovered; `ﬁ`/`ﬂ` ligature codes (`\x02`,`\x03`) repaired at read time |
-| `md` | 7-reference Markdown paper written as a fixture | `ok` | 0.21 s | 25/25 | 7 / 3 / 3 / 3 | the clean path: explicit numbering, three contributions from `Our contributions are: (1)…`, IEEE list |
+| `attention` | `Attention Is All You Need` (15 pp, LaTeX PDF, 2.2 MB) | `partial` | 0.65 s | 25/25 | 32 / 3 / 2 / 5 | the PDF lost the bracket glyph, so `[13]` arrives as `[ 13`; citation attribution drops to paragraph scope and says so; 32 reference entries recovered |
+| `bert` | `BERT` (16 pp, Word-export PDF, 776 KB) | `partial` | 0.86 s | 25/25 | 55 / 2 / 1 / 3 | 55 reference entries recovered; `ﬁ`/`ﬂ` ligature codes (`\x02`,`\x03`) repaired at read time |
+| `md` | 7-reference Markdown paper written as a fixture | `ok` | 0.16 s | 25/25 | 7 / 3 / 3 / 3 | the clean path: explicit numbering, three contributions from `Our contributions are: (1)…`, IEEE list |
 
 Two observations worth stating honestly:
 
