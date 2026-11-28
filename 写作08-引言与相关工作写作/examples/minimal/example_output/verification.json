@@ -1,0 +1,160 @@
+{
+  "status": "pass",
+  "checks_total": 25,
+  "checks_passed": 25,
+  "failures": [],
+  "warnings": [],
+  "checks": [
+    {
+      "id": "V01",
+      "description": "result.json exists and carries a case_id",
+      "ok": true,
+      "detail": "case_id=md-fixture-01"
+    },
+    {
+      "id": "V02",
+      "description": "the six core artefacts exist and are non-empty",
+      "ok": true,
+      "detail": "all present"
+    },
+    {
+      "id": "V03",
+      "description": "all four parts (background, related work, gap, contributions) have prose",
+      "ok": true,
+      "detail": "all four parts present"
+    },
+    {
+      "id": "V04",
+      "description": "the prose is in the requested language",
+      "ok": true,
+      "detail": "cjk=0 latin=3959"
+    },
+    {
+      "id": "V05",
+      "description": "every numeric citation marker resolves to a reference entry",
+      "ok": true,
+      "detail": "7 distinct markers, all resolved"
+    },
+    {
+      "id": "V06",
+      "description": "every work cited by a sentence has a reference entry",
+      "ok": true,
+      "detail": "7 cited works all have entries"
+    },
+    {
+      "id": "V07",
+      "description": "every contribution is bound to evidence",
+      "ok": true,
+      "detail": "3 contributions all bound"
+    },
+    {
+      "id": "V08",
+      "description": "every contribution item appears in the written deliverable",
+      "ok": true,
+      "detail": "all 3 contributions appear in the deliverable"
+    },
+    {
+      "id": "V09",
+      "description": "every gap carries the works and quotes it was derived from",
+      "ok": true,
+      "detail": "3 gaps, all with a stated basis"
+    },
+    {
+      "id": "V10",
+      "description": "each gap either maps to the paper's work or is marked open",
+      "ok": true,
+      "detail": "every gap is answered"
+    },
+    {
+      "id": "V11",
+      "description": "every quotation appears verbatim in the source material",
+      "ok": true,
+      "detail": "3 quotation(s) verified verbatim"
+    },
+    {
+      "id": "V12",
+      "description": "every number in the prose is traceable to the evidence ledger",
+      "ok": true,
+      "detail": "12 numeric tokens, all traceable"
+    },
+    {
+      "id": "V13",
+      "description": "no cliche opener survives in the prose",
+      "ok": true,
+      "detail": "no cliche opener in the deliverable"
+    },
+    {
+      "id": "V14",
+      "description": "no internal id or placeholder leaks into the paper-ready text",
+      "ok": true,
+      "detail": "no internal id or placeholder in the paper-ready files"
+    },
+    {
+      "id": "V15",
+      "description": "each related-work paragraph compares at least two works",
+      "ok": true,
+      "detail": "3 paragraphs, each comparing at least two works"
+    },
+    {
+      "id": "V16",
+      "description": "each related-work paragraph contains a comparative move",
+      "ok": true,
+      "detail": "every paragraph contains a comparison"
+    },
+    {
+      "id": "V17",
+      "description": "citation coverage is reported per work",
+      "ok": true,
+      "detail": "7 coverage rows (library reports 7 works)"
+    },
+    {
+      "id": "V18",
+      "description": "the comparison matrix lists works and dimensions",
+      "ok": true,
+      "detail": "7 matrix rows"
+    },
+    {
+      "id": "V19",
+      "description": "the declared status agrees with the checks",
+      "ok": true,
+      "detail": "status=ok"
+    },
+    {
+      "id": "V20",
+      "description": "a non-ok status names its reasons",
+      "ok": true,
+      "detail": "0 reason(s) recorded"
+    },
+    {
+      "id": "V21",
+      "description": "the citation style is consistent (no mixed numeric and author-year)",
+      "ok": true,
+      "detail": "citation mode: numeric"
+    },
+    {
+      "id": "V22",
+      "description": "incomplete reference metadata is reported, not hidden",
+      "ok": true,
+      "detail": "0 entries lack author/year/source, 0 lack a style field"
+    },
+    {
+      "id": "V23",
+      "description": "each gap's answer points at a claim that exists",
+      "ok": true,
+      "detail": "every gap's answer is a claim in the ledger"
+    },
+    {
+      "id": "V24",
+      "description": "the draft does not repeat itself",
+      "ok": true,
+      "detail": "33 sentences, no duplicate"
+    },
+    {
+      "id": "V25",
+      "description": "uncertainty is recorded even when the run is partial",
+      "ok": true,
+      "detail": "1 uncertainty item(s)"
+    }
+  ],
+  "language": "en"
+}

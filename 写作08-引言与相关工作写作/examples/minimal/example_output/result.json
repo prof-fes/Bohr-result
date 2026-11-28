@@ -1,0 +1,414 @@
+{
+  "case_id": "md-fixture-01",
+  "status": "ok",
+  "status_reasons": [],
+  "skill": {
+    "name": "paper-intro",
+    "version": "1.0.0"
+  },
+  "language": "en",
+  "input": {
+    "root": "examples\\minimal",
+    "case_path": "examples\\minimal\\case.json",
+    "case_id": "md-fixture-01",
+    "task_chars": 293,
+    "task_excerpt": "Write the introduction and the related-work section for this paper. Group prior work by technical route rather than by year, derive the research gap from the cited work, and bind every contribution to a figure, table, metric or experiment in the paper. Render the reference list in IEEE style.",
+    "output_contract": {
+      "fields": [
+        "introduction",
+        "related_work",
+        "research_gap",
+        "contributions",
+        "references"
+      ]
+    },
+    "language_hint": "en",
+    "docs": [
+      {
+        "doc_id": "d01",
+        "path": "examples\\minimal\\paper.md",
+        "name": "paper.md",
+        "role": "primary",
+        "source_format": "text",
+        "language": "en",
+        "chars": 6317,
+        "blocks": 28,
+        "meta": {
+          "title_guess": "Sparse-Routed Mixture-of-Experts Transformers for Long-Document Summarisation",
+          "title_uncertain": false
+        },
+        "diagnostics": {},
+        "notes": []
+      }
+    ],
+    "declared_unresolved": [],
+    "material_gaps": [],
+    "notes": []
+  },
+  "style": {
+    "id": "ieee",
+    "source": "task text"
+  },
+  "outputs": {
+    "introduction": {
+      "path": "D:\\coding\\玻尔挑战赛\\challenges\\product-arena-04-4b82ad21\\work\\ex_out\\introduction.md",
+      "chars": 1603
+    },
+    "related_work": {
+      "path": "D:\\coding\\玻尔挑战赛\\challenges\\product-arena-04-4b82ad21\\work\\ex_out\\related_work.md",
+      "chars": 1856
+    },
+    "research_gap": {
+      "path": "D:\\coding\\玻尔挑战赛\\challenges\\product-arena-04-4b82ad21\\work\\ex_out\\gap_analysis.md",
+      "chars": 1516
+    },
+    "contributions": {
+      "path": "D:\\coding\\玻尔挑战赛\\challenges\\product-arena-04-4b82ad21\\work\\ex_out\\contributions.md",
+      "chars": 318
+    },
+    "related_work_matrix": {
+      "path": "D:\\coding\\玻尔挑战赛\\challenges\\product-arena-04-4b82ad21\\work\\ex_out\\related_work_matrix.md",
+      "chars": 1619
+    },
+    "related_work_matrix_csv": {
+      "path": "D:\\coding\\玻尔挑战赛\\challenges\\product-arena-04-4b82ad21\\work\\ex_out\\related_work_matrix.csv",
+      "rows": 7
+    },
+    "references": {
+      "path": "D:\\coding\\玻尔挑战赛\\challenges\\product-arena-04-4b82ad21\\work\\ex_out\\references.md",
+      "entries": 7,
+      "missing_fields": 0
+    },
+    "references_json": {
+      "path": "D:\\coding\\玻尔挑战赛\\challenges\\product-arena-04-4b82ad21\\work\\ex_out\\references.json",
+      "chars": 1746
+    },
+    "claims": {
+      "path": "D:\\coding\\玻尔挑战赛\\challenges\\product-arena-04-4b82ad21\\work\\ex_out\\claims.json",
+      "chars": 52928
+    },
+    "coverage": {
+      "path": "D:\\coding\\玻尔挑战赛\\challenges\\product-arena-04-4b82ad21\\work\\ex_out\\citation_coverage.csv",
+      "works": 7
+    },
+    "groups": {
+      "path": "D:\\coding\\玻尔挑战赛\\challenges\\product-arena-04-4b82ad21\\work\\ex_out\\groups.json",
+      "chars": 1298
+    },
+    "uncertainty": {
+      "path": "D:\\coding\\玻尔挑战赛\\challenges\\product-arena-04-4b82ad21\\work\\ex_out\\uncertainty.json",
+      "chars": 207
+    },
+    "report": {
+      "path": "D:\\coding\\玻尔挑战赛\\challenges\\product-arena-04-4b82ad21\\work\\ex_out\\report.md",
+      "chars": 2893
+    }
+  },
+  "artifacts": {
+    "introduction": {
+      "path": "D:\\coding\\玻尔挑战赛\\challenges\\product-arena-04-4b82ad21\\work\\ex_out\\introduction.md",
+      "chars": 1603
+    },
+    "related_work": {
+      "path": "D:\\coding\\玻尔挑战赛\\challenges\\product-arena-04-4b82ad21\\work\\ex_out\\related_work.md",
+      "chars": 1856
+    },
+    "research_gap": {
+      "path": "D:\\coding\\玻尔挑战赛\\challenges\\product-arena-04-4b82ad21\\work\\ex_out\\gap_analysis.md",
+      "chars": 1516
+    },
+    "contributions": {
+      "path": "D:\\coding\\玻尔挑战赛\\challenges\\product-arena-04-4b82ad21\\work\\ex_out\\contributions.md",
+      "chars": 318
+    },
+    "related_work_matrix": {
+      "path": "D:\\coding\\玻尔挑战赛\\challenges\\product-arena-04-4b82ad21\\work\\ex_out\\related_work_matrix.md",
+      "chars": 1619
+    },
+    "related_work_matrix_csv": {
+      "path": "D:\\coding\\玻尔挑战赛\\challenges\\product-arena-04-4b82ad21\\work\\ex_out\\related_work_matrix.csv",
+      "rows": 7
+    },
+    "references": {
+      "path": "D:\\coding\\玻尔挑战赛\\challenges\\product-arena-04-4b82ad21\\work\\ex_out\\references.md",
+      "entries": 7,
+      "missing_fields": 0
+    },
+    "references_json": {
+      "path": "D:\\coding\\玻尔挑战赛\\challenges\\product-arena-04-4b82ad21\\work\\ex_out\\references.json",
+      "chars": 1746
+    },
+    "claims": {
+      "path": "D:\\coding\\玻尔挑战赛\\challenges\\product-arena-04-4b82ad21\\work\\ex_out\\claims.json",
+      "chars": 52928
+    },
+    "coverage": {
+      "path": "D:\\coding\\玻尔挑战赛\\challenges\\product-arena-04-4b82ad21\\work\\ex_out\\citation_coverage.csv",
+      "works": 7
+    },
+    "groups": {
+      "path": "D:\\coding\\玻尔挑战赛\\challenges\\product-arena-04-4b82ad21\\work\\ex_out\\groups.json",
+      "chars": 1298
+    },
+    "uncertainty": {
+      "path": "D:\\coding\\玻尔挑战赛\\challenges\\product-arena-04-4b82ad21\\work\\ex_out\\uncertainty.json",
+      "chars": 207
+    },
+    "report": {
+      "path": "D:\\coding\\玻尔挑战赛\\challenges\\product-arena-04-4b82ad21\\work\\ex_out\\report.md",
+      "chars": 2893
+    },
+    "verification": {
+      "path": "D:\\coding\\玻尔挑战赛\\challenges\\product-arena-04-4b82ad21\\work\\ex_out\\verification.md",
+      "chars": 2673
+    }
+  },
+  "deliverable": {
+    "introduction": "D:\\coding\\玻尔挑战赛\\challenges\\product-arena-04-4b82ad21\\work\\ex_out\\introduction.md",
+    "related_work": "D:\\coding\\玻尔挑战赛\\challenges\\product-arena-04-4b82ad21\\work\\ex_out\\related_work.md",
+    "research_gap": "D:\\coding\\玻尔挑战赛\\challenges\\product-arena-04-4b82ad21\\work\\ex_out\\gap_analysis.md",
+    "contributions": "D:\\coding\\玻尔挑战赛\\challenges\\product-arena-04-4b82ad21\\work\\ex_out\\contributions.md",
+    "references": "D:\\coding\\玻尔挑战赛\\challenges\\product-arena-04-4b82ad21\\work\\ex_out\\references.md"
+  },
+  "counts": {
+    "works": 7,
+    "groups": 3,
+    "gaps": 3,
+    "claims": 15,
+    "contributions": 3,
+    "cited_works": 7,
+    "sentences": 33
+  },
+  "uncertainty": {
+    "counts": {
+      "draft-note": 1
+    },
+    "items": [
+      {
+        "kind": "draft-note",
+        "detail": "dropped a gap quote that was citation debris rather than a sentence: Retrieval-augmented systems select a small set of sentences "
+      }
+    ]
+  },
+  "numbers": [],
+  "sources": [
+    {
+      "doc_id": "d01",
+      "path": "examples\\minimal\\paper.md",
+      "role": "primary",
+      "chars": 6317,
+      "sections": 11,
+      "references": 7
+    }
+  ],
+  "changes": [
+    {
+      "action": "composed",
+      "detail": "20 sentence(s) were written by the skill (connectives, grouping, gap statements)"
+    },
+    {
+      "action": "reused",
+      "detail": "10 sentence(s) are the paper's own wording, carried over with their source span recorded in claims.json"
+    },
+    {
+      "action": "quoted",
+      "detail": "3 verbatim quotation(s), used only in the gap derivation"
+    },
+    {
+      "action": "renumbered",
+      "detail": "citations were renumbered by first appearance in this text; the source numbering is not reused"
+    }
+  ],
+  "run": {
+    "seconds": 0.0,
+    "log": [
+      "[0.00s] introduction: 1603 chars",
+      "[0.00s] related work: 1856 chars",
+      "[0.00s] references: 7 entries (0 with a missing field)",
+      "[0.02s] result.json written"
+    ]
+  },
+  "output_contract": {
+    "fields": [
+      "introduction",
+      "related_work",
+      "research_gap",
+      "contributions",
+      "references"
+    ],
+    "satisfied": [
+      "introduction",
+      "related_work",
+      "research_gap",
+      "contributions",
+      "references"
+    ],
+    "missing": [],
+    "empty": []
+  },
+  "introduction": "# 1 Introduction\n\n## 1.1 Research background\n\nLong-document summarisation is limited by the quadratic cost of attention, which makes sequence lengths beyond roughly eight thousand tokens impractical on a single device. Transformer summarisers attend to every pair of tokens, so the cost of encoding a document grows quadratically with its length.\n\nExisting work falls into three lines of attack; the split follows method lines rather than publication order. One line of work is Efficient attention ([1]-[3]). One line of work is Retrieval-augmented summarisation ([4], [5]). One line of work is Mixture-of-experts models ([6], [7]).\n\n## 1.2 Related work\n\nThe grouping above follows method lines rather than chronology: work inside one line shares a problem setting, while the lines part company on how the problem is modelled ([1], [2], [4]-[7]).\n\n## 1.3 Research gap\n\nAcross these lines, the same limitation recurs: a restricted scope of application ([1]-[3]). To that end, the work reported here is aimed directly at this gap; the method and its evidence are set out in Section 1.4.\n\nNone of the existing work covers compute and memory efficiency, training stability ([4], [5]).\n\nNone of the existing work covers long-range dependency modelling, training stability ([6], [7]).\n\n## 1.4 Contributions of this work\n\n1. A sparse routing layer that keeps per-token compute constant as document length grows.\n2. An auxiliary balancing loss that prevents expert collapse on long inputs.\n3. An evaluation on three long-document summarisation benchmarks that reports both summary quality and inference latency.\n",
+  "related_work": "# 2 Related Work\n\nWork along the Efficient attention line has explored several implementations ([1]-[3]). Linformer [3] in particular projects keys and values to a fixed rank, which works when the rank is chosen per dataset and fails when a single model is applied across datasets. Work by Beltagy, Peters studies arXiv preprint arXiv:2004.05150, 2020 ([1]). Work by Wang, Li studies arXiv preprint arXiv:2006.04768, 2020 ([2]). Compared with the Retrieval-augmented summarisation line, this line reports more consistent results ([1]-[3]). What these methods have in common is a restricted scope of application ([1]-[3]).\n\nWork along the Retrieval-augmented summarisation line has explored several implementations ([4], [5]). Dense passage retrieval [4] was designed for question answering rather than summarisation, and its top-k recall on long documents is only reported for a single benchmark. Work by Karpukhin, Oguz studies dense passage retrieval for open-domain question answering ([4]). Work by Lewis, Perez studies in Advances in Neural Information Processing Systems, 2020 ([5]). Unlike the Efficient attention line, the works here are grouped by the problem setting itself (Retrieval-augmented summarisation) rather than by a shared technique ([4], [5]).\n\nWork along the Mixture-of-experts models line has explored several implementations ([6], [7]). Switch Transformer [6] routes each token to a single expert and adds a load-balancing loss, and GShard [7] extends the idea to a mixture over several thousand experts. Work by Fedus, Zoph studies arXiv preprint arXiv:2101.03961, 2021 ([6]). GShard [7] extends the idea to a mixture over several thousand experts. Unlike the Retrieval-augmented summarisation line, the works here are grouped by the problem setting itself (Mixture-of-experts models) rather than by a shared technique ([6], [7]).\n",
+  "research_gap": "# Research gap and its derivation\n\n## The gap, as stated in the paper\n\nAcross these lines, the same limitation recurs: a restricted scope of application ([1]-[3]). To that end, the work reported here is aimed directly at this gap; the method and its evidence are set out in Section 1.4.\n\nNone of the existing work covers compute and memory efficiency, training stability ([4], [5]).\n\nNone of the existing work covers long-range dependency modelling, training stability ([6], [7]).\n\n## Derivation and evidence\n\n| Gap | Kind | Basis works | Shared limitation / uncovered | Evidence | Answered by | Status |\n|---|---|---|---|---|---|---|\n| GAP1 | shared limitation | W01, W02, W03 | a restricted scope of application | Efficient attention methods reduce the cost of the attention matrix, either by restricting / Efficient attention methods reduce the cost of the attention matrix, either by restricting | C009 | addressed |\n| GAP2 | uncovered setting | W04, W05 | compute and memory efficiency, training stability | Dense passage retrieval [4] was designed for question answering rather than summarisation, / Retrieval-augmented systems select a small set of sentences with a dense retriever and sum | C005 | addressed |\n| GAP3 | uncovered setting | W06, W07 | long-range dependency modelling, training stability | Switch Transformer [6] routes each token to a single expert and adds a load-balancing loss / Switch Transformer [6] routes each token to a single expert and adds a load-balancing loss | C009 | addressed |\n",
+  "contributions": "# Contributions of this work\n\n1. A sparse routing layer that keeps per-token compute constant as document length grows.\n2. An auxiliary balancing loss that prevents expert collapse on long inputs.\n3. An evaluation on three long-document summarisation benchmarks that reports both summary quality and inference latency.\n",
+  "references": "# References\n\n[1] [1] I. Beltagy, M. E. Peters, and A. L. T. L.-D. T. Cohan, \"arXiv preprint arXiv:2004.05150, 2020,\" arXiv preprint arXiv:2004.05150, 2020.\n[2] [2] S. Wang, B. Z. Li, M. Khabsa, H. Fang, and H. L. S.-A. W. L. C. Ma, \"arXiv preprint arXiv:2006.04768, 2020,\" arXiv preprint arXiv:2006.04768, 2020.\n[3] [3] N. Kitaev, L. Kaiser, and A. R. T. E. T. Levskaya, \"In International Conference on Learning Representations, 2020,\" In International Conference on Learning Representations, 2020, 2020.\n[4] [4] V. Karpukhin et al., \"Dense passage retrieval for open-domain question answering,\" in In Proceedings of EMNLP, , 2020, 2020, pp. 6769–6781.\n[5] [5] P. Lewis et al., \"In Advances in Neural Information Processing Systems, 2020,\" in In Advances in Neural Information Processing Systems, 2020, 2020.\n[6] [6] W. Fedus, B. Zoph, and E. sparsity, \"arXiv preprint arXiv:2101.03961, 2021,\" arXiv preprint arXiv:2101.03961, 2021.\n[7] [7] D. Lepikhin et al., \"In International Conference on Learning Representations, 2021,\" In International Conference on Learning Representations, 2021, 2021.\n",
+  "verification": {
+    "status": "pass",
+    "checks_total": 25,
+    "checks_passed": 25,
+    "failures": [],
+    "warnings": [],
+    "checks": [
+      {
+        "id": "V01",
+        "description": "result.json exists and carries a case_id",
+        "ok": true,
+        "detail": "case_id=md-fixture-01"
+      },
+      {
+        "id": "V02",
+        "description": "the six core artefacts exist and are non-empty",
+        "ok": true,
+        "detail": "all present"
+      },
+      {
+        "id": "V03",
+        "description": "all four parts (background, related work, gap, contributions) have prose",
+        "ok": true,
+        "detail": "all four parts present"
+      },
+      {
+        "id": "V04",
+        "description": "the prose is in the requested language",
+        "ok": true,
+        "detail": "cjk=0 latin=3959"
+      },
+      {
+        "id": "V05",
+        "description": "every numeric citation marker resolves to a reference entry",
+        "ok": true,
+        "detail": "7 distinct markers, all resolved"
+      },
+      {
+        "id": "V06",
+        "description": "every work cited by a sentence has a reference entry",
+        "ok": true,
+        "detail": "7 cited works all have entries"
+      },
+      {
+        "id": "V07",
+        "description": "every contribution is bound to evidence",
+        "ok": true,
+        "detail": "3 contributions all bound"
+      },
+      {
+        "id": "V08",
+        "description": "every contribution item appears in the written deliverable",
+        "ok": true,
+        "detail": "all 3 contributions appear in the deliverable"
+      },
+      {
+        "id": "V09",
+        "description": "every gap carries the works and quotes it was derived from",
+        "ok": true,
+        "detail": "3 gaps, all with a stated basis"
+      },
+      {
+        "id": "V10",
+        "description": "each gap either maps to the paper's work or is marked open",
+        "ok": true,
+        "detail": "every gap is answered"
+      },
+      {
+        "id": "V11",
+        "description": "every quotation appears verbatim in the source material",
+        "ok": true,
+        "detail": "3 quotation(s) verified verbatim"
+      },
+      {
+        "id": "V12",
+        "description": "every number in the prose is traceable to the evidence ledger",
+        "ok": true,
+        "detail": "12 numeric tokens, all traceable"
+      },
+      {
+        "id": "V13",
+        "description": "no cliche opener survives in the prose",
+        "ok": true,
+        "detail": "no cliche opener in the deliverable"
+      },
+      {
+        "id": "V14",
+        "description": "no internal id or placeholder leaks into the paper-ready text",
+        "ok": true,
+        "detail": "no internal id or placeholder in the paper-ready files"
+      },
+      {
+        "id": "V15",
+        "description": "each related-work paragraph compares at least two works",
+        "ok": true,
+        "detail": "3 paragraphs, each comparing at least two works"
+      },
+      {
+        "id": "V16",
+        "description": "each related-work paragraph contains a comparative move",
+        "ok": true,
+        "detail": "every paragraph contains a comparison"
+      },
+      {
+        "id": "V17",
+        "description": "citation coverage is reported per work",
+        "ok": true,
+        "detail": "7 coverage rows (library reports 7 works)"
+      },
+      {
+        "id": "V18",
+        "description": "the comparison matrix lists works and dimensions",
+        "ok": true,
+        "detail": "7 matrix rows"
+      },
+      {
+        "id": "V19",
+        "description": "the declared status agrees with the checks",
+        "ok": true,
+        "detail": "status=ok"
+      },
+      {
+        "id": "V20",
+        "description": "a non-ok status names its reasons",
+        "ok": true,
+        "detail": "0 reason(s) recorded"
+      },
+      {
+        "id": "V21",
+        "description": "the citation style is consistent (no mixed numeric and author-year)",
+        "ok": true,
+        "detail": "citation mode: numeric"
+      },
+      {
+        "id": "V22",
+        "description": "incomplete reference metadata is reported, not hidden",
+        "ok": true,
+        "detail": "0 entries lack author/year/source, 0 lack a style field"
+      },
+      {
+        "id": "V23",
+        "description": "each gap's answer points at a claim that exists",
+        "ok": true,
+        "detail": "every gap's answer is a claim in the ledger"
+      },
+      {
+        "id": "V24",
+        "description": "the draft does not repeat itself",
+        "ok": true,
+        "detail": "33 sentences, no duplicate"
+      },
+      {
+        "id": "V25",
+        "description": "uncertainty is recorded even when the run is partial",
+        "ok": true,
+        "detail": "1 uncertainty item(s)"
+      }
+    ],
+    "language": "en"
+  }
+}

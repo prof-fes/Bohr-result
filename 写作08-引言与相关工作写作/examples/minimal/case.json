@@ -1,0 +1,10 @@
+{
+  "case_id": "md-fixture-01",
+  "paper": "paper.md",
+  "language": "en",
+  "citation_style": "IEEE",
+  "task": "Write the introduction and the related-work section for this paper. Group prior work by technical route rather than by year, derive the research gap from the cited work, and bind every contribution to a figure, table, metric or experiment in the paper. Render the reference list in IEEE style.",
+  "output_contract": {
+    "fields": ["introduction", "related_work", "research_gap", "contributions", "references"]
+  }
+}
