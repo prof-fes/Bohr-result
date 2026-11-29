@@ -1,9 +1,16 @@
-﻿{
-  "case_id": "example-minimal-sparse-adaptor",
-  "inputs": ["input.md"],
-  "instructions": "Polish this manuscript for an English-language journal: fix grammar and mechanics, unify terminology using the attached glossary, and do not change any claim strength, number, citation or figure reference. Deliver the polished text plus a sentence-by-sentence change log.",
-  "output_contract": {
-    "fields": ["polished_text", "changes", "glossary", "uncertainty", "status"]
+{
+  "case_id": "demo-abstract-01",
+  "register": "journal",
+  "language": "en",
+  "audience": "peer reviewers of a machine-learning journal",
+  "materials": {
+    "draft": "input.md"
   },
-  "glossary": "glossary.csv"
+  "output_contract": {
+    "polished_text": "润色后的完整文本（保留 Markdown 结构）",
+    "edits": "逐句修改记录：location / original / revised / type / reason",
+    "terminology": "术语表：term / final / first_at / unified",
+    "hedge_changes": "主张强度变化记录：location / from_level / to_level / note",
+    "uncertainties": "需要作者确认的事项"
+  }
 }

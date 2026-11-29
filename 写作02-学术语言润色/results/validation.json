@@ -1,0 +1,248 @@
+{
+  "skill": "academic-polish",
+  "version": "2.0.0",
+  "entrypoint": "src/reproduce.py",
+  "environment": {
+    "python": "3.12.14",
+    "platform": "win32",
+    "third_party_dependencies": []
+  },
+  "checks": {
+    "required_files": {
+      "status": "ok",
+      "missing": []
+    },
+    "frontmatter": {
+      "status": "ok"
+    },
+    "selftest": {
+      "status": "ok",
+      "passed": 21,
+      "total": 21,
+      "cases": [
+        {
+          "name": "数字被改",
+          "expected": "violations",
+          "got": "violations",
+          "expected_kind": "number_missing",
+          "kinds": [
+            "number_missing",
+            "number_added"
+          ],
+          "pass": true
+        },
+        {
+          "name": "单位被改",
+          "expected": "violations",
+          "got": "violations",
+          "expected_kind": "number_missing",
+          "kinds": [
+            "number_missing",
+            "number_added"
+          ],
+          "pass": true
+        },
+        {
+          "name": "引用被删",
+          "expected": "violations",
+          "got": "violations",
+          "expected_kind": "citation_missing",
+          "kinds": [
+            "number_missing",
+            "citation_missing"
+          ],
+          "pass": true
+        },
+        {
+          "name": "图表指向被改",
+          "expected": "violations",
+          "got": "violations",
+          "expected_kind": "figure_missing",
+          "kinds": [
+            "number_missing",
+            "number_added",
+            "figure_missing",
+            "figure_added"
+          ],
+          "pass": true
+        },
+        {
+          "name": "公式被改",
+          "expected": "violations",
+          "got": "violations",
+          "expected_kind": "formula_missing",
+          "kinds": [
+            "formula_missing",
+            "formula_added"
+          ],
+          "pass": true
+        },
+        {
+          "name": "强度升级",
+          "expected": "violations",
+          "got": "violations",
+          "expected_kind": "hedge_up",
+          "kinds": [
+            "hedge_up"
+          ],
+          "pass": true
+        },
+        {
+          "name": "强度降级",
+          "expected": "violations",
+          "got": "violations",
+          "expected_kind": "hedge_down",
+          "kinds": [
+            "hedge_down"
+          ],
+          "pass": true
+        },
+        {
+          "name": "否定丢失",
+          "expected": "violations",
+          "got": "violations",
+          "expected_kind": "negation_changed",
+          "kinds": [
+            "negation_changed"
+          ],
+          "pass": true
+        },
+        {
+          "name": "量词放宽",
+          "expected": "violations",
+          "got": "violations",
+          "expected_kind": "quantifier_changed",
+          "kinds": [
+            "quantifier_changed"
+          ],
+          "pass": true
+        },
+        {
+          "name": "中文强度升级",
+          "expected": "violations",
+          "got": "violations",
+          "expected_kind": "hedge_up",
+          "kinds": [
+            "hedge_up"
+          ],
+          "pass": true
+        },
+        {
+          "name": "中文数字被改",
+          "expected": "violations",
+          "got": "violations",
+          "expected_kind": "number_missing",
+          "kinds": [
+            "number_missing",
+            "number_added"
+          ],
+          "pass": true
+        },
+        {
+          "name": "纯语法修正",
+          "expected": "ok",
+          "got": "ok",
+          "expected_kind": null,
+          "kinds": [],
+          "pass": true
+        },
+        {
+          "name": "标点格式修正",
+          "expected": "ok",
+          "got": "ok",
+          "expected_kind": null,
+          "kinds": [],
+          "pass": true
+        },
+        {
+          "name": "术语首现展开",
+          "expected": "ok",
+          "got": "ok",
+          "expected_kind": null,
+          "kinds": [],
+          "pass": true
+        },
+        {
+          "name": "原样不动（幂等）",
+          "expected": "ok",
+          "got": "ok",
+          "expected_kind": null,
+          "kinds": [],
+          "pass": true
+        },
+        {
+          "name": "引号内改写不误报",
+          "expected": "ok",
+          "got": "ok",
+          "expected_kind": null,
+          "kinds": [],
+          "pass": true
+        },
+        {
+          "name": "契约完整",
+          "expected": "ok",
+          "got": "ok",
+          "pass": true
+        },
+        {
+          "name": "契约缺 case_id",
+          "expected": "failed",
+          "got": "failed",
+          "pass": true
+        },
+        {
+          "name": "edit 缺 reason",
+          "expected": "failed",
+          "got": "failed",
+          "pass": true
+        },
+        {
+          "name": "契约字段未交付",
+          "expected": "failed",
+          "got": "failed",
+          "pass": true
+        },
+        {
+          "name": "非法 status",
+          "expected": "failed",
+          "got": "failed",
+          "pass": true
+        }
+      ]
+    },
+    "example_compare": {
+      "status": "ok",
+      "stats": {
+        "sentences_original": 7,
+        "sentences_revised": 7,
+        "locked_original": {
+          "number": 9,
+          "citation": 1,
+          "figure": 1,
+          "formula": 0,
+          "abbreviation": 0
+        },
+        "locked_revised": {
+          "number": 9,
+          "citation": 1,
+          "figure": 1,
+          "formula": 0,
+          "abbreviation": 0
+        },
+        "changed_sentences": 4,
+        "declared_hedge_sentences": [
+          7
+        ],
+        "violations_hard": 0,
+        "violations_warn": 0
+      },
+      "violations": []
+    },
+    "example_check": {
+      "status": "ok",
+      "problems": []
+    }
+  },
+  "status": "ok",
+  "failures": []
+}

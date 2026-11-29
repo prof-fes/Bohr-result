@@ -1,257 +1,266 @@
 ---
-name: paper-polish
-description: Guarded academic language polishing that revises the prose without revising the claims. Reads a manuscript (markdown, text, LaTeX, DOCX, PDF, JSON case) plus the task and any glossary, then delivers the polished full text together with a sentence-by-sentence change log (original, revision, change type, reason, character offsets), a document-wide terminology table with the typographic sweep already applied, an abbreviation first-use audit, and a machine-checked invariance report proving that numbers, units, citations, figure/table pointers, negation, quantifiers, causal framing, modality and claim strength were not altered. Use when a task asks to polish / proofread / rewrite / 润色 / 校对 / 统一术语 / 降重改写 an academic manuscript, abstract, thesis chapter, grant application, reviewer response or bilingual layout, or when an LLM rewrite must be verified not to have strengthened, weakened or renumbered anything. Do NOT use it for pure content questions, summarising, or answering questions about a paper: those must be answered without rewriting the source.
+name: academic-polish
+description: >-
+  Use when the user asks to polish, revise, proofread or improve the language of
+  academic text in English or Chinese — journal manuscripts, theses, grant
+  proposals, abstracts, referee responses, or Markdown and LaTeX drafts. Produces
+  a minimal-edit revision of the complete text plus a sentence-level change log
+  (original, revised, type, reason), a frozen terminology table and a conservation
+  report proving that numbers, units, citations, figure references, formulas,
+  negation, quantifiers and claim strength were not altered. Do not use for pure
+  content questions, translation-only requests, wholesale rewriting, or generating
+  new findings.
 ---
 
-# paper-polish
+# 学术语言润色 · 守恒优先的最小编辑
 
-A polish is only respectable if a second reader can check it. Most rewrites of
-scientific prose fail in the same three ways, and none of them show up as a
-grammar error:
+一句话：**只改语言，不改结论；每一处改动都能被第三方复核。**
 
-| Failure | What it looks like | What this skill does |
-|-|-|-|
-| **the claim moves** | "may suggest" becomes "demonstrates"; "associated with" becomes "caused by"; "3 of 5" becomes "all 5" | every edit is re-measured against the original sentence; a moved claim is **reverted**, not shipped |
-| **the numbers move** | 2.3 BLEU becomes 2.5, `Fig. 3` becomes `Fig. 4`, `[12]` is renumbered, `5 mm` becomes `5 cm` | protected tokens are compared as multisets, document-wide and per sentence |
-| **the work is invisible** | "here is the improved version" with no record of what changed or why | the deliverable is a pair: the polished text **and** a change log with offsets, type, reason and guard evidence |
+本 Skill 解决的是基础 Agent 最常见的四种失败：
 
-Everything below exists to serve one sentence: **the skill may change how the
-paper reads, never what it says.**
+| 基础 Agent 常见失败 | 本 Skill 的约束 |
+|---|---|
+| 整段重写，限定词消失（`may` 变 `demonstrate`） | 逐句最小编辑 + 限定强度守恒门 |
+| 顺手改数字/单位/引用编号 | 六类受保护对象上锁，改动即硬违规 |
+| 只给「润色后的文本」，没有逐句说明 | `edits` 必须逐句覆盖，含 `no-change` |
+| 术语前后漂移、缩写首现不展开 | 术语表冻结 + 全篇回扫 |
 
 ---
 
-## 1. When to use it, and when not to
+## 0. 交付物（先看这个）
 
-Use it when the task is an *edit* of existing text:
+每个案例产出一份 `/app/output/result.json`。**最小可用版本**（先写这个，再逐步补全）：
 
-| Task shape | What you get |
-|-|-|
-| "Polish this abstract for a journal" | `polished.md` + per-sentence change log + terminology table |
-| "Fix the grammar but keep the meaning" | mechanical/spelling/grammar edits only, each with a reason |
-| "Unify the terminology across sections" | term table with variants, the sweep applied, drift reported |
-| "Check that our rewrite did not change the science" | `--mode audit`: the invariance report, no text touched |
-| "Fix the English of this Chinese draft" | CJK/Latin spacing, full/half-width, translationese suggestions |
-| "Is this the same claim as the original?" | `verify` re-reads both and lists every dimension that moved |
-| "Make it read like a journal article" | register findings + suggestions, applied only where it cannot change the claim |
-
-**Do not use it** -- and say so -- when:
-
-* the user asks a **question** about a paper ("what BLEU did they report?").
-  Answer it from the text; do not rewrite the text.
-* the task is **summarising, extracting, translating or generating** new prose.
-  Those are not edits and this skill's whole value is the before/after pair.
-* there is **no source text**, only an instruction to write something.
-* the input is a **scanned PDF** with no text layer. `ingest` will say
-  `pdf_unparsed`; ask for a text version instead of inventing one.
-
-If the intent is ambiguous ("take a look at my abstract"), run `contract` first:
-it reports what the case asks for and changes nothing.
-
-## 2. Quick start
-
-```bash
-SKILL=/skills/weekly-skill            # where the evaluator installs the skill
-CASE=/input/case.json                 # the harness input (file or directory)
-OUT=/app/output                       # where the deliverable goes
-
-# 0. what can this machine read, and is the rule pack intact?
-python3 "$SKILL/scripts/paperpolish.py" probe
-
-# 1. what does the case ask for? (materials, contract fields, genre) -- changes nothing
-python3 "$SKILL/scripts/paperpolish.py" contract --input "$CASE"
-
-# 2. term table and warnings only -- still changes nothing
-python3 "$SKILL/scripts/paperpolish.py" analyze --input "$CASE" --out /app/work/analyze
-
-# 3. produce the deliverable
-python3 "$SKILL/scripts/paperpolish.py" run --input "$CASE" --out "$OUT"
-
-# 4. re-check what run wrote, from disk, without trusting it
-python3 "$SKILL/scripts/paperpolish.py" verify --result "$OUT/result.json" --input "$CASE"
-
-# 5. show one change with its guard evidence
-python3 "$SKILL/scripts/paperpolish.py" explain --result "$OUT/result.json" --id C0007
-
-# 6. does the install still hold? (92 invariants over eight generated fixtures)
-python3 "$SKILL/scripts/paperpolish.py" selftest --out /app/work/selftest
+```json
+{
+  "case_id": "<原样回填 case.json 的 case_id>",
+  "status": "partial",
+  "status_reason": "in progress",
+  "polished_text": "",
+  "edits": [],
+  "uncertainties": []
+}
 ```
 
-Nothing to install: the reader, segmenter, guard, term engine, rule book and
-report writer are pure Python 3.8+ standard library. A PDF text layer is read by
-a bundled extractor and upgraded to `pdftotext`/`mutool` when present.
+随后按 §4 补全字段。`status` 只允许 `ok` / `partial` / `failed`，
+非 `ok` 必须写 `status_reason`。
 
-Exit codes: `0` ok · `3` partial (read `status_reasons`) · `2` nothing readable ·
-`4` verification failed · `5` bad usage · `1` internal error (traceback).
+---
 
-## 3. What comes out
+## 1. 何时用 / 何时不用
 
-| File | Contents |
-|-|-|
-| `result.json` | **the contract**: `case_id`, `status`, `status_reasons`, `input`, `deliverable`, `polished_text`, `original_text`, `changes`, `change_summary`, `sentences`, `glossary`, `bilingual`, `invariants`, `findings`, `proposals`, `blocked`, `uncertainty`, `gaps`, `sources`, `output_contract`, `artifacts`, plus one top-level key per field the case asked for |
-| `polished.md` / `.txt` / `.tex` | the whole manuscript, same headings and block order, only the guarded sentences changed |
-| `changes.jsonl` | one record per applied edit: `change_id`, `sentence_id`, `before`, `after`, `change_type`, `rule_id`, `reason`, `risk`, offsets |
-| `changes.csv` | the same table for a reviewer who lives in a spreadsheet |
-| `glossary.csv` / `glossary.json` | canonical spelling, Chinese, abbreviation, every variant seen, first occurrence, sections, origin, whether the sweep may fix it |
-| `invariants.json` | the invariance report: sentences changed, residual soft violations, and the 13 dimensions that were compared |
-| `proposals.json` | suggestions that were **not** applied, each with the reason it needs the author |
-| `blocked.json` | edits that were attempted and **rejected** by the guard, with the violated dimension |
-| `uncertainty.json` | material gaps, conflicts, and everything that needs a human decision |
-| `bilingual.json` | paragraph pairing when the source already carries both languages |
-| `diff.patch` | unified diff, original against polished |
-| `report.md` | the human-facing review memo: summary, term table, per-sentence edits, rejected edits, invariance summary, open questions |
-| `verification.json` | written by `verify`, not by `run` |
+**用**：润色、改写、审校、校对、统一术语、调整学术语气；输入是一段/一章/一篇稿件；
+目标是「改好的完整文本 + 可复核的修改记录」。
 
-A partial run is still a real run: `status: partial` plus a populated
-`status_reasons` and `gaps`, never a silent success.
+**不用**：
+- 纯内容问答（「这篇论文的方法是什么」）——不要擅自改写；
+- 只要翻译——先翻译，再决定是否润色（若两者都要，在 `edits` 里区分 `translate` 与语言修改，
+  并在 `status_reason` 说明）；
+- 从零生成研究内容、编造数据或结论。
 
-## 4. The method, in four questions
+---
 
-The task framing this skill was built for asks four things of a polish. Each one
-maps to a concrete mechanism, and each mechanism is testable without a model.
+## 2. 输入盘点（开工前 2 分钟）
 
-### 改得对 — are the hard errors actually gone?
+1. 读 `/input/case.json`，记录：`case_id`、`register`（文体）、`language`、`materials`、`output_contract`。
+2. 读 `/input/task.md`，确认本案例的**指定章节**与**处理项**（逐段？术语表？双语对照？修改清单？）。
+3. 逐个打开材料文件（`.md` / `.txt` / `.tex` / `.docx` / `.pdf`）；**以实际文件为准**，不要凭文件名猜内容。
+4. 立刻写 §0 的骨架 `result.json` 到 `/app/output/`——先有交付物，再迭代。
 
-* Mechanics: duplicated spaces, space before punctuation, missing space after a
-  comma, `et al`, `e.g.`, `Fig 3`, repeated words, full-width digits.
-* Spelling and usage: a conservative list, word-bounded, never fuzzy-matched.
-* Grammar: only constructions with one grammatical reading (`these data is`,
-  `comprised of`, `a number of X is`, `due to the fact that`).
-* Chinese: half-width punctuation inside Chinese runs, `的的`, `……`,
-  full-width parentheses/quotes, CJK↔Latin spacing.
+> 材料缺失、读不出、编码损坏：不要静默跳过。记进 `gaps`，`status` 至少为 `partial`，
+> 并在 `status_reason` 写明缺什么。
 
-Every one of these is a **strict truth-conditional equivalent**, which is why
-they may be applied without asking. Anything that is not gets proposed instead.
+---
 
-### 说得像 — does it still read like a paper in this venue?
+## 3. 六步流程
 
-* `genre` is detected from the task text and the case hints (journal article,
-  thesis, grant proposal, reviewer response, abstract, report), because the same
-  sentence is correct in one and wrong in another.
-* Register findings are split from edits: colloquialisms, hype, absolutist
-  wording and first-person usage are **reported**, since every one of them is an
-  authorial decision. Only unambiguous padding ("it is worth noting that") is
-  removed automatically.
-* The terminology table is built from the case's glossary first, then from
-  definitions found in the text, then from repeated technical phrases and
-  repeated Chinese n-grams. Variants of one term are grouped by a key that folds
-  case, hyphens, spaces and slashes -- and deliberately **not** plurality.
+### Step 1 · 分类（写进结果，不写进正文）
 
-### 没改坏 — did the polish strengthen, weaken or renumber anything?
+- `register`：`journal` / `thesis` / `grant` / `referee-response` / `abstract` / `conference` / `unknown`
+- `language`：`en` / `zh` / `bilingual`
+- 输入形态：纯文本 / Markdown / LaTeX；标出公式、引用、图表指向、参考文献块的位置
 
-This is the guard, and it runs on every edit, from every source (rule, term
-sweep, abbreviation fix, or a model draft):
+目标文体不明 → `register: "unknown"`，按期刊论文处理，并在 `uncertainties` 说明。
 
-| Dimension | Compared as | A change means |
-|-|-|-|
-| numbers, percentages, ranges, statistics | multiset of tokens, per sentence and document-wide | reject |
-| units attached to numbers | `(number, unit)` pairs | reject |
-| citations | `[12]`, `\cite{}`, `\ref{}`, `\label{}`, `(Smith et al., 2021)` | reject |
-| figure / table / equation / section pointers | normalised to `fig3`, `table2` (punctuation folded, digits not) | reject |
-| inline and display math, code spans, URLs, DOIs | verbatim | reject |
-| abbreviations and markup markers | case-insensitive multiset | reject |
-| claim strength | hedge grade 0-5, plus intensifier and attenuator surfaces | reject |
-| negation | English cues and every Chinese negation character | reject |
-| quantifiers | lattice level (none/few/some/many/nearly-all/all/exclusive) | reject |
-| causal framing | causal / correlational / contribution / conditional classes | reject |
-| modality | obligation / ability / future classes | reject |
-| content survival | share of original content terms still present | reject below 55 % |
-| content novelty | share of revised content terms absent from the whole source document | reject above 40 % |
-| length and sentence count | words and splitter sentence count | reject outside 0.55-1.75 / any split |
+### Step 2 · 上锁（受保护对象）
 
-A **hard** violation reverts the offending edit and the sentence keeps the
-author's original wording; it is logged in `blocked.json` with the violated
-dimension, so the reviewer can see the boundary rather than infer it. A **soft**
-finding is kept and surfaced.
+六类对象**原样保留**（详见 `references/conservation-checklist.md`）：
 
-One deliberate shortcut: if two strings differ only in their separators (spaces,
-hyphens, slashes), the whole battery is vacuous -- the same characters in the
-same order cannot change a number or a hedge -- so the edit passes on that
-grounds alone. That is what lets `state of the art` → `state-of-the-art` through
-without loosening the real checks.
+| 类别 | 例子 |
+|---|---|
+| 数值 | `3.5`、`1,024`、`92.4%`、`p < 0.05`、`95% CI 1.2–2.4` |
+| 单位 | `mg`、`mg/mL`、`mM`、`°C`、`kPa`、`kDa`、`rpm` |
+| 引用 | `[12]`、`[3–5]`、`(Smith et al., 2021)`、`doi:10.…`、`arXiv:1706.03762` |
+| 图表/章节 | `Fig. 2`、`Table 1`、`Eq. (3)`、`§3.2`、`图 3`、`表 1` |
+| 公式 | `$...$`、`$$...$$`、`\(...\)`、`\[...\]`、`equation` 环境 |
+| 缩写 | `SGD`、`BERT`、`DNA`（首现需展开，后续统一） |
 
-### 讲得清 — can a third party decide whether each change should have been made?
-
-Every change carries `before`, `after`, `change_type`, `rule_id`, a one-line
-`reason`, a `risk`, and the character span in the **source** document. `verify`
-re-reads the source from disk and asserts that the span still cuts the quoted
-text, so the log cannot drift away from the manuscript it describes. `explain`
-prints one change next to its guard evidence.
-
-## 5. Input handling
-
-`--input` accepts a directory, a `case.json`, or a bare manuscript file.
-
-Recognised material formats: `.md`, `.txt`, `.tex`, `.rst`, `.csv`, `.json`
-(flattened to prose with field labels kept as HTML comments), `.docx` (read
-through `zipfile` + XML -- python-docx is not required), `.pdf` (bundled
-extractor; `pdftotext`/`mutool` used instead when present).
-
-`case.json` shapes that are resolved, in this order: `inputs`/`input`/`files`/
-`materials`/`sources`/`text` (string, list, or list of objects), a sibling
-`task.md`, a sibling glossary (`glossary.csv`, `glossary.json`, `术语表.csv`), and
-failing all that every readable file next to the case ranked by prose length.
-Relative paths with `..` and Windows separators are resolved; a missing declared
-file is reported, never silently replaced.
-
-`output_contract.fields` is honoured literally: each requested name is routed to
-what the run actually produced, written as a top-level key of `result.json`, and
-listed in `output_contract.satisfied` / `missing` / `empty`. A name with no route
-becomes `null` and appears in `missing` -- it is never filled with prose that
-looks like an answer.
-
-## 6. Options that matter
+有 Python 时先跑一遍扫描（`$SKILL` = 本 Skill 安装目录，通常是 `/skills/weekly-skill`）：
 
 ```bash
---mode polish|audit|terms|auto   # audit = findings only, nothing is written back
---sections "Abstract,Methods"    # restrict the run to sections whose title matches
---draft draft.json               # model-layer revisions, guarded like any other edit
---allow-split                    # permit one sentence to become two
---max-edits-per-sentence N       # default 12; the rest become proposals
---lexicon path/to/pack.json      # replace the extended rule pack
+python3 "$SKILL/scripts/polish_guard.py" scan --text <材料文件>
 ```
 
-`--draft` is the model layer, and it is optional: the rule layer alone produces
-a complete deliverable. A draft is `{"sentence_id": "revised sentence", ...}`; it
-replaces the whole sentence, and then faces exactly the same guard as a rule
-edit. A draft that strengthens a hedge, moves a number or widens a quantifier is
-rejected and the original sentence is kept. This is the "rewrite and audit as two
-channels" design: the model may propose anything, the guard decides.
+输出里 `locked` 是六类计数，`sentence_list` 是逐句 id 与当前强度级别——后面的 `edits.location` 就用这些 `S1…Sn`。
 
-## 7. Honest limits
+### Step 3 · 术语冻结
 
-* **No translation.** `bilingual` pairs paragraphs only when the source already
-  contains both languages; otherwise it reports `not_produced` with the reason.
-  Producing the other language needs a model draft and a human check.
-* **No semantic entailment.** The guard proves that the *marks* of a claim did
-  not move (hedge grade, negation, quantifier, causal class). It does not prove
-  that a new phrasing entails the old one. That is why high-risk rewrites are
-  proposals, not edits.
-* **Term extraction is heuristic.** Canonical spellings come from the case
-  glossary first; without one, the most frequent surface wins. Case is rewritten
-  automatically only for a declared term, an acronym, or an overwhelmingly
-  dominant single token -- never for a multi-word phrase, because section titles
-  and model names are legitimately capitalised while prose is not.
-* **Rule pack coverage is finite.** The shipped pack is 686 rules plus 92 in
-  code. Every `auto` rule that carries an example is audited against the guard by
-  `selftest`; the rest rely on the runtime guard, which reverts anything that
-  breaks an invariant.
-* **PDF order.** Multi-column reading order is approximated from the content
-  stream. Text is extracted faithfully; block order in a two-column scan may need
-  a human eye.
-* **Encoding.** UTF-8, GB18030, Big5, UTF-16 and Latin-1 are attempted in order,
-  and a fallback that mangles non-ASCII text is reported in `input.notes`.
+建 `terminology` 表（格式见 `references/terminology-rules.md`）：
 
-## 8. Maintenance
+- 每个领域术语一条：`term` / `final` / `first_at` / `unified`；
+- 同义混用按「作者声明 > 材料 glossary > 多数派（≥ 2/3）」定；
+- 多数派不成立就**不改**，列入 `uncertainties`；
+- 缩写首现展开：`stochastic gradient descent (SGD)`；中文：`随机梯度下降（SGD）`。
+
+### Step 4 · 逐句最小编辑
+
+**逐句**处理，不逐段重写。对每一句：
+
+- 没有硬错误 → `no-change`，原文照抄；
+- 有硬错误 → 只改错误处，保留句子其余措辞、信息结构与全部受保护对象；
+- `type` 只能取：`grammar` / `usage` / `register` / `terminology` / `clarity` / `consistency` / `format` / `no-change`
+  （判定标准与理由模板见 `references/edit-taxonomy.md`）；
+- 每句都进 `edits`——**没改的也要有 `no-change` 条目**，否则无法证明「没改坏」。
+
+禁止：为「更地道」整体重写；把被动改主动、名词化转动词等风格偏好当作错误；
+在无作者确认时加强或削弱结论。
+
+### Step 5 · 守恒复核（第二通道）
+
+对改后全文做一次独立复核（不要边改边自我确认）：
 
 ```bash
-python3 scripts/paperpolish.py selftest            # 92 invariants, ~3 s
-python3 scripts/audit_lexicon.py                   # every auto rule vs the guard
-python3 scripts/paperpolish.py run --input examples/minimal/case.json --out /tmp/ex
+# 比对原文与改文；带 --result 时，已声明的 hedge_changes 可豁免对应告警
+python3 "$SKILL/scripts/polish_guard.py" compare \
+  --original <原文文件> --revised <改后文件> --result /app/output/result.json
 ```
 
-`reference/DESIGN.md` explains why each guard dimension exists;
-`reference/STYLE_GUIDE.md` is the rule policy, including what is deliberately not
-touched; `reference/OUTPUT_SCHEMA.md` documents every field; and
-`reference/TROUBLESHOOTING.md` lists the failure modes and the exact repair.
-Adding a rule means adding a row to a table, and the rule pack is data, so a
-domain expert can extend it without touching Python.
+硬违规（`number_*` / `citation_*` / `figure_*` / `formula_*` / `hedge_up` / `hedge_down` /
+`negation_changed` / `quantifier_changed` / `sentence_removed`）必须处理，三选一：
+
+1. **回退**该处改动（首选）；
+2. **改小**：保留意图，把受保护对象放回去；
+3. **声明**：仅限强度变化——写进 `hedge_changes`（`location` / `from_level` / `to_level` / `note`）
+   并列入 `uncertainties`；数值、引用、公式、图表指向**永远不能**用声明放行。
+
+判定标准见 `references/hedge-strength.md`（0–5 级，冲突时按
+数值 > 引用 > 公式 > 否定/量词 > 因果 > 强度 > 措辞 的优先级取舍）。
+
+没有 Python：按 `references/conservation-checklist.md` 人工逐项核对，结论必须一致。
+
+### Step 6 · 组装、自检、落盘
+
+1. 组装完整 `result.json`（§4）；
+2. 有脚本就跑一遍契约校验：
+   ```bash
+   python3 "$SKILL/scripts/polish_guard.py" check --result /app/output/result.json --case /input/case.json
+   ```
+3. 按 §7 的八问自检；
+4. 写 `/app/output/result.json`，并把可编辑的改稿另存为 `/app/output/polished.md`（若案例要求）。
+
+---
+
+## 4. `result.json` 契约
+
+```json
+{
+  "case_id": "case-001",
+  "status": "ok",
+  "status_reason": "12 句全部处理：5 句修改、7 句保留；1 处强度调整已声明。",
+  "register": "journal",
+  "language": "en",
+  "source_files": ["draft.md"],
+  "polished_text": "<润色后的完整文本，保留 Markdown/LaTeX 结构>",
+  "edits": [
+    {
+      "location": "S3",
+      "original": "<原文完整句>",
+      "revised": "<改后完整句；no-change 时与 original 相同>",
+      "type": "grammar",
+      "reason": "主谓一致：复数主语 results 用 suggest；未改数值与引用。"
+    }
+  ],
+  "terminology": [
+    {"term": "SGD", "final": "SGD", "first_at": "S2", "unified": true, "variants": ["stochastic gradient descent"]}
+  ],
+  "hedge_changes": [
+    {"location": "S7", "from_level": 5, "to_level": 2, "note": "原文 will surely 属绝对化断言，材料只支持 may；请作者确认。"}
+  ],
+  "locked_tokens": {"numbers": 9, "citations": 1, "figures": 1, "formulas": 0, "verified": true},
+  "gaps": [],
+  "uncertainties": ["S7 强度由 5 降到 2，需作者确认。"]
+}
+```
+
+**硬性要求**
+
+- `case_id` 必须与 `case.json` 一致；
+- `edits` 覆盖全文每一句（含 `no-change`）；
+- 每条 edit 给完整的 `original` / `revised`，不允许只写「已润色」；
+- `uncertainties` / `hedge_changes` 没有内容也要给空数组；
+- `status=ok` 表示「契约字段齐全且守恒检查通过」，材料不全或未核完就写 `partial`。
+
+**契约字段路由**：`case.json` 的 `output_contract` 若声明了本契约之外的字段名（如 `glossary`、
+`bilingual`、`change_summary`），**逐个补齐同名顶层字段**，不要改名、不要省略；
+无法满足的写 `null` 并在 `uncertainties` 说明原因。
+
+---
+
+## 5. 异常与降级矩阵
+
+| 情况 | 处置 |
+|---|---|
+| 材料文件缺失 / 打不开 | `status=partial` 或 `failed`，`gaps` 写明缺失路径，绝不润色 `task.md` 或 `case.json` 充数 |
+| 编码混乱 / 乱码 | 定位乱码区段，`status=failed` 或 `partial`，不猜测改写 |
+| 公式与正文混排 | 公式原样保留，只改外围叙述 |
+| 中英日混排 | 按段落判定主语言，非主语言段落原样保留并在 `uncertainties` 标注 |
+| 术语表内部冲突 | 以材料声明为准；冲突项列入 `uncertainties`，不静默选边 |
+| 目标文体不明 | `register=unknown`，按期刊论文处理，提示可切换 |
+| 超长文本（> 15k 词） | 分段处理，`edits` 用 `§n ¶m` 定位；先交第一段，再补全文 |
+| 改后与原文完全相同 | 合法（幂等），但 `status_reason` 要说明「逐句核对后无需改动」，并列出 `no-change` |
+| 无 Python 环境 | 跳过脚本，按 `references/conservation-checklist.md` 人工核对，结论一致 |
+
+---
+
+## 6. 交付前八问
+
+1. `polished_text` 是**完整文本**，不是摘要或片段？
+2. 每一句都有 `edits` 条目（含 `no-change`）？
+3. `case_id`、`output_contract` 的每个字段都在？
+4. 数值、单位、引用、图表指向、公式，与原文逐字一致？
+5. `hedge_changes` 里的每一条都同时出现在 `uncertainties`？
+6. `status` 与实际完成度一致（没有把「只做了一半」写成 `ok`）？
+7. 术语表里的 `final` 在正文里确实统一了？
+8. 通读改后全文，是否还有「为了顺口而改变意思」的句子？
+
+八问有任一为「否」，改完再交。
+
+---
+
+## 7. 设计要点（为什么这样能稳住）
+
+1. **双通道**：改写通道与复核通道分离；复核看的是「原文 vs 改文」，不是「我以为改了什么」。
+2. **守恒门**：六类受保护对象做多重集比对，强度做逐句级别比对；违规必须回退或声明。
+3. **逐句留痕**：`edits` 是全量记录，不是变更摘要；评审可据此判断每处该不该改。
+4. **契约驱动**：输出按 `output_contract` 路由，字段缺失即视为未交付。
+5. **诚实降级**：材料不足、无 Python、超长文本都有明确降级路径，不静默成功。
+
+---
+
+## 8. 文件地图
+
+```
+SKILL.md                              本文件（入口）
+references/hedge-strength.md          0–5 级强度表与守恒规则
+references/conservation-checklist.md  六类受保护对象与复核动作
+references/terminology-rules.md       术语表格式、缩写、大小写与双语对齐
+references/register-guide.md          五种文体的语气与语域
+references/edit-taxonomy.md           8 种修改类型与理由模板
+examples/minimal/                     合成输入 + 完整 result.json（示例，非评测案例）
+examples/before-after.md              7 组判定口径示例
+scripts/polish_guard.py               守恒门（scan / compare / check / selftest / demo）
+src/reproduce.py                      包自检入口（生成 results/validation.json）
+```
+
+**限制**：本 Skill 只做语言层编辑，不判断研究内容是否正确；不做翻译主任务；
+不生成新数据或新结论。脚本是加速器，不是唯一路径——没有 Python 时按 references 人工核对。

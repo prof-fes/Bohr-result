@@ -1,6 +1,0 @@
-term_id,canonical,en,zh,abbr,variants,occurrences,first_sentence,first_section,sections,origin,confidence,autofix
-T01,sparse adaptor,sparse adaptor,稀疏适配器,,sparse adaptor | Sparse Adaptor | sparse adapter,5,B03-S02,S02,"S02,S03,S04",provided,high,True
-T02,low-resource,low-resource,低资源,,low resource | low-resource,2,B03-S01,S02,S02,provided,high,True
-T03,dense retriever,dense retriever,稠密检索器,,dense retriever,1,B05-S01,S03,S03,provided,high,True
-T04,hard threshold,hard threshold,硬阈值,,hard threshold,1,B05-S03,S03,S03,provided,high,True
-T05,Sparse Adaptor Layer,Sparse Adaptor Layer,,SAL,SAL | Sparse Adaptor Layer,4,B05-S02,S03,S03,extraction_definition,high,True

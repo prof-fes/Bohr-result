@@ -1,82 +1,43 @@
-# Minimal example
+# 最小调用示例（示例，不是正式评测案例）
 
-One input, one command line, one output. Everything here is a **hand-written toy**
-manuscript; no evaluation case is reproduced or answered.
+这里是一组**合成**输入，用来演示完整接口：读 `case.json` → 读 `input.md` → 产出 `result.json`，
+并用 `scripts/polish_guard.py` 复核。它**不是**平台固定案例，也不冒充任何评测结果。
 
-```
-examples/minimal/
-  case.json            the input contract: material, instructions, output fields, glossary
-  input.md             the manuscript, with problems planted on purpose
-  glossary.csv         the author's term decisions (this is what makes the sweep safe)
-  draft.json           an optional model-layer draft: one sentence accepted, one refused
-  run.sh               the exact commands
-  example_output/      what running them produces -- illustrative only
-  README.md            this file
-```
+## 文件
 
-## Run it
+| 文件 | 作用 |
+|---|---|
+| `case.json` | 输入：`case_id`、文体、材料清单、`output_contract` |
+| `input.md` | 待润色的合成英文 Results 段落（含 6 类典型问题） |
+| `polished.md` | 润色后的完整文本（最小编辑，保留全部数值/引用/图表指向） |
+| `result.json` | 交付物：完整文本 + 逐句修改记录 + 术语表 + 强度变化 + 不确定项 |
+
+## 运行
 
 ```bash
-SKILL=/skills/weekly-skill
+# 1) 看输入里有哪些受保护对象（数值、引用、图表指向、公式、缩写）
+python3 "$SKILL/scripts/polish_guard.py" scan --text examples/minimal/input.md
 
-python3 "$SKILL/scripts/paperpolish.py" probe
-python3 "$SKILL/scripts/paperpolish.py" contract --input examples/minimal/case.json
-python3 "$SKILL/scripts/paperpolish.py" run \
-    --input  examples/minimal/case.json \
-    --out    /tmp/example-out \
-    --draft  examples/minimal/draft.json
-python3 "$SKILL/scripts/paperpolish.py" verify \
-    --result /tmp/example-out/result.json \
-    --input  examples/minimal/case.json
-cat /tmp/example-out/report.md
+# 2) 比对原文与改文；已声明的 hedge_changes 会豁免对应告警
+python3 "$SKILL/scripts/polish_guard.py" compare \
+  --original examples/minimal/input.md \
+  --revised  examples/minimal/polished.md \
+  --result   examples/minimal/result.json
+
+# 3) 校验 result.json 是否符合交付契约（含 output_contract 覆盖）
+python3 "$SKILL/scripts/polish_guard.py" check \
+  --result examples/minimal/result.json \
+  --case   examples/minimal/case.json
 ```
 
-`run.sh` is the same thing as a script. Expected exit code: `0`.
+## 合成输入里埋的 6 类问题
 
-## What the input contains, and what happens to each thing
+1. 主谓一致：`method were` → `method was`；`results suggests` → `results suggest`；`method outperform` → `outperforms`
+2. 不规则动词：`was splitted` → `was split`
+3. 口语化 + 过度断言：`We believe ... really important ... will surely` → `This finding is important, ... may`
+4. 数值与单位：`1,024`、`8:2`、`92.4%`、`3.1 percentage points` **原样保留**
+5. 引用：`(Smith et al., 2021; [12])` **原样保留**
+6. 图表指向：`(Fig. 2)` **原样保留**
 
-| Planted in `input.md` | Category | Outcome |
-|-|-|-|
-| `(Chen et al, 2022)` | mechanics | **applied**: `et al.` — the narrative citation keeps its year |
-| `Fig 2` | mechanics | **applied**: `Fig. 2`; the pointer still resolves to figure 2 |
-| `both low resource collections` | terminology | **applied**: `low-resource`, from the glossary |
-| `adaptor,  and` | mechanics | **applied**: double space collapsed |
-| `top 5 % of` | mechanics | **applied**: `5%` |
-| `These data is consistent` | grammar | **applied**: `These data are` |
-| `sparse adapter reports` | terminology alias | **applied**: `sparse adaptor`, the declared spelling |
-| `may suggest that ... reduces` | claim strength | **untouched**: the hedge is the author's position, not an error |
-| `2.4 points`, `2e-5`, `3 epochs`, `[14]`, `Table 1` | protected | **untouched**, and verified untouched |
-| `Sparse Adaptor Layer (SAL)` | abbreviation + proper name | **untouched**: a proper name is not "inconsistent" with lower-case prose |
-| `a lot of work to tune` | register | **suggestion only**: countable-only mapping, so it is reported, not applied |
-| `pretty clear` | register | **suggestion only** |
-| `always improves ... never degrades` | absolutist | **finding only**: softening these would change the claim |
-| draft `B07-S01` ("considerable effort ... results are clear") | model layer | **refused** by the guard: `quantifier_changed` + `content_lost`; the sentence keeps its original wording |
-| draft `B03-S04` (passive voice) | model layer | **accepted**: same content, same hedge, same numbers |
-
-## What the output looks like
-
-`example_output/` holds the real artifacts of the command above. The three files
-worth reading first:
-
-* `changes.csv` — the seven applied edits, each with the original span, the
-  revision, a type and a reason.
-* `blocked.json` — the one refused draft and the invariants it broke.
-* `report.md` — the review memo: summary, term table, per-sentence edits,
-  suggestions, invariance summary, open questions.
-
-`result.json` carries the same information plus everything the run knows:
-detected language and genre, the material files it read, the sentence-level guard
-verdicts, and the `output_contract` routing for the five field names the case
-asked for.
-
-## Adapting it to your own manuscript
-
-1. Copy `case.json` and point `inputs` at your file (`.md`, `.txt`, `.tex`,
-   `.docx`, `.pdf`, or a directory).
-2. Replace `glossary.csv` with your own term decisions, or delete the `glossary`
-   key to let the run mine one from the text.
-3. Set `output_contract.fields` to the names your downstream reader expects. Any
-   name is routed to what the run produced, or explicitly reported as missing;
-   it is never filled with plausible prose.
-4. Delete `--draft` if you are not using a model layer. The rule layer alone
-   produces the same deliverable.
+第 3 类会改变主张强度（5 → 2），因此 `result.json` 的 `hedge_changes` 必须显式记录；
+`compare --result` 会据此放行，而 `compare` 不带 `--result` 时应当报 `hedge_down`。

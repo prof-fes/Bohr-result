@@ -1,8 +1,0 @@
-change_id,sentence_id,section,change_type,before,after,reason,risk,applied,rule_id,char_start,char_end
-C0001,B03-S01,Abstract,mechanics,et al,et al.,et al. 写法统一。,low,True,core.011.mechanics,160,165
-C0002,B03-S03,Abstract,mechanics,Fig 2,Fig. 2,图号应写作 Fig. 3 形式。,low,True,ext.mechanics.020,414,419
-C0003,B03-S04,Abstract,model_draft,We observed the same pattern on both low resource collections we evaluated.,The same pattern was observed on both low-resource collections we evaluated.,model draft accepted after the invariant check,medium,True,draft.model,433,508
-C0004,B05-S01,Method,mechanics,  , ,合并连续空格。,low,True,core.000.mechanics,570,572
-C0005,B05-S04,Method,mechanics, %,%,百分号紧贴数字。,low,True,core.009.mechanics,779,781
-C0006,B07-S02,Discussion,grammar,These data is,These data are,data 作复数时谓语用 are。,low,True,core.035.grammar,949,962
-C0007,B07-S02,Discussion,terminology,sparse adapter,sparse adaptor,别名统一为规范写法 sparse adaptor,low,True,term.consistency,987,1001

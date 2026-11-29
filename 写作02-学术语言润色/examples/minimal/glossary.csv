@@ -1,5 +1,0 @@
-﻿en,zh,abbr,aliases,note
-sparse adaptor,稀疏适配器,,sparse adapter|sparse-adaptor,统一用 adaptor；不写作 adapter
-low-resource,低资源,,low resource,统一用连字符
-dense retriever,稠密检索器,,,保留为术语
-hard threshold,硬阈值,,,保留为术语

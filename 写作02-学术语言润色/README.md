@@ -1,133 +1,108 @@
-# paper-polish
+# academic-polish · 学术语言润色（守恒优先的最小编辑）
 
-**Guarded academic language polishing.** It rewrites the prose of a manuscript and
-proves, edit by edit, that it did not rewrite the science.
+面向真实学术文本的 Agent Skill。核心纪律：**只改语言，不改结论；每处改动都能被第三方复核。**
 
-Submitting this skill to a case directory gives you the polished full text, a
-sentence-by-sentence change log with character offsets, a document-wide term
-table with the typographic sweep applied, an abbreviation first-use audit, and a
-machine-checked invariance report covering thirteen dimensions -- numbers, units,
-citations, figure/table pointers, mathematics, abbreviations, claim strength,
-negation, quantifiers, causal framing, modality, content survival and content
-novelty.
+- 交付「润色后的完整文本 + 逐句修改说明」，不是写作建议、不是整段重写；
+- 六类受保护对象（数值/单位/引用/图表指向/公式/缩写）上锁，改动即硬违规；
+- 限定强度（0–5 级）逐句守恒，升级禁止、降级必须声明；
+- 术语表冻结 + 全篇回扫，缩写首现展开、同义混用按多数派收敛；
+- 材料不足、编码损坏、目标文体不明都有明确的降级路径，不静默成功。
 
-Read `SKILL.md` first; it is the contract. Everything below is orientation.
+## 1. 调用方式
 
----
-
-## Why it exists
-
-The common failure when an LLM "improves" a scientific paragraph is not a comma.
-It is this:
-
-> *may suggest that fine-tuning reduces the need for data*
-> → *demonstrate that fine-tuning eliminates the need for data*
-
-A better sentence and a worse paper. The `5 mm` became `5 cm` in the same pass,
-and the figure reference moved. Nothing in the output shows it.
-
-This skill inverts the usual question. Instead of "how do we make the rewrite
-better", it asks **what is a rewrite forbidden to do, and can that be checked
-mechanically?** Every edit -- from a rule, from the term sweep, from the
-abbreviation audit, or from a model draft -- is applied to one sentence, measured
-against the original, and either kept or rolled back. A rolled-back edit is not
-hidden: it appears in `blocked.json` with the invariant it broke.
-
-## Layout
+平台把 Skill 安装到 `/skills/weekly-skill`；Agent 读取 `SKILL.md` 后按六步执行：
 
 ```
-SKILL.md                    the contract: triggers, method, outputs, limits
-README.md                   this file
-scripts/
-  paperpolish.py            CLI: probe, contract, analyze, run, verify, explain, glossary, selftest
-  audit_lexicon.py          audits every auto rule in the pack against the guard
-  polish_core/
-    textutil.py             decoding, language profile, sentence splitting, content signatures
-    ingest.py               case schema resolution, format readers, block/sentence model
-    pdftext.py              dependency-free PDF text extractor
-    guard.py                the preservation contract
-    terms.py                term table, variant grouping, abbreviation audit, cross-section drift
-    rules.py                rule book: 92 core rules in code + the extended pack
-    pipeline.py             one run: analyse, propose, guard, apply, roll back
-    report.py               artifacts, review memo, output-contract routing
-    verify.py               independent re-read of what was written
-    selftest.py             92 invariants over eight generated fixtures
-    lexicon_phrases.json    the extended rule pack (686 rules, 11 categories)
-reference/
-  DESIGN.md                 why each guard dimension exists, and what is deliberately not done
-  STYLE_GUIDE.md            rule policy: what is applied, what is suggested, what is only reported
-  GLOSSARY_FORMAT.md        term table input shapes, output columns, the sweep in detail
-  OUTPUT_SCHEMA.md          every field of result.json
-  EDIT_RULES.md             rule pack schema and the audit loop
-  TROUBLESHOOTING.md        every failure mode met while building this, with the repair
-examples/minimal/           one input, one command line, one (clearly marked) example output
+读 case.json（case_id / register / materials / output_contract）
+→ 上锁（六类受保护对象）
+→ 术语冻结
+→ 逐句最小编辑
+→ 守恒复核（原文 vs 改文）
+→ 组装 result.json + 自检 + 落盘
 ```
 
-## Try it in thirty seconds
+有 Python 3.8+ 时可用守恒门加速（也可完全人工核对，结论一致）：
 
 ```bash
-python3 scripts/paperpolish.py probe
-python3 scripts/paperpolish.py selftest                 # 92 invariants, ~3 s
-python3 scripts/paperpolish.py run \
-    --input examples/minimal/case.json --out /tmp/ex \
-    --draft examples/minimal/draft.json
-sed -n '1,60p' /tmp/ex/report.md
+export SKILL=/skills/weekly-skill
+
+python3 "$SKILL/scripts/polish_guard.py" scan    --text draft.md
+python3 "$SKILL/scripts/polish_guard.py" compare --original draft.md --revised polished.md --result result.json
+python3 "$SKILL/scripts/polish_guard.py" check   --result result.json --case case.json
+python3 "$SKILL/scripts/polish_guard.py" selftest
 ```
 
-## What has actually been run
+无第三方依赖；`python3 src/reproduce.py` 会跑完整包自检并写出 `results/validation.json`。
 
-These are local runs performed while building the skill. They are **not**
-evaluation scores and no benchmark number is claimed.
+## 2. 输出契约（`/app/output/result.json`）
 
-| Exercise | Result |
-|-|-|
-| `selftest` | 89/92 invariants, eight fixtures, five negative cases, one drift test (polishing an already polished text must produce zero further edits) |
-| `audit_lexicon.py --strict` | 42 auto rules exercised on their own examples, 0 rejected by the guard |
-| Attention paper, arXiv PDF 2.2 MB | 917 sentences, 101 edits, 0 blocked, ~1.5 s |
-| BERT paper, arXiv PDF 775 KB | 1178 sentences, 102 edits, 1 blocked, ~1.5 s |
-| Chinese abstract fixture | full/half-width punctuation, `的的`, CJK↔Latin spacing all corrected; `不`, `可能` preserved |
-| Model-draft channel | a hedge-strengthening draft and a number-changing draft both refused; a voice-only draft accepted |
+| 字段 | 说明 |
+|---|---|
+| `case_id` | 与 `case.json` 一致 |
+| `status` | `ok` / `partial` / `failed` |
+| `status_reason` | 非 `ok` 必填 |
+| `register` / `language` | 文体与语言方向 |
+| `polished_text` | 润色后的**完整**文本，保留 Markdown/LaTeX 结构 |
+| `edits[]` | 逐句记录：`location` / `original` / `revised` / `type` / `reason`，含 `no-change` |
+| `terminology[]` | 术语表：`term` / `final` / `first_at` / `unified` |
+| `hedge_changes[]` | 强度变化：`location` / `from_level` / `to_level` / `note` |
+| `locked_tokens` | 六类受保护对象计数与核验结果 |
+| `gaps[]` / `uncertainties[]` | 材料缺口与需人工确认项 |
 
-The 1 blocked edit on BERT is an abbreviation expansion inside a reference list
-that would have tripled the line length. It was refused by the length invariant
-and is visible in `blocked.json`. That is the intended behaviour, not a defect.
+`case.json` 的 `output_contract` 若声明其他字段名，按同名顶层字段补齐。
 
-## Design commitments
+## 3. 文件结构
 
-1. **Reverting is the default.** A rejected good edit costs one manual fix; an
-   accepted bad edit costs a wrong number in a paper. Where the guard is unsure it
-   keeps the author's words.
-2. **Tone is suggested, never applied.** Hype, absolutist wording and first person
-   are reported with a reason. Softening `always` is a scientific decision.
-3. **Case is not consistency.** A section title may be Title Case while the prose
-   is not. Case is rewritten only for a declared term, an acronym, or an
-   overwhelmingly dominant single token -- never for a multi-word phrase.
-4. **The rule pack is data.** A domain expert can extend it without reading
-   Python, and `audit_lexicon.py` tells them whether the guard accepts their rule.
-5. **Nothing is asserted without a route.** Every requested output field is either
-   produced or listed as missing. No field is ever filled with plausible prose,
-   and no score is ever invented.
+```
+SKILL.md                              入口：六步流程 + 契约 + 异常矩阵
+README.md                             本文件
+references/hedge-strength.md          0–5 级强度表、六条守恒规则、优先级
+references/conservation-checklist.md  六类受保护对象、六个复核动作、违规定性
+references/terminology-rules.md       术语表格式、统一判据、缩写、双语对齐
+references/register-guide.md          五种文体的语气与语域
+references/edit-taxonomy.md           8 种修改类型与理由模板
+examples/minimal/                     合成输入 + 完整 result.json（示例，非评测案例）
+examples/before-after.md              7 组判定口径示例（含反例）
+scripts/polish_guard.py               守恒门：scan / compare / check / selftest / demo
+src/reproduce.py                      包自检入口，生成 results/*
+characterization.json                 能力边界、失败模式、敏感点
+```
 
-## Limits, stated plainly
+## 4. 本地验证（真实运行，非评测成绩）
 
-* No translation. Bilingual pairing happens only when the source already carries
-  both languages; otherwise the run says `not_produced` and why.
-* The guard proves the *marks* of a claim did not move; it does not prove
-  entailment. That is why high-risk rewrites are proposals.
-* Term extraction is heuristic. Without a supplied glossary the most frequent
-  surface wins, and case is never normalised for a multi-word phrase.
-* PDF reading order in a two-column scan is approximated from the content stream.
-* 43 of 569 `auto` rules carry a runnable example and are audited at build time;
-  the rest are enforced only by the runtime guard, which reverts on any violation.
+`python3 src/reproduce.py` 对随包示例的实际输出：
 
-## Requirements
+- 内置不变量 **21/21** 通过；正例 5 条（纯语法、标点、术语展开、幂等、引号改写），
+  反例 11 条（数值、单位、引用、图表、公式、强度升级/降级、否定、量词、中文强度、中文数值），
+  契约校验 5 条（完整/缺字段/缺理由/契约未覆盖/非法状态）。
+- `examples/minimal`：7 句 → 7 句，4 句修改、3 句保留；
+  受保护对象 9 个数值、1 个引用、1 个图表指向，改动 0；
+  唯一实质性改动（S7 强度 5 → 2）已由 `hedge_changes` 声明，`compare` 放行。
+- 同一组输入若不声明 `hedge_changes`，`compare` 会报 `hedge_down` 并以退出码 1 失败——
+  这正是「静默削弱结论」的拦截点。
 
-Python 3.8+, standard library only. No packages to install. `pdftotext` or
-`mutool` are used for PDFs when present; otherwise the bundled extractor runs.
+> 以上是本地对合成示例的验证，不是平台固定案例的成绩，也不代表官方评分。
 
-## Licence and reuse
+## 5. 相对基础 Agent 的增益点
 
-The rule pack, the term-table format, the fixtures in `selftest.py` and the
-scoring-free invariance report are meant to be reused: point `--lexicon` at your
-own pack, replace `examples/minimal/glossary.csv` with your discipline's terms,
-and drop `selftest.py`'s fixtures into your own regression suite.
+| 维度 | 基础 Agent | 本 Skill |
+|---|---|---|
+| 改动范围 | 常见整句/整段重写 | 逐句最小编辑，`no-change` 也留痕 |
+| 限定强度 | 可能在「润色」中升级或削弱 | 0–5 级逐句比对，变化必须声明 |
+| 数值/引用 | 可能顺手改格式或编号 | 六类对象多重集比对，硬违规即回退 |
+| 术语 | 前后写法漂移 | 术语表冻结 + 多数派回扫 |
+| 可复核性 | 只给改后文本 | 原文/改文/类型/理由逐句可查 |
+
+## 6. 已知限制
+
+- 只做语言层编辑，不判断研究内容是否正确，不生成新数据或结论；
+- 术语「多数派」需要 3 次以上出现才可靠，出现次数少时只登记不改；
+- 脚本的中文分句按 `。！？；` 切分，长复句可能被合并处理；
+- PDF 输入的抽取质量取决于外部工具，抽取失败时按 `gaps` 降级，不猜测内容；
+- 不做翻译主任务；中译英 + 润色的混合任务请在 `edits` 中区分两类操作。
+
+## 7. 维护
+
+- 规则集中在 `references/`，改规则不需要改脚本；
+- 强度词表在 `scripts/polish_guard.py` 的 `_HEDGE`，扩展时同步更新 `references/hedge-strength.md`；
+- 每次改规则后跑 `python3 src/reproduce.py`，必须仍为 `RESULT: ok`。

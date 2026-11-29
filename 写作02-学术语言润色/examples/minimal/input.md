@@ -1,13 +1,7 @@
-# Sparse Adaptation of Retrieval Models
+# 3 Results
 
-## Abstract
+The proposed method were evaluated on three public datasets. Each dataset contains 1,024 samples and was splitted into training and test sets at a ratio of 8:2. We compare our method with two baselines (Smith et al., 2021; [12]).
 
-Recent work has shown that sparse adaptation improves retrieval quality on low-resource collections (Chen et al, 2022). Our results may suggest that sparse adaptor tuning reduces the amount of labelled data needed, improving nDCG by 2.4 points over the dense baseline on the BEIR benchmark [14]. The gain is associated with a smaller adaptor rank, as shown in Fig 2 and Table 1. We observed the same pattern on both low resource collections we evaluated.
+The results suggests that the proposed method outperform the baselines. The accuracy reached 92.4% on Dataset A, which is 3.1 percentage points higher than the best baseline (Fig. 2). These improvements may be caused by the attention module.
 
-## Method
-
-We adapt a dense retriever with a sparse adaptor,  and train it for 3 epochs at a learning rate of 2e-5. The Sparse Adaptor Layer (SAL) is inserted after every second block. A sparse adaptor is a low-rank projection with a hard threshold. SAL keeps the top 5 % of the activations. The Adapter Layer (SAL) is frozen during evaluation.
-
-## Discussion
-
-Sparse adaptation is a lot of work to tune, but the results are pretty clear. These data is consistent with earlier sparse adapter reports. The approach always improves nDCG and never degrades latency.
+We believe this is a really important finding and the method will surely generalize to other domains.

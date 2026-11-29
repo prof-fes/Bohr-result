@@ -1,0 +1,86 @@
+{
+  "skill": "academic-polish",
+  "version": "2.0.0",
+  "challenge_id": "product-arena-02-7051d92d",
+  "entrypoint": "SKILL.md",
+  "guard": "scripts/polish_guard.py",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 5718,
+      "sha256": "a378834054bd0068eb31878a0f565121a437c0bba33b5fdd96daa21aca8bdddf"
+    },
+    {
+      "path": "SKILL.md",
+      "bytes": 12311,
+      "sha256": "20e08e00931beae3011b6f0ef58944db3f1f90a0fbdae366526ef633eafa17b8"
+    },
+    {
+      "path": "examples/before-after.md",
+      "bytes": 3060,
+      "sha256": "6bce716a2d7a16572bb7544f0043f2058f8ca922ff551d5036c116c57383329c"
+    },
+    {
+      "path": "examples/minimal/README.md",
+      "bytes": 2127,
+      "sha256": "674e34a611c32e583d644db746f16f6473470ae450dbbfda4398372be156e1df"
+    },
+    {
+      "path": "examples/minimal/case.json",
+      "bytes": 587,
+      "sha256": "837ae7d5501b6a1924e3c3af605ea4da078b058399fceb443cbedcf0ace30114"
+    },
+    {
+      "path": "examples/minimal/input.md",
+      "bytes": 589,
+      "sha256": "0e51987e4ab99e6b6ee43dac097d0a0e9980b35566878024841d71628ff38878"
+    },
+    {
+      "path": "examples/minimal/polished.md",
+      "bytes": 558,
+      "sha256": "02c276b8b26eddda6dde9dd82a3a58bf7b6d05392769336e5334573ec19a85ac"
+    },
+    {
+      "path": "examples/minimal/result.json",
+      "bytes": 4926,
+      "sha256": "78fe0d1a4ea42696983e1cea2af2e21e84b6d967f75fae4289a25c5b0cd53a57"
+    },
+    {
+      "path": "references/conservation-checklist.md",
+      "bytes": 3267,
+      "sha256": "69c009c02067d08ff4f04dd1e2283a6e33e770f78be2b512bae9775a1b9571e0"
+    },
+    {
+      "path": "references/edit-taxonomy.md",
+      "bytes": 3143,
+      "sha256": "f39862741043e6463951d0f23e4b8cbce1e07248a636e7a21c4a220f47d0ab57"
+    },
+    {
+      "path": "references/hedge-strength.md",
+      "bytes": 4047,
+      "sha256": "a2221a17d2898af0cfe666e45c328eb35947e499b76cdb0190625941130ae7ad"
+    },
+    {
+      "path": "references/register-guide.md",
+      "bytes": 2860,
+      "sha256": "22220ebf17515ecc338b47678fbb0b487883f83295b232d467adacf1e61a9602"
+    },
+    {
+      "path": "references/terminology-rules.md",
+      "bytes": 3277,
+      "sha256": "f49c806ba4f57875e589a330441c4f21ea7dbe72a746c991afad475956587a8a"
+    },
+    {
+      "path": "scripts/polish_guard.py",
+      "bytes": 27276,
+      "sha256": "a59c589901e2dcabc52c6e24bb2556aef8f98811fd6eee3318898b4acaa4f123"
+    },
+    {
+      "path": "src/reproduce.py",
+      "bytes": 7120,
+      "sha256": "1ac115229c5160cd084ea582b5e0c26cc60b16425ea980d6391bc6096fec01dc"
+    }
+  ],
+  "file_count": 15,
+  "total_bytes": 80866
+}
