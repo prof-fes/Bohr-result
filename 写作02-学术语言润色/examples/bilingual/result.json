@@ -1,0 +1,118 @@
+{
+  "case_id": "demo-zh-discussion-02",
+  "status": "ok",
+  "status_reason": "4 句全部逐句处理并全部修改；3 处主张强度调整已在 hedge_changes 声明，并列入 uncertainties 请作者确认。",
+  "register": "journal",
+  "language": "zh",
+  "source_files": [
+    "input.md"
+  ],
+  "polished_text": "# 4 讨论\n\n该方法在所有数据集上均表现出较好的效果。实验结果与预期一致，提示注意力模块可能对性能提升有贡献。与之前的工作相比，我们的方法提升了 12.5%（表 3），这可能与更好的特征对齐有关。\n\n该发现具有意义，该方法有望推广到其他领域。\n",
+  "edits": [
+    {
+      "location": "S1",
+      "original": "我们证明了该方法在所有数据集上都非常有效。",
+      "revised": "该方法在所有数据集上均表现出较好的效果。",
+      "type": "register",
+      "reason": "删去第一人称「我们」与绝对化断言「证明了…非常」，改为对结果的陈述；强度 5→0 已记入 hedge_changes，请作者确认。"
+    },
+    {
+      "location": "S2",
+      "original": "实验结果和我们的预期一致，说明注意力模块是模型性能提升的关键原因。",
+      "revised": "实验结果与预期一致，提示注意力模块可能对性能提升有贡献。",
+      "type": "register",
+      "reason": "「说明…是关键原因」把相关写成因果；改为「提示…可能…有贡献」，强度 4→3 已声明；未改任何数值与图表指向。"
+    },
+    {
+      "location": "S3",
+      "original": "与之前的工作相比，我们的方法取得了 12.5% 的提升（表 3），这可能是由于更好的特征对齐。",
+      "revised": "与之前的工作相比，我们的方法提升了 12.5%（表 3），这可能与更好的特征对齐有关。",
+      "type": "clarity",
+      "reason": "「取得了…的提升」冗余名词化，改为「提升了」；12.5% 与（表 3）原样保留，可能（2 级）未变。"
+    },
+    {
+      "location": "S4",
+      "original": "我们认为这个发现非常重要，并且该方法一定能推广到其他领域。",
+      "revised": "该发现具有意义，该方法有望推广到其他领域。",
+      "type": "register",
+      "reason": "删去第一人称与口语化「非常」，把「一定能」降为「有望」；强度 5→2 已声明，推广范围未扩大。"
+    }
+  ],
+  "terminology": [
+    {
+      "term": "注意力模块",
+      "final": "注意力模块",
+      "first_at": "S2",
+      "unified": true
+    },
+    {
+      "term": "特征对齐",
+      "final": "特征对齐",
+      "first_at": "S3",
+      "unified": true
+    }
+  ],
+  "hedge_changes": [
+    {
+      "location": "S1",
+      "from_level": 5,
+      "to_level": 0,
+      "note": "「证明了…都非常有效」超出材料支持范围（单个数据集的结果不能证明「所有数据集」都有效），改为结果陈述；请作者确认。"
+    },
+    {
+      "location": "S2",
+      "from_level": 4,
+      "to_level": 3,
+      "note": "「说明…是关键原因」是因果断言，材料只支持相关；改为「提示…可能…有贡献」。"
+    },
+    {
+      "location": "S4",
+      "from_level": 5,
+      "to_level": 2,
+      "note": "「一定能推广」属绝对化推广，改为「有望」；是否保留原强度由作者决定。"
+    }
+  ],
+  "bilingual": [
+    {
+      "zh": "该方法在所有数据集上均表现出较好的效果。",
+      "en": "The proposed method performed well on all datasets.",
+      "para": "S1"
+    },
+    {
+      "zh": "实验结果与预期一致，提示注意力模块可能对性能提升有贡献。",
+      "en": "The results agreed with our expectations, suggesting that the attention module may contribute to the performance gain.",
+      "para": "S2"
+    },
+    {
+      "zh": "与之前的工作相比，我们的方法提升了 12.5%（表 3），这可能与更好的特征对齐有关。",
+      "en": "Compared with prior work, our method improved by 12.5% (Table 3), which may be related to better feature alignment.",
+      "para": "S3"
+    },
+    {
+      "zh": "该发现具有意义，该方法有望推广到其他领域。",
+      "en": "This finding is meaningful, and the method is expected to generalize to other domains.",
+      "para": "S4"
+    }
+  ],
+  "locked_tokens": {
+    "numbers": 3,
+    "citations": 0,
+    "figures": 1,
+    "formulas": 0,
+    "abbreviations": 0,
+    "verified": true
+  },
+  "contract": {
+    "polished_text": "见 polished_text",
+    "edits": "见 edits（4 条，覆盖全部 4 句）",
+    "terminology": "见 terminology",
+    "hedge_changes": "见 hedge_changes（3 条）",
+    "bilingual": "见 bilingual（4 组）",
+    "uncertainties": "见 uncertainties"
+  },
+  "uncertainties": [
+    "S1 强度由 5 降为 0，是否接受需作者确认。",
+    "S2 把「说明…关键原因」改为「提示…可能…有贡献」，是否保留因果表述需作者确认。",
+    "S4 强度由 5 降为 2（一定能 → 有望），请作者确认推广范围。"
+  ]
+}

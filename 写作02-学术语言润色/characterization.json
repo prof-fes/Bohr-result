@@ -1,6 +1,6 @@
 {
   "skill": "academic-polish",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "challenge_id": "product-arena-02-7051d92d",
   "task_type": "skill_authoring / academic_language_polishing",
   "deviations_from_paper": [
@@ -10,14 +10,14 @@
     }
   ],
   "envelope": {
-    "scope": "科研文本（期刊论文 / 学位论文 / 基金申请书 / 审稿回复 / 摘要）的最小编辑润色：完整改稿 + 逐句留痕 + 术语冻结 + 限定强度守恒。只改语言层，不改结论、不新增材料外事实。",
+    "scope": "科研文本（期刊论文 / 学位论文 / 基金申请书 / 审稿回复 / 摘要，中文与英文）的最小编辑润色：完整改稿 + 逐句留痕 + 术语冻结 + 限定强度守恒 + 双语对齐。只改语言层，不改结论、不新增材料外事实。",
     "inputs": [
       "/input/case.json（case_id、register、language、materials、output_contract）",
       "/input/task.md（本案例的指定章节与处理项）",
       "材料文件：Markdown / 纯文本 / LaTeX / DOCX / PDF"
     ],
     "outputs": [
-      "/app/output/result.json（case_id + 完整契约：polished_text、edits、terminology、hedge_changes、locked_tokens、gaps、uncertainties）",
+      "/app/output/result.json（case_id + 完整契约：polished_text、edits、terminology、hedge_changes、bilingual、locked_tokens、gaps、uncertainties）",
       "/app/output/polished.md（可选：可编辑改稿）"
     ],
     "budget": "单次运行。先写骨架 result.json，再逐段补全；3k–6k 词稿件在 64 次模型请求 / 900 秒内可完成。"
@@ -50,8 +50,13 @@
     },
     {
       "name": "over_claim_detected",
-      "detect": "原文强度高于材料支持的强度（如 will surely）",
+      "detect": "原文强度高于材料支持的强度（如 will surely / 证明了…所有 / 一定能）",
       "behavior": "允许降级，但必须写入 hedge_changes 与 uncertainties；未声明时 compare 报 hedge_down 并以退出码 1 失败"
+    },
+    {
+      "name": "chinese_sentence_split",
+      "detect": "中文以 。！？； 分句，标题行/表格行不参与逐句处理",
+      "behavior": "逐句 id S1…Sn 与 edits.location 对齐；长复句可能被合并，写进 limits"
     },
     {
       "name": "too_long",
@@ -68,9 +73,10 @@
     "note": "交付质量对以下因素敏感：数值/单位是否逐字保留；引用编号与图表指向是否对齐；否定范围与量词量级是否等价；限定强度是否被静默升级或削弱；edits 是否逐句覆盖（含 no-change）；output_contract 字段是否齐全。",
     "measured": {
       "selftest_invariants": "21/21（16 组 compare 正反例 + 5 组契约校验）",
-      "example_sentences": "7 → 7，4 句修改、3 句保留",
-      "example_locked_tokens": "数值 9、引用 1、图表指向 1、公式 0，改动 0",
-      "example_undeclared_hedge": "不带结果文件时 compare 报 hedge_down 并退出码 1；声明后 0 违规"
+      "english_example": "7 → 7 句，4 句修改、3 句保留；数值 9 / 引用 1 / 图表 1，改动 0",
+      "chinese_example": "4 → 4 句，全部修改；3 处强度变化声明后 0 违规；12.5% 与表 3 原样保留；4 组中英对照",
+      "schema": "result.json 通过 schema/result.schema.json 字段校验",
+      "usage_gain": "同一输入：无 Skill 基线契约覆盖 1/5、守恒门硬违规 1、零逐句记录；本 Skill 5/5、0、7/7（单样本，非统计结论）"
     }
   },
   "limits": [
@@ -78,11 +84,12 @@
     "术语多数派需要同一概念出现 3 次以上；出现次数少时只登记不改。",
     "中文分句以 。！？； 为界，超长复句可能被合并处理。",
     "PDF 文本抽取依赖外部工具；抽取失败按 gaps 降级，不猜测内容。",
-    "不做翻译主任务；中译英 + 润色的混合任务需在 edits 中区分两类操作。"
+    "不做翻译主任务；中译英 + 润色的混合任务需在 edits 中区分两类操作。",
+    "使用增益为单样本对照，不是平台固定案例成绩，也不是统计显著的结论。"
   ],
   "validation": {
     "entrypoint": "src/reproduce.py",
-    "evidence": ["results/run.log", "results/validation.json", "results/skill_manifest.json"],
+    "evidence": ["results/run.log", "results/validation.json", "results/gain.json", "results/skill_manifest.json"],
     "status": "ok",
     "note": "以上为本地对合成示例的真实运行结果，不是平台固定案例成绩，也不代表官方评分。"
   }

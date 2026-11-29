@@ -1,0 +1,17 @@
+{
+  "case_id": "demo-zh-discussion-02",
+  "register": "journal",
+  "language": "zh",
+  "audience": "中文期刊审稿人",
+  "materials": {
+    "draft": "input.md"
+  },
+  "output_contract": {
+    "polished_text": "润色后的完整中文文本",
+    "edits": "逐句修改记录：location / original / revised / type / reason",
+    "terminology": "术语表：term / final / first_at / unified",
+    "hedge_changes": "主张强度变化记录：location / from_level / to_level / note",
+    "bilingual": "中英对照：zh / en / para",
+    "uncertainties": "需要作者确认的事项"
+  }
+}

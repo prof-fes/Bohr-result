@@ -1,0 +1,85 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/prof-fes/Bohr-result/academic-polish/result.schema.json",
+  "title": "academic-polish result.json",
+  "description": "交付契约：每个案例一份，case_id 原样回填，契约字段按 case.json 的 output_contract 补齐。",
+  "type": "object",
+  "required": ["case_id", "status", "polished_text", "edits", "uncertainties"],
+  "additionalProperties": true,
+  "properties": {
+    "case_id": {"type": "string", "minLength": 1},
+    "status": {"type": "string", "enum": ["ok", "partial", "failed"]},
+    "status_reason": {"type": "string"},
+    "register": {
+      "type": "string",
+      "enum": ["journal", "thesis", "grant", "referee-response", "abstract", "conference", "unknown"]
+    },
+    "language": {"type": "string", "enum": ["en", "zh", "bilingual"]},
+    "source_files": {"type": "array", "items": {"type": "string"}},
+    "polished_text": {"type": "string"},
+    "edits": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["location", "original", "revised", "type", "reason"],
+        "additionalProperties": true,
+        "properties": {
+          "location": {"type": "string", "minLength": 1},
+          "original": {"type": "string"},
+          "revised": {"type": "string"},
+          "type": {
+            "type": "string",
+            "enum": ["grammar", "usage", "register", "terminology", "clarity", "consistency", "format", "no-change"]
+          },
+          "reason": {"type": "string", "minLength": 2}
+        }
+      }
+    },
+    "terminology": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["term", "final"],
+        "additionalProperties": true,
+        "properties": {
+          "term": {"type": "string", "minLength": 1},
+          "final": {"type": "string", "minLength": 1},
+          "first_at": {"type": "string"},
+          "unified": {"type": "boolean"},
+          "variants": {"type": "array", "items": {"type": "string"}},
+          "note": {"type": "string"}
+        }
+      }
+    },
+    "hedge_changes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["location", "from_level", "to_level", "note"],
+        "additionalProperties": true,
+        "properties": {
+          "location": {"type": "string", "minLength": 1},
+          "from_level": {"type": "integer", "minimum": 0, "maximum": 5},
+          "to_level": {"type": "integer", "minimum": 0, "maximum": 5},
+          "note": {"type": "string", "minLength": 2}
+        }
+      }
+    },
+    "bilingual": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["zh", "en"],
+        "additionalProperties": true,
+        "properties": {
+          "zh": {"type": "string", "minLength": 1},
+          "en": {"type": "string", "minLength": 1},
+          "para": {"type": "string"}
+        }
+      }
+    },
+    "locked_tokens": {"type": "object"},
+    "gaps": {"type": "array", "items": {"type": "string"}},
+    "uncertainties": {"type": "array", "items": {"type": "string"}}
+  }
+}

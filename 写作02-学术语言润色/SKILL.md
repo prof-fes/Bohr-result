@@ -202,7 +202,14 @@ python3 "$SKILL/scripts/polish_guard.py" compare \
 
 **契约字段路由**：`case.json` 的 `output_contract` 若声明了本契约之外的字段名（如 `glossary`、
 `bilingual`、`change_summary`），**逐个补齐同名顶层字段**，不要改名、不要省略；
-无法满足的写 `null` 并在 `uncertainties` 说明原因。
+无法满足的写 `null` 并在 `uncertainties` 说明原因。双语任务的标准字段是
+`bilingual: [{zh, en, para}]`，中英两侧的数字、引用编号、图表指向必须一一对应。
+完整 Schema 见 `schema/result.schema.json`；有 Python 时可加 `--schema` 校验：
+
+```bash
+python3 "$SKILL/scripts/polish_guard.py" check --result /app/output/result.json \
+  --case /input/case.json --schema "$SKILL/schema/result.schema.json"
+```
 
 ---
 
@@ -244,6 +251,9 @@ python3 "$SKILL/scripts/polish_guard.py" compare \
 3. **逐句留痕**：`edits` 是全量记录，不是变更摘要；评审可据此判断每处该不该改。
 4. **契约驱动**：输出按 `output_contract` 路由，字段缺失即视为未交付。
 5. **诚实降级**：材料不足、无 Python、超长文本都有明确降级路径，不静默成功。
+6. **有对照证据**：`examples/gain/` 保存了同一段输入在「无 Skill 基线」与「本 Skill」下的产物，
+   用同一把尺子量：契约覆盖 1/5 vs 5/5，守恒门硬违规 1 vs 0，逐句记录 0 vs 7/7。
+   `python3 src/reproduce.py` 会把这三组数字重算进 `results/gain.json`（单样本，不外推）。
 
 ---
 
@@ -256,10 +266,13 @@ references/conservation-checklist.md  六类受保护对象与复核动作
 references/terminology-rules.md       术语表格式、缩写、大小写与双语对齐
 references/register-guide.md          五种文体的语气与语域
 references/edit-taxonomy.md           8 种修改类型与理由模板
-examples/minimal/                     合成输入 + 完整 result.json（示例，非评测案例）
-examples/before-after.md              7 组判定口径示例
+examples/minimal/                     英文合成输入 + 完整 result.json（示例，非评测案例）
+examples/bilingual/                   中文合成输入 + 中英对照 result.json（示例）
+examples/gain/                        使用增益对照：基线产物 + 协议 + 度量（可复算）
+examples/before-after.md              7 组判定口径示例（含反例）
+schema/result.schema.json             result.json 的 JSON Schema
 scripts/polish_guard.py               守恒门（scan / compare / check / selftest / demo）
-src/reproduce.py                      包自检入口（生成 results/validation.json）
+src/reproduce.py                      包自检入口（生成 results/validation.json、gain.json）
 ```
 
 **限制**：本 Skill 只做语言层编辑，不判断研究内容是否正确；不做翻译主任务；

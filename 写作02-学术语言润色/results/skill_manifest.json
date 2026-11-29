@@ -1,24 +1,65 @@
 {
   "skill": "academic-polish",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "challenge_id": "product-arena-02-7051d92d",
   "entrypoint": "SKILL.md",
   "guard": "scripts/polish_guard.py",
+  "schema": "schema/result.schema.json",
   "files": [
     {
+      "path": "GITHUB_URL.txt",
+      "bytes": 87,
+      "sha256": "8951eb5986d1ebec9fef0aa93a9bba5b7ebbaea5231aafc73e1ee51de656e67a"
+    },
+    {
       "path": "README.md",
-      "bytes": 5718,
-      "sha256": "a378834054bd0068eb31878a0f565121a437c0bba33b5fdd96daa21aca8bdddf"
+      "bytes": 6970,
+      "sha256": "30df4a6a5ce9e1b031a18dbc2d9650f2c73430968f8bfe07238ad3b0f5028688"
     },
     {
       "path": "SKILL.md",
-      "bytes": 12311,
-      "sha256": "20e08e00931beae3011b6f0ef58944db3f1f90a0fbdae366526ef633eafa17b8"
+      "bytes": 13343,
+      "sha256": "94b1423ea2342cbd0bf3c2136f10440544237f4238877884f86458a04bd90d2b"
     },
     {
       "path": "examples/before-after.md",
       "bytes": 3060,
       "sha256": "6bce716a2d7a16572bb7544f0043f2058f8ca922ff551d5036c116c57383329c"
+    },
+    {
+      "path": "examples/bilingual/README.md",
+      "bytes": 1810,
+      "sha256": "29bde745241e7614dff3cde679526e8e5ed9fa86b51c59ca08a51a725e231674"
+    },
+    {
+      "path": "examples/bilingual/case.json",
+      "bytes": 597,
+      "sha256": "85740dd2cf5ece64b3c176edb9c69879940da1146b5f029ad07e3c399a965405"
+    },
+    {
+      "path": "examples/bilingual/input.md",
+      "bytes": 387,
+      "sha256": "315353cd482770e2f97bbc3921652138d090fa21e373ebcedd826e8f30fdb92f"
+    },
+    {
+      "path": "examples/bilingual/polished.md",
+      "bytes": 335,
+      "sha256": "2fcc89afb3c42c45adf43fb0103cab1c0175c98e7a3080d1ee52d1004f7b5710"
+    },
+    {
+      "path": "examples/bilingual/result.json",
+      "bytes": 5143,
+      "sha256": "6e1c15f3f52cd7c732563e0b256fda63f1546603b5d7b6c02f2038f5fdb79053"
+    },
+    {
+      "path": "examples/gain/README.md",
+      "bytes": 3136,
+      "sha256": "a4d96f054c8b8500ab78067568e29675399f587583eb4f5c750ad6a04dda9a38"
+    },
+    {
+      "path": "examples/gain/baseline_no_skill.md",
+      "bytes": 589,
+      "sha256": "b53e1356419e37fbd8d9ed398e9dd0b4a6fb16a314ffa36eb3ca0f77f8bc087d"
     },
     {
       "path": "examples/minimal/README.md",
@@ -71,16 +112,21 @@
       "sha256": "f49c806ba4f57875e589a330441c4f21ea7dbe72a746c991afad475956587a8a"
     },
     {
+      "path": "schema/result.schema.json",
+      "bytes": 3119,
+      "sha256": "2dc23a108c1bd276fad46664d63d2ab53fbe1d15b24fd2e318eb847710c0ec41"
+    },
+    {
       "path": "scripts/polish_guard.py",
-      "bytes": 27276,
-      "sha256": "a59c589901e2dcabc52c6e24bb2556aef8f98811fd6eee3318898b4acaa4f123"
+      "bytes": 29630,
+      "sha256": "dd42a584bcc8f1cbc907eb3108f88e06becccab385e67ad514f7ea58b48b853e"
     },
     {
       "path": "src/reproduce.py",
-      "bytes": 7120,
-      "sha256": "1ac115229c5160cd084ea582b5e0c26cc60b16425ea980d6391bc6096fec01dc"
+      "bytes": 12203,
+      "sha256": "2fbe730f1fb4bfd43f1fc90afdfe7a7256b936e8273613bc73bb78cd06a16132"
     }
   ],
-  "file_count": 15,
-  "total_bytes": 80866
+  "file_count": 24,
+  "total_bytes": 105790
 }

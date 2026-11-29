@@ -35,7 +35,7 @@ _ABBR_TAIL = re.compile(
     r"|\bapprox|\bcf|\bal|\bRef|\bRefs|\bTab)\.$",
     re.I,
 )
-_SENT_SPLIT = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9\"“(\[])")
+_SENT_SPLIT = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9\"“(\[])|(?<=[。！？；])(?=\S)")
 
 
 def _strip_structure(text):
@@ -122,7 +122,9 @@ _NEG_EN = re.compile(
     r"|shouldn't|couldn't|fails?\s+to|lack(?:s|ed)?\s+of|absence\s+of)\b",
     re.I,
 )
-_NEG_ZH = re.compile(r"(?:不|未|无|非|没有|并未|并非|不能|无法|除了|除非|除外|缺乏)")
+_NEG_ZH = re.compile(
+    r"(?:不(?!仅|但|论|管)|未|无|非(?!常|但|仅|独)|没有|并未|并非|不能|无法|除了|除非|除外|缺乏)"
+)
 _QUANT = [
     (re.compile(r"\b(?:all|every|each|any)\b", re.I), "all"),
     (re.compile(r"\b(?:most|majority|the\s+majority)\b", re.I), "most"),
@@ -158,8 +160,8 @@ _HEDGE = [
     (1, re.compile(
         r"\b(?:remains?\s+unclear|warrants?\s+further\s+study|preliminary"
         r"|has\s+not\s+been\s+established|is\s+not\s+yet\s+known)\b", re.I)),
-    (5, re.compile(r"(?:证明了|证实了|证实|必然|总是|恒为|不可能)")),
-    (4, re.compile(r"(?:表明|显示|揭示了|显著|强烈支持|一致地)")),
+    (5, re.compile(r"(?:证明了|证实了|证实|必然|总是|恒为|不可能|一定能|一定会|必定)")),
+    (4, re.compile(r"(?:表明|显示|说明|意味着|揭示了|显著|强烈支持|一致地)")),
     (3, re.compile(r"(?:提示|支持|与.{0,12}?相关|倾向于|一般认为)")),
     (2, re.compile(r"(?:可能|似乎|或许|大概|有望)")),
     (1, re.compile(r"(?:尚不清楚|有待研究|初步|尚无定论|需要进一步)")),
@@ -421,7 +423,51 @@ EDIT_TYPES = {
 REQUIRED_FIELDS = ["case_id", "status", "polished_text", "edits", "uncertainties"]
 
 
-def check_result(result, case=None):
+def validate_schema(value, schema, path="$"):
+    """极简 JSON Schema 校验：type / required / properties / items / enum / minLength / range。"""
+    errors = []
+    if not isinstance(schema, dict):
+        return errors
+    t = schema.get("type")
+    if t == "object":
+        if not isinstance(value, dict):
+            return ["%s: 应为 object" % path]
+        for req in schema.get("required", []):
+            if req not in value:
+                errors.append("%s: 缺少必填字段 %s" % (path, req))
+        for key, sub in (schema.get("properties") or {}).items():
+            if key in value:
+                errors.extend(validate_schema(value[key], sub, "%s.%s" % (path, key)))
+    elif t == "array":
+        if not isinstance(value, list):
+            return ["%s: 应为 array" % path]
+        item_schema = schema.get("items")
+        if isinstance(item_schema, dict):
+            for i, item in enumerate(value):
+                errors.extend(validate_schema(item, item_schema, "%s[%d]" % (path, i)))
+    elif t == "string":
+        if not isinstance(value, str):
+            errors.append("%s: 应为 string" % path)
+        else:
+            if len(value) < int(schema.get("minLength", 0)):
+                errors.append("%s: 长度小于 minLength" % path)
+            if "enum" in schema and value not in schema["enum"]:
+                errors.append("%s: %r 不在 enum 内" % (path, value))
+    elif t == "integer":
+        if isinstance(value, bool) or not isinstance(value, int):
+            errors.append("%s: 应为 integer" % path)
+        else:
+            if "minimum" in schema and value < schema["minimum"]:
+                errors.append("%s: 小于 minimum" % path)
+            if "maximum" in schema and value > schema["maximum"]:
+                errors.append("%s: 大于 maximum" % path)
+    elif t == "boolean":
+        if not isinstance(value, bool):
+            errors.append("%s: 应为 boolean" % path)
+    return errors
+
+
+def check_result(result, case=None, schema=None):
     problems = []
     if not isinstance(result, dict):
         return {"status": "failed", "problems": ["result 不是 JSON 对象"]}
@@ -475,6 +521,9 @@ def check_result(result, case=None):
 
     if not isinstance(result.get("uncertainties"), list):
         problems.append("uncertainties 必须是数组（无内容也要给空数组）")
+
+    if isinstance(schema, dict):
+        problems.extend(validate_schema(result, schema))
 
     return {"status": "ok" if not problems else "failed", "problems": problems}
 
@@ -598,7 +647,8 @@ def cmd_compare(args):
 def cmd_check(args):
     result = json.loads(_read(args.result))
     case = json.loads(_read(args.case)) if args.case else None
-    rep = check_result(result, case)
+    schema = json.loads(_read(args.schema)) if getattr(args, "schema", None) else None
+    rep = check_result(result, case, schema)
     text = json.dumps(rep, ensure_ascii=False, indent=2)
     if args.json_out:
         with open(args.json_out, "w", encoding="utf-8") as fh:
@@ -661,6 +711,7 @@ def main(argv=None):
     s = sub.add_parser("check", help="校验 result.json 契约")
     s.add_argument("--result", required=True)
     s.add_argument("--case")
+    s.add_argument("--schema", help="JSON Schema 路径（可选）")
     s.add_argument("--json-out")
     s.set_defaults(fn=cmd_check)
 

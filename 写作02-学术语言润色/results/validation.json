@@ -1,6 +1,6 @@
 {
   "skill": "academic-polish",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "entrypoint": "src/reproduce.py",
   "environment": {
     "python": "3.12.14",
@@ -210,37 +210,126 @@
         }
       ]
     },
-    "example_compare": {
-      "status": "ok",
-      "stats": {
-        "sentences_original": 7,
-        "sentences_revised": 7,
-        "locked_original": {
-          "number": 9,
-          "citation": 1,
-          "figure": 1,
-          "formula": 0,
-          "abbreviation": 0
+    "examples": {
+      "minimal": {
+        "compare": {
+          "status": "ok",
+          "stats": {
+            "sentences_original": 7,
+            "sentences_revised": 7,
+            "locked_original": {
+              "number": 9,
+              "citation": 1,
+              "figure": 1,
+              "formula": 0,
+              "abbreviation": 0
+            },
+            "locked_revised": {
+              "number": 9,
+              "citation": 1,
+              "figure": 1,
+              "formula": 0,
+              "abbreviation": 0
+            },
+            "changed_sentences": 4,
+            "declared_hedge_sentences": [
+              7
+            ],
+            "violations_hard": 0,
+            "violations_warn": 0
+          },
+          "violations": []
         },
-        "locked_revised": {
-          "number": 9,
-          "citation": 1,
-          "figure": 1,
-          "formula": 0,
-          "abbreviation": 0
-        },
-        "changed_sentences": 4,
-        "declared_hedge_sentences": [
-          7
-        ],
-        "violations_hard": 0,
-        "violations_warn": 0
+        "check": {
+          "status": "ok",
+          "problems": []
+        }
       },
-      "violations": []
+      "bilingual": {
+        "compare": {
+          "status": "ok",
+          "stats": {
+            "sentences_original": 4,
+            "sentences_revised": 4,
+            "locked_original": {
+              "number": 3,
+              "citation": 0,
+              "figure": 1,
+              "formula": 0,
+              "abbreviation": 0
+            },
+            "locked_revised": {
+              "number": 3,
+              "citation": 0,
+              "figure": 1,
+              "formula": 0,
+              "abbreviation": 0
+            },
+            "changed_sentences": 4,
+            "declared_hedge_sentences": [
+              1,
+              2,
+              4
+            ],
+            "violations_hard": 0,
+            "violations_warn": 0
+          },
+          "violations": []
+        },
+        "check": {
+          "status": "ok",
+          "problems": []
+        }
+      }
     },
-    "example_check": {
-      "status": "ok",
-      "problems": []
+    "gain": {
+      "protocol": {
+        "input": "examples/minimal/input.md",
+        "baseline": "same model, no skill prompt, returned polished text only",
+        "experiment": "SKILL.md six-step procedure",
+        "measure": "scripts/polish_guard.py compare/check"
+      },
+      "contract": {
+        "declared_fields": [
+          "polished_text",
+          "edits",
+          "terminology",
+          "hedge_changes",
+          "uncertainties"
+        ],
+        "baseline_covered": [
+          "polished_text"
+        ],
+        "skill_covered": [
+          "polished_text",
+          "edits",
+          "terminology",
+          "hedge_changes",
+          "uncertainties"
+        ],
+        "baseline_coverage": "1/5",
+        "skill_coverage": "5/5"
+      },
+      "traceability": {
+        "baseline_edits": 0,
+        "skill_edits": 7,
+        "sentences": 7,
+        "baseline_changed_sentences": 7,
+        "skill_changed_sentences": 4
+      },
+      "conservation": {
+        "baseline_hard_violations": 1,
+        "baseline_kinds": [
+          "hedge_down"
+        ],
+        "skill_hard_violations": 0,
+        "skill_declared_hedge_changes": 1
+      },
+      "limits": [
+        "single synthetic input, single baseline run; not a statistical claim",
+        "not the platform's hidden cases and not an official score"
+      ],
+      "status": "ok"
     }
   },
   "status": "ok",

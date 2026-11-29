@@ -2,12 +2,15 @@
 # -*- coding: utf-8 -*-
 """src/reproduce.py — 本 Skill 的自检入口（真实的、可重复的执行证据）。
 
-它做四件事，任何一步失败即以非 0 退出：
+它做五件事，任何一步失败即以非 0 退出：
 
-1. 盘点资源：SKILL.md、references/、examples/、scripts/ 是否齐全；
+1. 盘点资源：SKILL.md、references/、examples/、schema/、scripts/ 是否齐全；
 2. 校验 SKILL.md 的 YAML frontmatter（name / description 必须存在且 name 合法）；
 3. 跑 `scripts/polish_guard.py` 的内置不变量（正例 + 反例）；
-4. 对 `examples/minimal` 跑一次 compare + check，结果写进 `results/validation.json`。
+4. 对 `examples/minimal`（英文）与 `examples/bilingual`（中文）各跑一次
+   compare + check（含 JSON Schema 校验），结果写进 `results/validation.json`；
+5. 复算使用增益：同一段输入，无 Skill 基线的产物 vs 本 Skill 的产物，
+   用同一套守恒门与契约检查度量，结果写进 `results/gain.json`。
 
 运行：  python3 src/reproduce.py
 无第三方依赖，Python 3.8+。
@@ -33,7 +36,19 @@ REQUIRED = [
     "examples/minimal/input.md",
     "examples/minimal/polished.md",
     "examples/minimal/result.json",
+    "examples/bilingual/case.json",
+    "examples/bilingual/input.md",
+    "examples/bilingual/polished.md",
+    "examples/bilingual/result.json",
+    "examples/gain/README.md",
+    "examples/gain/baseline_no_skill.md",
+    "schema/result.schema.json",
     "scripts/polish_guard.py",
+]
+
+EXAMPLES = [
+    ("minimal", "examples/minimal", "英文示例"),
+    ("bilingual", "examples/bilingual", "中文示例"),
 ]
 
 
@@ -101,29 +116,107 @@ def main():
         bad = [c["name"] for c in st["cases"] if not c["pass"]]
         failures.append("selftest failed: %s" % ", ".join(bad))
 
-    base = os.path.join(ROOT, "examples", "minimal")
+    schema = None
     try:
-        orig = read(os.path.join(base, "input.md"))
-        rev = read(os.path.join(base, "polished.md"))
-        res = json.loads(read(os.path.join(base, "result.json")))
-        case = json.loads(read(os.path.join(base, "case.json")))
-        cmp_rep = polish_guard.compare_texts(orig, rev, res)
-        chk_rep = polish_guard.check_result(res, case)
-        log.append("example compare: %s (hard=%d warn=%d, sentences %d->%d)" % (
-            cmp_rep["status"],
-            cmp_rep["stats"]["violations_hard"],
-            cmp_rep["stats"]["violations_warn"],
-            cmp_rep["stats"]["sentences_original"],
-            cmp_rep["stats"]["sentences_revised"],
-        ))
-        log.append("example check: %s (%d problems)" % (chk_rep["status"], len(chk_rep["problems"])))
-        if cmp_rep["status"] != "ok":
-            failures.append("example compare has hard violations")
-        if chk_rep["status"] != "ok":
-            failures.append("example result.json fails the delivery contract")
+        schema = json.loads(read(os.path.join(ROOT, "schema", "result.schema.json")))
+        log.append("schema: %s (%d top-level fields)" % (schema.get("title", "?"), len(schema.get("properties", {}))))
     except Exception as exc:  # noqa: BLE001
-        failures.append("example run crashed: %s" % exc)
-        cmp_rep = chk_rep = {"status": "error", "problems": [str(exc)]}
+        failures.append("schema unreadable: %s" % exc)
+
+    reports = {}
+    for key, rel, label in EXAMPLES:
+        base = os.path.join(ROOT, rel)
+        try:
+            orig = read(os.path.join(base, "input.md"))
+            rev = read(os.path.join(base, "polished.md"))
+            res = json.loads(read(os.path.join(base, "result.json")))
+            case = json.loads(read(os.path.join(base, "case.json")))
+            cmp_rep = polish_guard.compare_texts(orig, rev, res)
+            chk_rep = polish_guard.check_result(res, case, schema)
+            reports[key] = {"compare": cmp_rep, "check": chk_rep}
+            log.append("%s compare: %s (hard=%d warn=%d, sentences %d->%d, changed=%d)" % (
+                key,
+                cmp_rep["status"],
+                cmp_rep["stats"]["violations_hard"],
+                cmp_rep["stats"]["violations_warn"],
+                cmp_rep["stats"]["sentences_original"],
+                cmp_rep["stats"]["sentences_revised"],
+                cmp_rep["stats"]["changed_sentences"],
+            ))
+            log.append("%s check: %s (%d problems)" % (key, chk_rep["status"], len(chk_rep["problems"])))
+            if cmp_rep["status"] != "ok":
+                failures.append("%s compare has hard violations" % key)
+            if chk_rep["status"] != "ok":
+                failures.append("%s result.json fails the delivery contract" % key)
+        except Exception as exc:  # noqa: BLE001
+            failures.append("%s example crashed: %s" % (key, exc))
+            reports[key] = {"compare": {"status": "error"}, "check": {"status": "error", "problems": [str(exc)]}}
+
+    # ---- 使用增益：无 Skill 基线 vs 本 Skill（同一输入、同一把尺子）----
+    gain = {"status": "error"}
+    try:
+        base_dir = os.path.join(ROOT, "examples", "minimal")
+        orig = read(os.path.join(base_dir, "input.md"))
+        case = json.loads(read(os.path.join(base_dir, "case.json")))
+        contract = case.get("output_contract") or {}
+        contract_keys = list(contract.keys())
+
+        baseline_text = read(os.path.join(ROOT, "examples", "gain", "baseline_no_skill.md"))
+        baseline_cmp = polish_guard.compare_texts(orig, baseline_text)
+
+        res = json.loads(read(os.path.join(base_dir, "result.json")))
+        skill_cmp = reports.get("minimal", {}).get("compare") or polish_guard.compare_texts(
+            orig, read(os.path.join(base_dir, "polished.md")), res)
+
+        baseline_cov = [k for k in contract_keys if k == "polished_text"]
+        skill_cov = [k for k in contract_keys if k in res or k in (res.get("contract") or {})]
+        baseline_sents = baseline_cmp["stats"]["sentences_revised"]
+        baseline_changed = baseline_cmp["stats"]["changed_sentences"]
+
+        gain = {
+            "protocol": {
+                "input": "examples/minimal/input.md",
+                "baseline": "same model, no skill prompt, returned polished text only",
+                "experiment": "SKILL.md six-step procedure",
+                "measure": "scripts/polish_guard.py compare/check",
+            },
+            "contract": {
+                "declared_fields": contract_keys,
+                "baseline_covered": baseline_cov,
+                "skill_covered": skill_cov,
+                "baseline_coverage": "%d/%d" % (len(baseline_cov), len(contract_keys)),
+                "skill_coverage": "%d/%d" % (len(skill_cov), len(contract_keys)),
+            },
+            "traceability": {
+                "baseline_edits": 0,
+                "skill_edits": len(res.get("edits") or []),
+                "sentences": baseline_cmp["stats"]["sentences_original"],
+                "baseline_changed_sentences": baseline_changed,
+                "skill_changed_sentences": skill_cmp["stats"]["changed_sentences"],
+            },
+            "conservation": {
+                "baseline_hard_violations": baseline_cmp["stats"]["violations_hard"],
+                "baseline_kinds": sorted({v["kind"] for v in baseline_cmp["violations"]}),
+                "skill_hard_violations": skill_cmp["stats"]["violations_hard"],
+                "skill_declared_hedge_changes": len(res.get("hedge_changes") or []),
+            },
+            "limits": [
+                "single synthetic input, single baseline run; not a statistical claim",
+                "not the platform's hidden cases and not an official score",
+            ],
+            "status": "ok" if (baseline_cmp["stats"]["violations_hard"] >= 1 and skill_cmp["stats"]["violations_hard"] == 0) else "weak",
+        }
+        log.append("gain: baseline hard=%d %s | skill hard=%d | contract %s vs %s" % (
+            gain["conservation"]["baseline_hard_violations"],
+            gain["conservation"]["baseline_kinds"],
+            gain["conservation"]["skill_hard_violations"],
+            gain["contract"]["baseline_coverage"],
+            gain["contract"]["skill_coverage"],
+        ))
+        if gain["status"] != "ok":
+            log.append("gain: NOTE baseline did not trip the gate on this sample; report stays honest")
+    except Exception as exc:  # noqa: BLE001
+        failures.append("gain measurement crashed: %s" % exc)
 
     env = {
         "python": sys.version.split()[0],
@@ -143,10 +236,11 @@ def main():
 
     manifest = {
         "skill": "academic-polish",
-        "version": "2.0.0",
+        "version": "2.1.0",
         "challenge_id": "product-arena-02-7051d92d",
         "entrypoint": "SKILL.md",
         "guard": "scripts/polish_guard.py",
+        "schema": "schema/result.schema.json",
         "files": files,
         "file_count": len(files),
         "total_bytes": sum(f["bytes"] for f in files),
@@ -158,17 +252,22 @@ def main():
     log.append("wrote results/skill_manifest.json (%d files, %d bytes)" % (
         manifest["file_count"], manifest["total_bytes"]))
 
+    with open(os.path.join(ROOT, "results", "gain.json"), "w", encoding="utf-8") as fh:
+        json.dump(gain, fh, ensure_ascii=False, indent=2)
+        fh.write("\n")
+    log.append("wrote results/gain.json")
+
     validation = {
         "skill": "academic-polish",
-        "version": "2.0.0",
+        "version": "2.1.0",
         "entrypoint": "src/reproduce.py",
         "environment": env,
         "checks": {
             "required_files": {"status": "ok" if not missing else "failed", "missing": missing},
             "frontmatter": {"status": "ok" if fm and fm.get("name") and fm.get("description") else "failed"},
             "selftest": st,
-            "example_compare": cmp_rep,
-            "example_check": chk_rep,
+            "examples": reports,
+            "gain": gain,
         },
         "status": "ok" if not failures else "failed",
         "failures": failures,
