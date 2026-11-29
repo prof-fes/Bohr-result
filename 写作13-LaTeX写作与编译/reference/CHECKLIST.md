@@ -33,7 +33,8 @@
 - [ ] `artifacts.main_tex` 指向真实文件，且 `C09` 哈希一致（交付 = 被编译）
 - [ ] 交付目录里有 `.tex`（不是只有 PDF/截图）
 - [ ] 子目录结构保持（`paper/main.tex` 交付后仍在 `paper/`）
-- [ ] `changes.diff` 存在且能被 `git apply -R` 回滚（compose 模式除外，已在 V06 说明）
+- [ ] `changes.diff` 存在且能被 `git apply -R` 回滚（compose 模式除外，已在 V06 说明；
+      随包示例里它叫 `changes_diff.txt`，因为平台不收 `.diff`）
 
 ### 复现得了
 
@@ -57,8 +58,10 @@
 - [ ] `SKILL.md` 写清：用途、适用条件、调用方式、输入输出、异常处理
 - [ ] `README.md` 写清：安装、依赖版本、路径、来源、使用条件
 - [ ] `reference/` 有设计、方法、输出契约、错误目录、排错、验证、本清单
-- [ ] `examples/minimal/` 有输入（`case.json`/`task.md`/`main.tex`/`styles/`/`refs.bib`）、
+- [ ] `examples/minimal/` 有输入（`case.json`/`task.md`/`refs.bib`，`main.tex` 与 `styles/` 由 `run.sh` 物化）、
       调用方式（`run.sh`）、**标明为示例**的输出（`example_output/README.md`）
+- [ ] 包内文件类型只在平台实测通过的白名单里（`.md/.py/.json/.sh/.txt/.csv/.bib`）——
+      `.log` 与 `.diff` 都已被平台拒绝过，`selftest` 第 34 条会扫这一项
 - [ ] 资源限制：≤50 个 UTF-8 文本文件、单文件 ≤500 KB、总量 ≤2 MB、无符号链接
 - [ ] 没有点文件、`__pycache__`、`.pyc`、二进制
 

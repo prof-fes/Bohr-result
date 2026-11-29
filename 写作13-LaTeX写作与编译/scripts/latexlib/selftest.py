@@ -692,6 +692,35 @@ def t_catalog_matches(tmp, log):
     return "%d signatures matched" % len(cases)
 
 
+def materialise_example(run_sh_path, dst):
+    """Rebuild the example case from the heredocs inside run.sh.
+
+    The example ships its .tex/.sty as shell heredocs (the platform rejects
+    those extensions as Skill resources), so this is the only way to test that
+    the shipped example still describes a case the skill can actually fix.
+    """
+    text, _ = textutil.read_text(run_sh_path, "")
+    if not text:
+        raise Failure("run.sh is empty")
+    pattern = re.compile(r"cat > \"\$CASE/([^\"]+)\" <<'([A-Z]+)'\n(.*?)\n\2\n",
+                         re.S)
+    found = pattern.findall(text)
+    if not found:
+        raise Failure("run.sh contains no heredoc materialisation")
+    for rel, _tag, body in found:
+        path = os.path.join(dst, rel.replace("/", os.sep))
+        d = os.path.dirname(path)
+        if d:
+            os.makedirs(d, exist_ok=True)
+        textutil.write_text(path, body + "\n")
+    src = os.path.dirname(os.path.abspath(run_sh_path))
+    for name in ("case.json", "task.md", "refs.bib"):
+        p = os.path.join(src, name)
+        if os.path.isfile(p):
+            textutil.write_text(os.path.join(dst, name), textutil.read_text(p, "")[0])
+    return dst, [rel for rel, _t, _b in found]
+
+
 def t_frontmatter(tmp, log):
     """The packaged SKILL.md must carry parseable YAML frontmatter.
 
@@ -723,20 +752,39 @@ def t_frontmatter(tmp, log):
     _ok("name" in keys and "description" in keys, "frontmatter needs name and description")
     _ok(len(keys["description"]) > 100, "description is too short to trigger the skill")
 
-    # The platform precheck refuses some plain-text extensions as Skill
-    # resources - ".log" was rejected on 2026-11-29 with
-    # "unsupported Skill resource: build_compile.log".  Shipping a compile log
-    # inside a LaTeX skill is an easy mistake, so the package is checked here.
-    banned = {".log", ".aux", ".blg", ".bbl", ".out", ".toc"}
+    # The platform precheck refuses file types outside its allow-list, and it
+    # reports one offending type per round: ".log" was rejected on 2026-11-29,
+    # then ".diff" on the next attempt.  Only these extensions have ever passed
+    # for this account, so the package is held to exactly that set.
+    allowed = {".md", ".py", ".json", ".sh", ".txt", ".csv", ".bib"}
     offenders = []
     for dirpath, dirnames, filenames in os.walk(root):
         dirnames[:] = [d for d in dirnames if d not in ("__pycache__", ".git")]
         for name in filenames:
-            if os.path.splitext(name)[1].lower() in banned:
+            ext = os.path.splitext(name)[1].lower()
+            if ext not in allowed:
                 offenders.append(os.path.relpath(os.path.join(dirpath, name), root))
-    _ok(not offenders, "package contains platform-rejected resource types: %s" % offenders[:4])
-    return "name=%s description=%d chars, %d banned-type files" % (
-        keys["name"], len(keys["description"]), len(offenders))
+    _ok(not offenders, "package contains file types the platform may reject: %s" % offenders[:4])
+
+    # and the shipped example must still be a case the skill can fix
+    run_sh = os.path.join(root, "examples", "minimal", "run.sh")
+    detail = ""
+    if os.path.isfile(run_sh):
+        case_dir = os.path.join(tmp, "pkg_example_case")
+        case_dir, made = materialise_example(run_sh, case_dir)
+        out = os.path.join(tmp, "pkg_example_out")
+        pipeline.run(case_dir, out, os.path.join(tmp, "pkg_example_work"),
+                     {"mock_engine": _mock_path(tmp), "max_rounds": 3, "max_passes": 3})
+        res = textutil.read_json(os.path.join(out, "result.json"), {}) or {}
+        applied = [c for c in res.get("changes") or [] if c.get("applied")]
+        _ok((res.get("build") or {}).get("ok"),
+            "the shipped example does not compile: %s" % res.get("status_reasons"))
+        _ok(len(applied) == 4,
+            "the shipped example should need exactly 4 repairs, got %s"
+            % [c.get("action") for c in applied])
+        detail = ", example materialises %s and needs %d repairs" % (made, len(applied))
+    return "name=%s description=%d chars, %d off-allowlist files%s" % (
+        keys["name"], len(keys["description"]), len(offenders), detail)
 
 
 CHECKS = [
@@ -773,7 +821,7 @@ CHECKS = [
     ("engine: real TeX smoke test (when installed)", t_real_engine_smoke),
     ("catalog: every error signature is a valid regex", t_catalog_regexes),
     ("catalog: known TeX messages map to the right category", t_catalog_matches),
-    ("package: SKILL.md frontmatter parses, no rejected resource types", t_frontmatter),
+    ("package: SKILL.md frontmatter parses, only accepted resource types", t_frontmatter),
 ]
 
 

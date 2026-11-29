@@ -59,12 +59,13 @@ examples/minimal/            # 最小调用示例（输入 + 调用方式 + 标�
 
 ```bash
 SKILL=$PWD
-python3 "$SKILL/scripts/latexforge.py" run   --input "$SKILL/examples/minimal" --out /tmp/out --work /tmp/work
+SKILL="$SKILL" OUT=/tmp/out WORK=/tmp/work bash "$SKILL/examples/minimal/run.sh"
 python3 "$SKILL/scripts/latexforge.py" verify --result /tmp/out/result.json
 ```
 
 示例案例里放了四类真实缺陷（工程自带 `.sty` 在子目录、`\textbf{` 未闭合、`µ` 在 pdfLaTeX 下无字形、图片缺失），
 `run` 会逐条定位并修复，`compile_report.md` 里能看到改动与理由。
+示例的 `.tex` / `.sty` 由 `run.sh` 在运行时写成（原因见 `examples/minimal/README.md`）。
 
 ## 维护
 

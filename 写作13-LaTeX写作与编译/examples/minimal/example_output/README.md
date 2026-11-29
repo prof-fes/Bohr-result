@@ -3,10 +3,7 @@
 本目录由下面这条命令**真实生成**，用来演示接口与完整流程：
 
 ```bash
-python3 scripts/latexforge.py run \
-    --input examples/minimal \
-    --out   examples/minimal/example_output \
-    --work  work/ex_work
+bash examples/minimal/run.sh       # SKILL=... OUT=... WORK=... 可覆盖
 ```
 
 ## 读这份示例前必须知道的三件事
@@ -38,12 +35,16 @@ python3 scripts/latexforge.py run \
 |---|---|
 | `errors.csv` | `stage=static` 三行（`LF201`/`LF218`/`LF212`）+ `stage=tex` 一行（`LF101`）：预检与真实日志互补 |
 | `fixes.csv` | 4 处改动，每处含 `confidence`、`reason`、before/after |
-| `changes.diff` | 4 个 hunk，可 `git apply -R` 回滚 |
+| `changes_diff.txt` | 4 个 hunk 的 unified diff，可 `git apply -R` 回滚（`.txt` 后缀见下方说明） |
 | `checks.csv` | `C01`–`C10` 全 pass（10/10） |
 | `gaps.csv` | 1 条：图片缺失，需要作者提供原图 |
 | `compile_report.md` | 人读版本：状态、根因、检查、改动、缺口、复现命令 |
+| `main_tex.txt` | 交付源码本身（运行时叫 `main.tex`）：作者的源文件 + 4 处改动，没有插 `\listfiles` |
 | `result.json` | 契约：9 个 `output_contract.fields` 全部路由成功，`missing` 为空 |
-| `main.tex` | 交付源码 = 作者的源文件 + 4 处改动；没有为了方便调试插入的 `\listfiles` |
+
+`changes_diff.txt` / `main_tex.txt` 在真实运行里分别叫 `changes.diff` 与 `main.tex`。
+改名只是因为平台拒绝白名单外的 Skill 资源扩展名（`.diff` 已被实测拒绝），
+内容一字未改——`result.json.artifacts` 里记的仍是运行时的真实文件名。
 
 示例输入只有 4 处缺陷，是刻意做小的：它演示**怎么判断**，不演示"覆盖所有错误类型"——
 后者看 `scripts/latexforge.py bench` 的 8 个用例。
