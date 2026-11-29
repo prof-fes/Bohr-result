@@ -1,157 +1,131 @@
 # Design notes
 
-Why the pipeline is shaped this way, and what was rejected.
+This file records the decisions behind `paper-translate` 2.0.0 and, where it
+matters, the alternative that was rejected. It is written for the next person who
+has to change the skill, not for marketing.
 
-## 1. The problem, stated honestly
+## 1. The skill translates nothing
 
-A base agent asked to translate a paper fails in five specific ways, and only one
-of them is about vocabulary:
+**Decision.** The scripts never call a model. They segment, plan, ingest, check
+and assemble; the target text always comes from the agent or a human.
 
-| failure | what it looks like | why it happens |
-|-|-|-|
-| paragraph drift | a paragraph disappears at a page break; two paragraphs arrive merged | the agent reads a linearization, not the layout |
-| term drift | "attention" is 注意力 in §1 and 关注 in §4 | a prompt-level glossary is a suggestion |
-| fact drift | `N = 6` becomes `N`, `[13]` disappears, "cannot" becomes "can" | nothing checks |
-| unverifiable output | "see section 3" with no page or box | the output shape has no anchor |
-| invented completeness | a scanned page is summarized from context | no honest failure path |
+**Why.** An MT call inside the skill would be invisible in the evidence: the
+result would claim a translation but nobody could tell which paragraph came from
+which request, and a failing batch would look like a successful run. Keeping the
+model outside means every target string is traceable to one batch file and one
+unit id, and the check layer can be honest about what it verified.
 
-The design follows from that: make the deterministic parts deterministic, give the
-model a self-contained job, and make every remaining claim checkable.
+**Rejected.** Bundling a small local MT model (impossible in a 50-file, 2 MB text
+bundle), or calling a translation API (non-reproducible, needs credentials).
 
-## 2. Division of labour
+## 2. A glossary row is a constraint with an authority
 
-```
-code:  find paragraphs, keep ids stable, extract terms, plan batches,
-       verify numbers/citations/terms, assemble evidence
-model: produce the target language
-```
+**Decision.** Every row has a `status` (`locked`, `keep`, `proposed`, `rejected`)
+and an `authority` (`case`, `agent`, `seed`, `discovered`). A violation of a
+`case`/`agent` row is an error; a violation of a `seed`/`discovered` row is a
+warning.
 
-The alternative — have the code call a translation API — is rejected because the
-skill has to run with no network and no model of its own. The alternative of
-letting the model do segmentation too is rejected because a model that also
-chooses the paragraph boundaries can hide a lost paragraph inside a fluent output.
+**Why.** The task's own wording is "术语表能否被真正执行而不是写在提示里". A
+check that only fires when a human locked the term is enforceable; a check that
+fires on every machine guess produces noise, and noise is how term checks get
+disabled. The authority column keeps both: the machine may suggest, the
+declaration blocks.
 
-## 3. Unit identity
+**Rejected.** Enforcing every match of the seed glossary. The seed contains
+debatable renderings (`dropout` → 随机失活 vs `Dropout`, `baseline` → 基线 vs
+基准); enforcing them would turn a legitimate stylistic choice into a failure.
 
-Units are `U0001…` in reading order, assigned once and never recomputed from
-content. Consequences that matter:
+## 3. Overlap resolution instead of "longest match wins"
 
-* `coverage.missing` is a real count, not a guess: a paragraph either has a unit
-  or the extraction never produced it (reported separately).
-* Batch payloads never carry a renumber, so an interrupted run resumes.
-* Evidence anchors (`page`, `bbox`, `section`) ride along, so `bilingual.md` can
-  point at a box on a page.
+**Decision.** A term whose every occurrence sits inside a longer term's match is
+marked `covered_by` and is not enforced separately.
 
-Rejected: hashing paragraph text for ids. Stable under re-segmentation, but a
-changed hyphen would produce a "new" paragraph and silently orphan the old
-translation.
+**Why.** `convolutional` inside `convolutional neural network` is the normal case,
+not a bug: requiring 卷积 *and* 卷积神经网络 in the same paragraph is a
+contradiction (卷积神经网络 does not contain the standalone word 卷积). Only when a
+shorter term also occurs *outside* the longer match is it enforced on its own.
 
-## 4. Segmentation
+## 4. Lines are grouped by vertical band, not by baseline
 
-The bundled engine reconstructs reading order from glyph geometry: gutters split
-columns, baselines group lines, font size and case mark headings and captions.
-Measured on this machine (python 3.12, standard library only):
+**Decision.** The PDF reader assigns a glyph run to the line whose vertical
+centre is within a tolerance of the run's centre, and orders runs inside the line
+by x.
 
-| document | pages | units | paragraphs | median paragraph |
-|-|-|-|-|-|
-| Attention Is All You Need (arXiv 1706.03762) | 15 | 221 | 145 | 184 chars |
-| BERT (arXiv 1810.04805) | 16 | 497 | 438 | 54 chars |
+**Why.** Baseline equality looks correct until the first superscript: `[13]`
+comes back as `[` `]` plus a stray `13` two lines above, `N = 6` splits into `N`,
+`= 6`, and `Sublayer(x)` becomes `Sublaye` + `r(x)`. That is not cosmetic - the
+paragraph text is then wrong, and every downstream check compares against wrong
+source text. The tolerance also folds inline math back into its sentence.
 
-BERT's PDF comes back mostly as single-line blocks — the engine's line grouping
-does not hold on that layout. The skill repairs it with a geometry pass (left-edge
-discipline, line-gap vs paragraph-gap, ragged-right sentence ends, bullet bodies),
-which took it from 1113 to 497 units. That pass is deliberately conservative:
+**Rejected.** "Sort all glyphs by y then x and concatenate" - it silently
+interleaves two columns and mangles every formula.
 
-* a left edge moving **right** starts a new paragraph (an indent), so an indented
-  opening line is not mistaken for a continuation;
-* a gap wider than half the font size is a paragraph gap, not line spacing;
-* a short line ending in `.` ends a paragraph even at small gaps;
-* bullet-led lines keep the body lines that follow them.
+## 5. Two-column reading order by bands
 
-Rejected: reflowing with PyMuPDF, which merges better on some PDFs. It is an
-optional dependency that may be absent at evaluation time, and a second backend
-would give two different paragraph sets for the same paper — the alignment
-guarantee would then depend on which one ran.
+**Decision.** Detect a gutter in the middle 30% of the page; split the page into
+horizontal bands at full-width lines (title, abstract, full-width figures);
+inside a band read the left column before the right.
 
-Two duplications are removed on purpose: an abstract detected as both front matter
-and body paragraph (which would otherwise be translated twice and counted twice),
-and a title arriving as both front matter and first heading.
+**Why.** A naive left-column-then-right-column page order breaks on the standard
+scientific layout, where the abstract spans both columns and the body starts
+below it. Band splitting handles both without a layout model.
 
-Figure labels (short strings inside a small image region) are kept out of the
-translation: translating "Pre-training" or "System Dev Test" out of a diagram
-produces fragments no reader can place. The region guard requires the box to cover
-less than 35% of the page, because some engines report a whole-page box around a
-figure plus its caption, and dropping that would delete real text.
+## 6. Untranslated is a coverage gap, not a check error
 
-## 5. Glossary as a constraint system
+**Decision.** A paragraph with no target text is reported as `untranslated`, is
+counted in `coverage` and `uncertainty`, and does **not** increment the error
+count.
 
-A term is a row with a status, and only `locked`/`keep` rows are enforced. Three
-decisions make enforcement fair:
+**Why.** Conflating "not done yet" with "wrong" makes the summary useless: a
+first `run` with zero translations would report 238 errors. The status machine
+uses coverage for completeness and errors for quality, which is also how
+`verify` can assert "status ok implies every paragraph translated and zero
+errors".
 
-**Overlap resolution.** Enforcing `convolutional` → 卷积的 *and*
-`convolutional neural network` → 卷积神经网络 is unsatisfiable: the second does not
-contain the first. A term is therefore only enforced if it has an occurrence
-outside a longer enforced term. Partial coverage keeps it (so a standalone
-"convolutional layers" is still covered), full coverage marks it `covered_by` and
-drops it from enforcement. This is computed per paragraph, not just globally,
-because coverage differs between paragraphs.
+## 7. The budget is planned up front, in priority order
 
-**Debatable renderings are not auto-locked.** The seed glossary marks rows whose
-note starts with `confirm` (e.g. whether *Transformer* stays in Latin script).
-`--accept` skips them: they stay suggestions in the payload. A glossary that
-silently locks a reviewer's least favourite rendering is worse than no glossary.
+**Decision.** `--max-batches` (default 10) × `--chars-per-batch` (default 2800)
+is the whole budget. The planner packs title, abstract, headings and captions
+first, then body paragraphs in reading order, and records the deferred ids.
 
-**`keep` is a first-class status.** Many terms must stay in Latin script (BLEU,
-softmax, ReLU, model names). Encoding that as `target = ""` would look like a
-missing translation; `keep` says "the source form must appear", and it is checked.
+**Why.** A skill that plans "one batch per page" and discovers the request cap
+half-way through delivers nothing but a truncated paper. Spending the budget on
+the parts that carry terminology and structure means a partial result is still
+useful, and `plan.deferred_ids` makes the truncation auditable.
 
-## 6. Batching against a fixed request budget
+## 8. Text-only artifacts
 
-The harness budget is a fixed number of model requests, so one batch is one
-request and the plan must fit. Defaults (`--max-chars 5000`, `--max-units 10`)
-target that. `--max-batches 40` is a hard-ish cap: over it, the planner repacks at
-a larger character size and logs the fact. A section change is a *soft* break — it
-only splits a batch that is already reasonably full, because splitting on every
-heading produced one request per heading (96 batches for a 15-page paper).
+**Decision.** Every submitted file is UTF-8 text; the PDF reader is bundled
+source rather than a dependency; `bilingual.docx` is written only if
+`python-docx` happens to be installed.
 
-Context carried into each batch: the glossary subset that actually applies to its
-units, plus the previous paragraph's source and target tails, so a continuation
-across a page break reads continuously. Batch payloads are patched in place when
-the glossary changes, so locking a term after batch 3 never requires redoing
-batches that are already done.
+**Why.** The platform's Skill resource precheck accepts a narrow set of
+extensions (`.md .py .json .sh .txt .csv .bib`) and rejects binaries, caches and
+dot-files. A skill that needs `pip install` at evaluation time is a skill that
+fails when the network does. The optional Word export is a convenience, never a
+requirement.
 
-## 7. What is checked, and why string tests
+## 9. Idempotency and resume
 
-Each rule is a stated string test, not a model judgement, so a reviewer can audit
-it: numbers as a multiset (so reordering is fine, dropping is not), citations by
-their bracket contents, references by the localised marker plus the number
-(`Figure 2` → 图 2), formula tokens verbatim, negation by cue counts, terms by the
-locked target string.
+**Decision.** `prepare` writes a manifest; `apply` merges translation files into
+it without ever deleting earlier work; `assemble` rebuilds every deliverable from
+the manifest in under a second; `verify` re-reads from disk.
 
-The trade-off is explicit: a fluent mistranslation that keeps every number and
-citation passes. That is why the report has a "what these checks cannot tell you"
-section and why `review_queue.csv` exists. Claiming more than that would be
-dishonest and would also make the checks useless — a reviewer who cannot tell what
-a pass means cannot trust a failure either.
+**Why.** The realistic failure mode is "the budget ran out in the middle". Merging
+(never deleting) means re-running `prepare` on the same document resumes; a
+changed document (different source hash) drops the stale translations explicitly
+and says so in the log.
 
-Severity was tuned on real text: `while` only counts as a contrast cue mid-sentence
-(`work performed while at Google` is temporal), single-letter units (`m`, `s`, `g`)
-were dropped from unit protection because `2 Method` is not a measurement, and
-number extraction runs as a multiset so `1,000` and `1000` agree.
+## 10. What was deliberately left out
 
-## 8. Verbatim policies
-
-| kind | policy | why |
-|-|-|-|
-| author list | verbatim | transliterating names breaks citation search |
-| reference list | verbatim by default | a translated reference cannot be resolved; `--translate-references` if asked |
-| display formula | verbatim | the translation of a formula is the formula |
-| table | translate header and prose cells, keep numeric cells | a translated number is a wrong number |
-
-## 9. Honest failure
-
-Every stage records instead of raising: unreadable pages, encrypted files, OCR
-availability, repaired cross-references. `status` is `ok` / `partial` / `failed`
-with `status_reasons`, and `partial` names the paragraphs at fault. A page with no
-text layer is reported in `uncertainty` and left untranslated — it is never
-reconstructed from context.
+* **OCR.** A scanned PDF is reported with its page numbers; guessing text from a
+  bitmap and calling it a translation would be fabrication.
+* **Sentence-level alignment of the target.** Translators legitimately merge and
+  split sentences; the skill records source sentence ids and reports a
+  sentence-count drift as a warning instead of pretending to align.
+* **Table reconstruction.** Table rows are kept as `a | b | c` text and their
+  numbers are checked; re-laying-out a table without its original geometry is a
+  separate problem.
+* **Automatic repair of a wrong Chinese rendering.** `--repair` only replaces a
+  term that was left verbatim in the target. Replacing one Chinese rendering with
+  another is a judgement call, so it goes to the review queue.

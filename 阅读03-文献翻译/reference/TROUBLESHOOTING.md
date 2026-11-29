@@ -1,77 +1,54 @@
 # Troubleshooting
 
-Symptom → cause → fix. Start with `python3 scripts/translate.py probe` and read
-`run.log`: every decision the skill made is written there with a timestamp.
+Symptom → cause → fix, in the order the failures actually happen.
 
-## Nothing to translate
+## Input
 
-| symptom | cause | fix |
+| Symptom | Cause | Fix |
 |-|-|-|
-| exit 2, "nothing to translate" | no PDF/DOCX/PPTX/TXT/MD found | pass `--doc path`, or put the document in the input directory |
-| exit 2, "no text could be extracted" | every page is a scan | provide a text-layer PDF; a scanned page is reported in `uncertainty`, never guessed |
-| `prepare` says a run already exists | it protects existing translations | `--force` rebuilds (translations survive, they are keyed by unit id) |
+| `status: failed`, `no readable material` | the case names a file that does not exist and the input directory holds no PDF/DOCX/MD/TXT | check `case.json` `inputs`; the skill logs the missing path |
+| `status: failed`, `encrypted` | the PDF has `/Encrypt` and no empty user password | provide an unlocked copy; the skill never guesses |
+| `pages without extractable text: 1,2,3` | the PDF is a scan | supply a text-layer PDF (run OCR yourself first); a partial result is honest, invented text is not |
+| the wrong file was translated | the input directory held several documents and the case declared none | declare the material in `case.json`; instruction files (`task.md`, `README.md`) are skipped automatically |
+| `DOCX unreadable` | the file is `.doc` with a .docx extension, or a broken zip | convert to a real `.docx` |
 
-## Segmentation looks wrong
+## Segmentation
 
-| symptom | cause | fix |
+| Symptom | Cause | Fix |
 |-|-|-|
-| hundreds of very short units | the engine returned single-line blocks | the geometry pass handles most cases; check `run.log` unit count. If still fragmented, `--max-units` will not help — report it, and translate the affected section with a scope |
-| two paragraphs merged into one | paragraph gap smaller than half the font size | lower the gap test only if you are sure; merging is safer than splitting for translation quality |
-| a paragraph is lost at a page break | it is not lost: the unit carries `continued_from`/`continues_to` | look at the neighbouring unit in `bilingual.md` |
-| abstract appears twice | front matter duplicated a body paragraph | the skill deduplicates it; if a case still shows it, record the page in `uncertainty` |
-| figure labels were translated | they were longer than 90 chars or outside the image region | acceptable: they are real page text. Figure labels inside small image regions are already excluded |
+| a paragraph is split in the middle | a column change or a large horizontal jump inside the line block | spot-check `bilingual.md` against the PDF; ids stay stable, so the split is consistent downstream |
+| two paragraphs merged | no terminal punctuation at the break and identical geometry | same as above; the merge is recorded in the unit's `joins` |
+| superscripts appear misplaced | a PDF where the raised run is far from its line | the reader folds runs within ±0.6 em; beyond that it cannot tell |
+| the abstract appears twice | running headers that were not repeated enough to be detected | report it; the second copy is visible in `bilingual.md` |
 
-## A check fires and you think it is wrong
+## Translation loop
 
-| check | usual cause | what to do |
+| Symptom | Cause | Fix |
 |-|-|-|
-| `number_extra` on a heading | `2 Method` → `2 方法` keeps the number, which is correct | ignore; it is a warning |
-| `ref_missing` | the reference was translated as "上图" or "前面的表" | write 图 2 / 表 1 / 第 3.1 节 explicitly |
-| `limitation_missing` | "however"/"only"/"except" was smoothed away | restore the contrast; it is a real signal |
-| `negation_missing` | "cannot" became 可以 | fix: this is an error, not a style choice |
-| `formula_token_missing` | `N = 6` written as 六个 | keep the token verbatim |
-| `term_inconsistent` | the locked target changed after translating | fix the named paragraphs, or change the lock with `terms --unlock` |
-| `source_hyphen_join` | the extractor welded `Englishto-German` | translate from context; the warning stays in the queue on purpose |
-| `too_short` / `too_long` | a real omission or a verbose rendering | read the paragraph; the ratio is only a hint |
+| `apply` says `unknown unit id P0042` | the batch file used an id that is not in the manifest (typically a stale file from another document) | delete the stale file, re-run `apply`; a changed source hash drops old translations and logs it |
+| `unreadable JSON` in the problems list | a batch file is truncated or hand-edited | fix the file, re-run `apply`; every other batch is kept |
+| a translation seems ignored | the target was an empty string or only whitespace | write a real string; empty values are rejected on purpose |
+| status stays `partial` after all batches | one paragraph still has no target, or a check error remains | `status --out …` lists the missing ids; `verify` names the failing check |
+| the same run produces different ids | the input document changed | ids are assigned per document; a different PDF is a different numbering |
 
-## Glossary problems
+## Checks
 
-| symptom | cause | fix |
+| Symptom | Cause | Fix |
 |-|-|-|
-| a term is never enforced | status is `proposed` | `terms --set "term=译名"` or `terms --accept` |
-| a term is skipped although locked | it has `covered_by` (every occurrence sits inside a longer term) | intended; enforce the longer term instead |
-| everything violates one term | an unsatisfiable target (e.g. 卷积的 inside 卷积神经网络) | change the target, or `terms --unlock` and rely on the longer phrase |
-| the seed locked a rendering you disagree with | `--accept` ran without review | `terms --unlock <term>` or `terms --set "term=your choice"`, then re-assemble |
+| `number_missing` for a number that is clearly there | the target renders it as a Chinese numeral the skill does not know (above 9999, or with a unit inside) | write the digits, or accept the finding |
+| `number_extra` on a number you produced | the translation added a quantity ("three" where the source has none) | check the sentence; this is exactly the hallucination signal |
+| `term_target_missing` although you used the term | the locked target has a different form (`层归一化` vs `层规范化`) | `terms --set "layer normalization=层归一化"` and re-assemble, or accept the row's target |
+| `term_untranslated` | the English term was left in the target | `assemble --repair` replaces it with the locked target and records the change |
+| `no_target_script` | the paragraph is still English (or only symbols) | translate it; a formula-only paragraph is downgraded to a warning automatically |
+| `citation_missing` for `[3, 5]` | the target merged the range into `[3-5]` | keep the original markers; the check compares ids |
+| `verify` fails on an artifact hash | a deliverable was edited after assembly | re-run `assemble`; `verify` re-reads from disk on purpose |
+| `verify` fails on `coverage's translated count` | `bilingual.csv` and `result.json` disagree | re-run `assemble` (the CSV is generated from the same data) |
 
-## Translation files
+## Budget and harness
 
-| symptom | cause | fix |
+| Symptom | Cause | Fix |
 |-|-|-|
-| `ingest` reports "not valid JSON" | a batch file has prose around the JSON | strip to the object; the schema is in the payload |
-| `ingest` reports unknown unit ids | ids were copied from an older run | re-read `work/batches/*.json`; ids never change inside a run |
-| units still missing after ingest | the file is not under `work/translations/` or not `.json` | move it there |
-| `assemble` still says partial | translations are missing or checks failed | `status_reasons` names the count; `review_queue.csv` names the paragraphs |
-
-## Budget and time
-
-| symptom | cause | fix |
-|-|-|-|
-| "exceeded the 40-request budget; repacked to N" | the plan needed more batches than `--max-batches` | expected on long papers. If N is still large, narrow the scope or raise `--max-batches` and `--max-chars` |
-| a batch is too long for one response | `--max-chars` above 9000 | lower it; the repack never exceeds 9000 |
-| the run is slow | PDF layout analysis dominates (about 1.5 s for 15 pages) | expected; it is CPU-only standard library code |
-
-## Environment
-
-| symptom | cause | fix |
-|-|-|-|
-| `ModuleNotFoundError: pdfkit` | running the script from outside the skill directory | run `python3 scripts/translate.py` from the skill root, or keep `scripts/` on `PYTHONPATH` |
-| `bilingual.docx` missing | `python-docx` not installed | optional; the Markdown and CSV carry the same content, `--no-docx` makes it explicit |
-| Chinese output looks like `????` on Windows | console code page | the skill writes UTF-8 files; view them in an editor, or set `PYTHONIOENCODING=utf-8` |
-| `selftest` fails | the environment or the code was edited | the failing invariant is named; `work/` in the scratch directory holds the fixture |
-
-## Re-running safely
-
-`prepare` never overwrites an existing run unless `--force` is given.
-`ingest`/`assemble`/`verify` are idempotent: they read `work/translations/*.json`,
-rebuild the outputs, and never delete a translation. If a run is truly wedged,
-delete the output directory — the input document is never modified.
+| only the first N batches arrive | `--max-batches` was smaller than the plan | raise it, or narrow `--scope`; `plan.deferred_ids` names what was skipped |
+| `python-docx not installed` in `run.log` | the image has no python-docx | nothing breaks: `bilingual.md`/`bilingual.csv` are the deliverables, `bilingual.docx` is optional |
+| `/app/output` is empty after a crash | the crash happened before `prepare` wrote anything | `run` wraps the pipeline and writes a `failed` result.json with the traceback tail; if the process was killed, check `run.log` |
+| the same document is translated twice | the harness re-ran `prepare` | translations resume from `<out>/work/translations/`; nothing is lost or duplicated |

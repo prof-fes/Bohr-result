@@ -1,13 +1,14 @@
 {
-  "case_id": "example-synthetic-001",
-  "inputs": ["input.md"],
+  "case_id": "minimal-example",
+  "title": "Bilingual translation of a short method note",
   "target_language": "zh",
+  "inputs": ["paper.md"],
+  "glossary": "glossary.csv",
   "output_contract": {
-    "fields": ["translation", "glossary", "status", "uncertainty"]
-  },
-  "glossary": [
-    {"source": "attention", "target": "注意力"},
-    {"source": "encoder", "target": "编码器"}
-  ],
-  "scope": {"sections": ["Method"]}
+    "bilingual_paragraphs": "paragraph id, source, target, evidence",
+    "glossary": "term table actually used",
+    "qa": "checks that ran and findings",
+    "uncertainty": "what could not be determined",
+    "status": "ok / partial / failed"
+  }
 }

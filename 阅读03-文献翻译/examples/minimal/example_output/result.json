@@ -1,0 +1,1313 @@
+{
+ "schema": "paper-translate/result/2",
+ "skill": {
+  "name": "paper-translate",
+  "version": "2.0.0"
+ },
+ "case_id": "minimal-example",
+ "status": "ok",
+ "status_reasons": [],
+ "target_language": "zh",
+ "document": {
+  "path": "D:\\coding\\玻尔挑战赛\\challenges\\product-arena-01-5a9928c1\\submission\\examples\\minimal\\paper.md",
+  "kind": "md",
+  "page_count": null,
+  "source_sha256": "b739c181ec0021c08948fc3a5ad868d459dfce420be045a98a67dc1b9f871ad7",
+  "characters": 869
+ },
+ "task": null,
+ "summary": {
+  "paragraphs": 7,
+  "paragraphs_available": 7,
+  "coverage_rate": 1.0,
+  "terms_enforced": 3,
+  "term_consistency_rate": 1.0,
+  "number_fidelity_rate": 1.0,
+  "citation_fidelity_rate": 1.0,
+  "errors": 0,
+  "warnings": 0
+ },
+ "coverage": {
+  "units_total": 8,
+  "units_translatable": 7,
+  "units_translated": 7,
+  "coverage_rate": 1.0,
+  "char_coverage_rate": 0.8918,
+  "by_kind": {
+   "title": {
+    "total": 1,
+    "translated": 1
+   },
+   "heading": {
+    "total": 3,
+    "translated": 3
+   },
+   "body": {
+    "total": 3,
+    "translated": 3
+   }
+  }
+ },
+ "metrics": {
+  "units_total": 8,
+  "units_translatable": 7,
+  "units_translated": 7,
+  "coverage_rate": 1.0,
+  "source_chars": 869,
+  "covered_source_chars": 775,
+  "translated_chars": 339,
+  "char_coverage_rate": 0.8918,
+  "errors": 0,
+  "warnings": 0,
+  "by_kind": {
+   "title": {
+    "total": 1,
+    "translated": 1
+   },
+   "heading": {
+    "total": 3,
+    "translated": 3
+   },
+   "body": {
+    "total": 3,
+    "translated": 3
+   }
+  },
+  "enforced_terms": 3,
+  "term_occurrences_checked": 3,
+  "term_violations": 0,
+  "term_consistency_rate": 1.0,
+  "numbers_checked": 16,
+  "numbers_missing": 0,
+  "number_fidelity_rate": 1.0,
+  "citations_checked": 3,
+  "citations_missing": 0,
+  "citation_fidelity_rate": 1.0,
+  "refs_checked": 1,
+  "refs_missing": 0,
+  "ref_fidelity_rate": 1.0
+ },
+ "checks": {
+  "errors": 0,
+  "warnings": 0,
+  "numbers_checked": 16,
+  "numbers_missing": 0,
+  "number_fidelity_rate": 1.0,
+  "citations_checked": 3,
+  "citations_missing": 0,
+  "citation_fidelity_rate": 1.0,
+  "refs_checked": 1,
+  "refs_missing": 0,
+  "ref_fidelity_rate": 1.0,
+  "enforced_terms": 3,
+  "term_occurrences_checked": 3,
+  "term_violations": 0,
+  "term_consistency_rate": 1.0
+ },
+ "sections": [
+  {
+   "name": "Front matter",
+   "key": "front",
+   "page": null
+  },
+  {
+   "name": "Abstract",
+   "key": "Abstract",
+   "page": null
+  },
+  {
+   "name": "1 Introduction",
+   "key": "1",
+   "page": null
+  },
+  {
+   "name": "2 Method",
+   "key": "2",
+   "page": null
+  },
+  {
+   "name": "References",
+   "key": "references",
+   "page": null
+  }
+ ],
+ "paragraphs": [
+  {
+   "id": "P0001",
+   "kind": "title",
+   "page": null,
+   "pages": [],
+   "section": "Front matter",
+   "source": "Sparse Routing for Efficient Neural Machine Translation",
+   "target": "稀疏路由：面向高效神经机器翻译",
+   "status": "translated",
+   "evidence": {
+    "page": null,
+    "pages": [],
+    "section": "Front matter",
+    "section_key": "front",
+    "bbox": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "source_sha256": "680a161501bd17a101440a9a5d691ef88d5ab3065e1893701e3737eac2b140ca",
+    "sentence_ids": [
+     "P0001-S1"
+    ]
+   },
+   "checks": {
+    "has_target": true,
+    "cjk_ratio": 0.933,
+    "numbers_missing": [],
+    "numbers_extra": [],
+    "units_missing": [],
+    "citations_missing": [],
+    "refs_missing": [],
+    "formulas_missing": [],
+    "cues": {
+     "negation": {
+      "source_count": 0,
+      "kept": false
+     },
+     "hedge": {
+      "source_count": 0,
+      "kept": false
+     },
+     "limit": {
+      "source_count": 0,
+      "kept": false
+     },
+     "causal": {
+      "source_count": 0,
+      "kept": false
+     },
+     "concessive": {
+      "source_count": 0,
+      "kept": false
+     }
+    },
+    "terms": [],
+    "term_violations": [],
+    "length_ratio": 0.306,
+    "sentence_counts": {
+     "source": 1,
+     "target": 1
+    }
+   },
+   "errors": [],
+   "warnings": []
+  },
+  {
+   "id": "P0002",
+   "kind": "heading",
+   "page": null,
+   "pages": [],
+   "section": "Abstract",
+   "source": "Abstract",
+   "target": "摘要",
+   "status": "translated",
+   "evidence": {
+    "page": null,
+    "pages": [],
+    "section": "Abstract",
+    "section_key": "Abstract",
+    "bbox": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "source_sha256": "d21b4a64a2d8656a0fdf7ab2e89a49164ac504686cfa2a3d442e87c209286330",
+    "sentence_ids": [
+     "P0002-S1"
+    ]
+   },
+   "checks": {
+    "has_target": true,
+    "cjk_ratio": 1.0,
+    "numbers_missing": [],
+    "numbers_extra": [],
+    "units_missing": [],
+    "citations_missing": [],
+    "refs_missing": [],
+    "formulas_missing": [],
+    "cues": {
+     "negation": {
+      "source_count": 0,
+      "kept": false
+     },
+     "hedge": {
+      "source_count": 0,
+      "kept": false
+     },
+     "limit": {
+      "source_count": 0,
+      "kept": false
+     },
+     "causal": {
+      "source_count": 0,
+      "kept": false
+     },
+     "concessive": {
+      "source_count": 0,
+      "kept": false
+     }
+    },
+    "terms": [],
+    "term_violations": [],
+    "length_ratio": 0.25,
+    "sentence_counts": {
+     "source": 1,
+     "target": 1
+    }
+   },
+   "errors": [],
+   "warnings": []
+  },
+  {
+   "id": "P0003",
+   "kind": "body",
+   "page": null,
+   "pages": [],
+   "section": "Abstract",
+   "source": "Sparse mixture routing reduces the compute per token by activating only 2 of 16 experts. On the WMT 2014 English-to-German task we report 27.4 BLEU, which is 1.2 BLEU above the dense baseline [12]. However, we do not observe gains on the low-resource pair [3, 5], where the router collapses to a single expert.",
+   "target": "稀疏混合路由通过仅激活 16 个专家中的 2 个来降低每个词元的计算量。在 WMT 2014 英德翻译任务上，我们报告 27.4 BLEU，比稠密基线高 1.2 BLEU [12]。然而，我们没有在低资源语言对 [3, 5] 上观察到收益，此时路由器退化为单个专家。",
+   "status": "translated",
+   "evidence": {
+    "page": null,
+    "pages": [],
+    "section": "Abstract",
+    "section_key": "Abstract",
+    "bbox": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "source_sha256": "dacbb76bdc60709c1df4a6078ffa745221be7b7545d4f6c2cc3daf6641b73fe5",
+    "sentence_ids": [
+     "P0003-S1",
+     "P0003-S2",
+     "P0003-S3"
+    ]
+   },
+   "checks": {
+    "has_target": true,
+    "cjk_ratio": 0.653,
+    "numbers_missing": [],
+    "numbers_extra": [],
+    "units_missing": [],
+    "citations_missing": [],
+    "refs_missing": [],
+    "formulas_missing": [],
+    "cues": {
+     "negation": {
+      "source_count": 1,
+      "kept": true
+     },
+     "hedge": {
+      "source_count": 0,
+      "kept": false
+     },
+     "limit": {
+      "source_count": 1,
+      "kept": true
+     },
+     "causal": {
+      "source_count": 0,
+      "kept": false
+     },
+     "concessive": {
+      "source_count": 1,
+      "kept": true
+     }
+    },
+    "terms": [
+     "BLEU"
+    ],
+    "term_violations": [],
+    "length_ratio": 0.459,
+    "sentence_counts": {
+     "source": 3,
+     "target": 3
+    }
+   },
+   "errors": [],
+   "warnings": []
+  },
+  {
+   "id": "P0004",
+   "kind": "heading",
+   "page": null,
+   "pages": [],
+   "section": "1 Introduction",
+   "source": "1 Introduction",
+   "target": "1 引言",
+   "status": "translated",
+   "evidence": {
+    "page": null,
+    "pages": [],
+    "section": "1 Introduction",
+    "section_key": "1",
+    "bbox": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "source_sha256": "c9234967b670c32478644b4236ec8fd2f351225696cacbcd0fad1f1838b95170",
+    "sentence_ids": [
+     "P0004-S1"
+    ]
+   },
+   "checks": {
+    "has_target": true,
+    "cjk_ratio": 0.667,
+    "numbers_missing": [],
+    "numbers_extra": [],
+    "units_missing": [],
+    "citations_missing": [],
+    "refs_missing": [],
+    "formulas_missing": [],
+    "cues": {
+     "negation": {
+      "source_count": 0,
+      "kept": false
+     },
+     "hedge": {
+      "source_count": 0,
+      "kept": false
+     },
+     "limit": {
+      "source_count": 0,
+      "kept": false
+     },
+     "causal": {
+      "source_count": 0,
+      "kept": false
+     },
+     "concessive": {
+      "source_count": 0,
+      "kept": false
+     }
+    },
+    "terms": [],
+    "term_violations": [],
+    "length_ratio": 0.231,
+    "sentence_counts": {
+     "source": 1,
+     "target": 1
+    }
+   },
+   "errors": [],
+   "warnings": []
+  },
+  {
+   "id": "P0005",
+   "kind": "body",
+   "page": null,
+   "pages": [],
+   "section": "1 Introduction",
+   "source": "Scaling model capacity improves quality but increases latency. Mixture-of-experts (MoE) models decouple capacity from compute by routing each token to a subset of experts. Figure 2 shows the routing distribution for layer 3. Only 8% of tokens are dropped in our setup, unlike prior work [7] which dropped up to 25%.",
+   "target": "扩大模型容量能提升质量，但会增加延迟。专家混合 模型通过将每个词元路由到一部分专家，使容量与计算量解耦。图 2 展示了第 3 层的路由分布。在我们的设置中只有 8% 的词元被丢弃，而有别于先前工作 [7] 最多丢弃 25%。",
+   "status": "translated",
+   "evidence": {
+    "page": null,
+    "pages": [],
+    "section": "1 Introduction",
+    "section_key": "1",
+    "bbox": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "source_sha256": "461c0d8ebf38a3945f370639d19378638562c5f116aea9c27f7ed6567a4f9d6c",
+    "sentence_ids": [
+     "P0005-S1",
+     "P0005-S2",
+     "P0005-S3",
+     "P0005-S4"
+    ]
+   },
+   "checks": {
+    "has_target": true,
+    "cjk_ratio": 0.833,
+    "numbers_missing": [],
+    "numbers_extra": [],
+    "units_missing": [],
+    "citations_missing": [],
+    "refs_missing": [],
+    "formulas_missing": [],
+    "cues": {
+     "negation": {
+      "source_count": 0,
+      "kept": false
+     },
+     "hedge": {
+      "source_count": 0,
+      "kept": false
+     },
+     "limit": {
+      "source_count": 2,
+      "kept": true
+     },
+     "causal": {
+      "source_count": 0,
+      "kept": false
+     },
+     "concessive": {
+      "source_count": 1,
+      "kept": true
+     }
+    },
+    "terms": [
+     "mixture-of-experts"
+    ],
+    "term_violations": [],
+    "length_ratio": 0.385,
+    "sentence_counts": {
+     "source": 4,
+     "target": 4
+    }
+   },
+   "errors": [],
+   "warnings": []
+  },
+  {
+   "id": "P0006",
+   "kind": "heading",
+   "page": null,
+   "pages": [],
+   "section": "2 Method",
+   "source": "2 Method",
+   "target": "2 方法",
+   "status": "translated",
+   "evidence": {
+    "page": null,
+    "pages": [],
+    "section": "2 Method",
+    "section_key": "2",
+    "bbox": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "source_sha256": "ab9ec6102dcef9a1b4bb3daced4124625d8072411c3a0619229afa9be7ebee76",
+    "sentence_ids": [
+     "P0006-S1"
+    ]
+   },
+   "checks": {
+    "has_target": true,
+    "cjk_ratio": 0.667,
+    "numbers_missing": [],
+    "numbers_extra": [],
+    "units_missing": [],
+    "citations_missing": [],
+    "refs_missing": [],
+    "formulas_missing": [],
+    "cues": {
+     "negation": {
+      "source_count": 0,
+      "kept": false
+     },
+     "hedge": {
+      "source_count": 0,
+      "kept": false
+     },
+     "limit": {
+      "source_count": 0,
+      "kept": false
+     },
+     "causal": {
+      "source_count": 0,
+      "kept": false
+     },
+     "concessive": {
+      "source_count": 0,
+      "kept": false
+     }
+    },
+    "terms": [],
+    "term_violations": [],
+    "length_ratio": 0.429,
+    "sentence_counts": {
+     "source": 1,
+     "target": 1
+    }
+   },
+   "errors": [],
+   "warnings": []
+  },
+  {
+   "id": "P0007",
+   "kind": "body",
+   "page": null,
+   "pages": [],
+   "section": "2 Method",
+   "source": "We use top-2 gating with a load-balancing loss of 0.01. The hidden size is d_model = 1024 and the number of heads is h = 8. The gate computes softmax(W x), and we clamp the router logits to [-10, 10] to avoid overflow.",
+   "target": "我们使用 top-2 门控，负载均衡损失为 0.01。隐藏维度为 d_model = 1024，注意力头数为 h = 8。门控计算 softmax(W x)，我们将路由 logits 截断到 [-10, 10] 以避免溢出。",
+   "status": "translated",
+   "evidence": {
+    "page": null,
+    "pages": [],
+    "section": "2 Method",
+    "section_key": "2",
+    "bbox": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "source_sha256": "7c9feec5a111c38be4a95872f3fd8371569b257b388b887f75835a58752c7894",
+    "sentence_ids": [
+     "P0007-S1",
+     "P0007-S2",
+     "P0007-S3"
+    ]
+   },
+   "checks": {
+    "has_target": true,
+    "cjk_ratio": 0.427,
+    "numbers_missing": [],
+    "numbers_extra": [],
+    "units_missing": [],
+    "citations_missing": [],
+    "refs_missing": [],
+    "formulas_missing": [],
+    "cues": {
+     "negation": {
+      "source_count": 0,
+      "kept": false
+     },
+     "hedge": {
+      "source_count": 0,
+      "kept": false
+     },
+     "limit": {
+      "source_count": 0,
+      "kept": false
+     },
+     "causal": {
+      "source_count": 0,
+      "kept": false
+     },
+     "concessive": {
+      "source_count": 0,
+      "kept": false
+     }
+    },
+    "terms": [
+     "load-balancing loss"
+    ],
+    "term_violations": [],
+    "length_ratio": 0.545,
+    "sentence_counts": {
+     "source": 3,
+     "target": 3
+    }
+   },
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "glossary": [
+  {
+   "term_id": "G001",
+   "source": "mixture-of-experts",
+   "target": "专家混合",
+   "status": "locked",
+   "kind": "concept",
+   "note": "declared by the case",
+   "occurrences": 1,
+   "pages": [],
+   "authority": "case",
+   "covered_by": "",
+   "unit_ids": [
+    "P0005"
+   ]
+  },
+  {
+   "term_id": "G002",
+   "source": "load-balancing loss",
+   "target": "负载均衡损失",
+   "status": "locked",
+   "kind": "concept",
+   "note": "declared by the case",
+   "occurrences": 1,
+   "pages": [],
+   "authority": "case",
+   "covered_by": "",
+   "unit_ids": [
+    "P0007"
+   ]
+  },
+  {
+   "term_id": "G003",
+   "source": "BLEU",
+   "target": "BLEU",
+   "status": "keep",
+   "kind": "metric",
+   "note": "metric name kept verbatim",
+   "occurrences": 2,
+   "pages": [],
+   "authority": "case",
+   "covered_by": "",
+   "unit_ids": [
+    "P0003"
+   ]
+  }
+ ],
+ "uncertainty": [],
+ "changes": [
+  {
+   "action": "term_repaired",
+   "unit_id": "P0005",
+   "term": "mixture-of-experts",
+   "before": "Mixture-of-experts",
+   "after": "专家混合"
+  }
+ ],
+ "sources": [
+  {
+   "path": "D:\\coding\\玻尔挑战赛\\challenges\\product-arena-01-5a9928c1\\submission\\examples\\minimal\\paper.md",
+   "sha256": "b739c181ec0021c08948fc3a5ad868d459dfce420be045a98a67dc1b9f871ad7",
+   "page_count": null,
+   "kind": "md"
+  }
+ ],
+ "evidence": {
+  "document": "D:\\coding\\玻尔挑战赛\\challenges\\product-arena-01-5a9928c1\\submission\\examples\\minimal\\paper.md",
+  "page_count": null,
+  "anchors": "each paragraph carries page, bbox and source_sha256 in paragraphs[].evidence",
+  "bilingual_table": "bilingual.csv"
+ },
+ "limits": [
+  "The checks are lexical: they cannot prove that a sentence means the same thing. What they do prove is that numbers, units, citations, cross-references, formula tokens, glossary targets and logical cue words survived.",
+  "Paragraph boundaries come from layout heuristics. A merged or split paragraph is numbered consistently downstream, but the split can be wrong: spot-check one page of bilingual.md against the PDF.",
+  "Only glossary rows with status locked/keep are enforced; term coverage is bounded by the glossary (see glossary.csv).",
+  "Reference lists, author blocks and affiliations are segmented but not translated by default; pass --translate-references to include them.",
+  "No machine translation happens inside the scripts: the target text is whatever the agent or the human supplied, and the skill's job is to make it checkable and consistent."
+ ],
+ "contract": {
+  "bilingual_paragraphs": [
+   {
+    "id": "P0001",
+    "kind": "title",
+    "page": null,
+    "pages": [],
+    "section": "Front matter",
+    "source": "Sparse Routing for Efficient Neural Machine Translation",
+    "target": "稀疏路由：面向高效神经机器翻译",
+    "status": "translated",
+    "evidence": {
+     "page": null,
+     "pages": [],
+     "section": "Front matter",
+     "section_key": "front",
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "source_sha256": "680a161501bd17a101440a9a5d691ef88d5ab3065e1893701e3737eac2b140ca",
+     "sentence_ids": [
+      "P0001-S1"
+     ]
+    },
+    "checks": {
+     "has_target": true,
+     "cjk_ratio": 0.933,
+     "numbers_missing": [],
+     "numbers_extra": [],
+     "units_missing": [],
+     "citations_missing": [],
+     "refs_missing": [],
+     "formulas_missing": [],
+     "cues": {
+      "negation": {
+       "source_count": 0,
+       "kept": false
+      },
+      "hedge": {
+       "source_count": 0,
+       "kept": false
+      },
+      "limit": {
+       "source_count": 0,
+       "kept": false
+      },
+      "causal": {
+       "source_count": 0,
+       "kept": false
+      },
+      "concessive": {
+       "source_count": 0,
+       "kept": false
+      }
+     },
+     "terms": [],
+     "term_violations": [],
+     "length_ratio": 0.306,
+     "sentence_counts": {
+      "source": 1,
+      "target": 1
+     }
+    },
+    "errors": [],
+    "warnings": []
+   },
+   {
+    "id": "P0002",
+    "kind": "heading",
+    "page": null,
+    "pages": [],
+    "section": "Abstract",
+    "source": "Abstract",
+    "target": "摘要",
+    "status": "translated",
+    "evidence": {
+     "page": null,
+     "pages": [],
+     "section": "Abstract",
+     "section_key": "Abstract",
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "source_sha256": "d21b4a64a2d8656a0fdf7ab2e89a49164ac504686cfa2a3d442e87c209286330",
+     "sentence_ids": [
+      "P0002-S1"
+     ]
+    },
+    "checks": {
+     "has_target": true,
+     "cjk_ratio": 1.0,
+     "numbers_missing": [],
+     "numbers_extra": [],
+     "units_missing": [],
+     "citations_missing": [],
+     "refs_missing": [],
+     "formulas_missing": [],
+     "cues": {
+      "negation": {
+       "source_count": 0,
+       "kept": false
+      },
+      "hedge": {
+       "source_count": 0,
+       "kept": false
+      },
+      "limit": {
+       "source_count": 0,
+       "kept": false
+      },
+      "causal": {
+       "source_count": 0,
+       "kept": false
+      },
+      "concessive": {
+       "source_count": 0,
+       "kept": false
+      }
+     },
+     "terms": [],
+     "term_violations": [],
+     "length_ratio": 0.25,
+     "sentence_counts": {
+      "source": 1,
+      "target": 1
+     }
+    },
+    "errors": [],
+    "warnings": []
+   },
+   {
+    "id": "P0003",
+    "kind": "body",
+    "page": null,
+    "pages": [],
+    "section": "Abstract",
+    "source": "Sparse mixture routing reduces the compute per token by activating only 2 of 16 experts. On the WMT 2014 English-to-German task we report 27.4 BLEU, which is 1.2 BLEU above the dense baseline [12]. However, we do not observe gains on the low-resource pair [3, 5], where the router collapses to a single expert.",
+    "target": "稀疏混合路由通过仅激活 16 个专家中的 2 个来降低每个词元的计算量。在 WMT 2014 英德翻译任务上，我们报告 27.4 BLEU，比稠密基线高 1.2 BLEU [12]。然而，我们没有在低资源语言对 [3, 5] 上观察到收益，此时路由器退化为单个专家。",
+    "status": "translated",
+    "evidence": {
+     "page": null,
+     "pages": [],
+     "section": "Abstract",
+     "section_key": "Abstract",
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "source_sha256": "dacbb76bdc60709c1df4a6078ffa745221be7b7545d4f6c2cc3daf6641b73fe5",
+     "sentence_ids": [
+      "P0003-S1",
+      "P0003-S2",
+      "P0003-S3"
+     ]
+    },
+    "checks": {
+     "has_target": true,
+     "cjk_ratio": 0.653,
+     "numbers_missing": [],
+     "numbers_extra": [],
+     "units_missing": [],
+     "citations_missing": [],
+     "refs_missing": [],
+     "formulas_missing": [],
+     "cues": {
+      "negation": {
+       "source_count": 1,
+       "kept": true
+      },
+      "hedge": {
+       "source_count": 0,
+       "kept": false
+      },
+      "limit": {
+       "source_count": 1,
+       "kept": true
+      },
+      "causal": {
+       "source_count": 0,
+       "kept": false
+      },
+      "concessive": {
+       "source_count": 1,
+       "kept": true
+      }
+     },
+     "terms": [
+      "BLEU"
+     ],
+     "term_violations": [],
+     "length_ratio": 0.459,
+     "sentence_counts": {
+      "source": 3,
+      "target": 3
+     }
+    },
+    "errors": [],
+    "warnings": []
+   },
+   {
+    "id": "P0004",
+    "kind": "heading",
+    "page": null,
+    "pages": [],
+    "section": "1 Introduction",
+    "source": "1 Introduction",
+    "target": "1 引言",
+    "status": "translated",
+    "evidence": {
+     "page": null,
+     "pages": [],
+     "section": "1 Introduction",
+     "section_key": "1",
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "source_sha256": "c9234967b670c32478644b4236ec8fd2f351225696cacbcd0fad1f1838b95170",
+     "sentence_ids": [
+      "P0004-S1"
+     ]
+    },
+    "checks": {
+     "has_target": true,
+     "cjk_ratio": 0.667,
+     "numbers_missing": [],
+     "numbers_extra": [],
+     "units_missing": [],
+     "citations_missing": [],
+     "refs_missing": [],
+     "formulas_missing": [],
+     "cues": {
+      "negation": {
+       "source_count": 0,
+       "kept": false
+      },
+      "hedge": {
+       "source_count": 0,
+       "kept": false
+      },
+      "limit": {
+       "source_count": 0,
+       "kept": false
+      },
+      "causal": {
+       "source_count": 0,
+       "kept": false
+      },
+      "concessive": {
+       "source_count": 0,
+       "kept": false
+      }
+     },
+     "terms": [],
+     "term_violations": [],
+     "length_ratio": 0.231,
+     "sentence_counts": {
+      "source": 1,
+      "target": 1
+     }
+    },
+    "errors": [],
+    "warnings": []
+   },
+   {
+    "id": "P0005",
+    "kind": "body",
+    "page": null,
+    "pages": [],
+    "section": "1 Introduction",
+    "source": "Scaling model capacity improves quality but increases latency. Mixture-of-experts (MoE) models decouple capacity from compute by routing each token to a subset of experts. Figure 2 shows the routing distribution for layer 3. Only 8% of tokens are dropped in our setup, unlike prior work [7] which dropped up to 25%.",
+    "target": "扩大模型容量能提升质量，但会增加延迟。专家混合 模型通过将每个词元路由到一部分专家，使容量与计算量解耦。图 2 展示了第 3 层的路由分布。在我们的设置中只有 8% 的词元被丢弃，而有别于先前工作 [7] 最多丢弃 25%。",
+    "status": "translated",
+    "evidence": {
+     "page": null,
+     "pages": [],
+     "section": "1 Introduction",
+     "section_key": "1",
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "source_sha256": "461c0d8ebf38a3945f370639d19378638562c5f116aea9c27f7ed6567a4f9d6c",
+     "sentence_ids": [
+      "P0005-S1",
+      "P0005-S2",
+      "P0005-S3",
+      "P0005-S4"
+     ]
+    },
+    "checks": {
+     "has_target": true,
+     "cjk_ratio": 0.833,
+     "numbers_missing": [],
+     "numbers_extra": [],
+     "units_missing": [],
+     "citations_missing": [],
+     "refs_missing": [],
+     "formulas_missing": [],
+     "cues": {
+      "negation": {
+       "source_count": 0,
+       "kept": false
+      },
+      "hedge": {
+       "source_count": 0,
+       "kept": false
+      },
+      "limit": {
+       "source_count": 2,
+       "kept": true
+      },
+      "causal": {
+       "source_count": 0,
+       "kept": false
+      },
+      "concessive": {
+       "source_count": 1,
+       "kept": true
+      }
+     },
+     "terms": [
+      "mixture-of-experts"
+     ],
+     "term_violations": [],
+     "length_ratio": 0.385,
+     "sentence_counts": {
+      "source": 4,
+      "target": 4
+     }
+    },
+    "errors": [],
+    "warnings": []
+   },
+   {
+    "id": "P0006",
+    "kind": "heading",
+    "page": null,
+    "pages": [],
+    "section": "2 Method",
+    "source": "2 Method",
+    "target": "2 方法",
+    "status": "translated",
+    "evidence": {
+     "page": null,
+     "pages": [],
+     "section": "2 Method",
+     "section_key": "2",
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "source_sha256": "ab9ec6102dcef9a1b4bb3daced4124625d8072411c3a0619229afa9be7ebee76",
+     "sentence_ids": [
+      "P0006-S1"
+     ]
+    },
+    "checks": {
+     "has_target": true,
+     "cjk_ratio": 0.667,
+     "numbers_missing": [],
+     "numbers_extra": [],
+     "units_missing": [],
+     "citations_missing": [],
+     "refs_missing": [],
+     "formulas_missing": [],
+     "cues": {
+      "negation": {
+       "source_count": 0,
+       "kept": false
+      },
+      "hedge": {
+       "source_count": 0,
+       "kept": false
+      },
+      "limit": {
+       "source_count": 0,
+       "kept": false
+      },
+      "causal": {
+       "source_count": 0,
+       "kept": false
+      },
+      "concessive": {
+       "source_count": 0,
+       "kept": false
+      }
+     },
+     "terms": [],
+     "term_violations": [],
+     "length_ratio": 0.429,
+     "sentence_counts": {
+      "source": 1,
+      "target": 1
+     }
+    },
+    "errors": [],
+    "warnings": []
+   },
+   {
+    "id": "P0007",
+    "kind": "body",
+    "page": null,
+    "pages": [],
+    "section": "2 Method",
+    "source": "We use top-2 gating with a load-balancing loss of 0.01. The hidden size is d_model = 1024 and the number of heads is h = 8. The gate computes softmax(W x), and we clamp the router logits to [-10, 10] to avoid overflow.",
+    "target": "我们使用 top-2 门控，负载均衡损失为 0.01。隐藏维度为 d_model = 1024，注意力头数为 h = 8。门控计算 softmax(W x)，我们将路由 logits 截断到 [-10, 10] 以避免溢出。",
+    "status": "translated",
+    "evidence": {
+     "page": null,
+     "pages": [],
+     "section": "2 Method",
+     "section_key": "2",
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "source_sha256": "7c9feec5a111c38be4a95872f3fd8371569b257b388b887f75835a58752c7894",
+     "sentence_ids": [
+      "P0007-S1",
+      "P0007-S2",
+      "P0007-S3"
+     ]
+    },
+    "checks": {
+     "has_target": true,
+     "cjk_ratio": 0.427,
+     "numbers_missing": [],
+     "numbers_extra": [],
+     "units_missing": [],
+     "citations_missing": [],
+     "refs_missing": [],
+     "formulas_missing": [],
+     "cues": {
+      "negation": {
+       "source_count": 0,
+       "kept": false
+      },
+      "hedge": {
+       "source_count": 0,
+       "kept": false
+      },
+      "limit": {
+       "source_count": 0,
+       "kept": false
+      },
+      "causal": {
+       "source_count": 0,
+       "kept": false
+      },
+      "concessive": {
+       "source_count": 0,
+       "kept": false
+      }
+     },
+     "terms": [
+      "load-balancing loss"
+     ],
+     "term_violations": [],
+     "length_ratio": 0.545,
+     "sentence_counts": {
+      "source": 3,
+      "target": 3
+     }
+    },
+    "errors": [],
+    "warnings": []
+   }
+  ],
+  "glossary": [
+   {
+    "term_id": "G001",
+    "source": "mixture-of-experts",
+    "target": "专家混合",
+    "status": "locked",
+    "kind": "concept",
+    "note": "declared by the case",
+    "occurrences": 1,
+    "pages": [],
+    "authority": "case",
+    "covered_by": "",
+    "unit_ids": [
+     "P0005"
+    ]
+   },
+   {
+    "term_id": "G002",
+    "source": "load-balancing loss",
+    "target": "负载均衡损失",
+    "status": "locked",
+    "kind": "concept",
+    "note": "declared by the case",
+    "occurrences": 1,
+    "pages": [],
+    "authority": "case",
+    "covered_by": "",
+    "unit_ids": [
+     "P0007"
+    ]
+   },
+   {
+    "term_id": "G003",
+    "source": "BLEU",
+    "target": "BLEU",
+    "status": "keep",
+    "kind": "metric",
+    "note": "metric name kept verbatim",
+    "occurrences": 2,
+    "pages": [],
+    "authority": "case",
+    "covered_by": "",
+    "unit_ids": [
+     "P0003"
+    ]
+   }
+  ],
+  "qa": {
+   "errors": 0,
+   "warnings": 0,
+   "numbers_checked": 16,
+   "numbers_missing": 0,
+   "number_fidelity_rate": 1.0,
+   "citations_checked": 3,
+   "citations_missing": 0,
+   "citation_fidelity_rate": 1.0,
+   "refs_checked": 1,
+   "refs_missing": 0,
+   "ref_fidelity_rate": 1.0,
+   "enforced_terms": 3,
+   "term_occurrences_checked": 3,
+   "term_violations": 0,
+   "term_consistency_rate": 1.0
+  },
+  "uncertainty": [],
+  "status": "ok"
+ },
+ "missing_contract_fields": [],
+ "plan": {
+  "batches": [
+   {
+    "batch_id": "batch-001",
+    "unit_ids": [
+     "P0001",
+     "P0002",
+     "P0003",
+     "P0004",
+     "P0005",
+     "P0006",
+     "P0007"
+    ],
+    "chars": 775,
+    "output": "work/translations/batch-001.json"
+   }
+  ],
+  "budget": {
+   "max_batches": 10,
+   "chars_per_batch": 2800,
+   "budget_chars": 28000,
+   "planned_batches": 1,
+   "planned_chars": 775,
+   "units_planned": 7,
+   "units_deferred": 0,
+   "deferred_chars": 0
+  },
+  "deferred_ids": [],
+  "scope": null
+ },
+ "artifacts": [
+  {
+   "role": "bilingual_table",
+   "path": "bilingual.csv",
+   "bytes": 2284,
+   "sha256": "562f1adfe096aea4e02bb3af6bd0e4153ca1e0141a5572168cb40684043d516e"
+  },
+  {
+   "role": "bilingual_edition",
+   "path": "bilingual.md",
+   "bytes": 2548,
+   "sha256": "62a65c6f0f875fdd4f033363e7b139df6268da7a6589d7edc404ecde00db170b"
+  },
+  {
+   "role": "glossary",
+   "path": "glossary.csv",
+   "bytes": 311,
+   "sha256": "69c6706f64c52ed04e95ecee9510c1f784b8fbbd8d31fdb39a76731f19af7e56"
+  },
+  {
+   "role": "review_queue",
+   "path": "review_queue.csv",
+   "bytes": 72,
+   "sha256": "91a049c7a8204fa8754112f56f3c59f3cbb37d289fd85cf1a4553b5772c28f37"
+  },
+  {
+   "role": "bilingual_editable",
+   "path": "bilingual.docx",
+   "bytes": 38147,
+   "sha256": "a06a03dcf081e130ccbfcb5944d0b320e050d6c25db9bb17970b407a37ed3846"
+  }
+ ],
+ "generated_at": "2026-11-29T17:39:36+0800",
+ "gaps": []
+}

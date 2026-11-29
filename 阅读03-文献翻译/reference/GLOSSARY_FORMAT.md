@@ -1,123 +1,106 @@
-# Glossary format and recipes
+# Glossary format and editing recipes
 
-## File
+The glossary is a plain CSV that both a human and the skill can edit:
 
-`glossary.csv` at the output root. UTF-8, comma separated, one row per term:
-
-```csv
-term_id,source,target,status,kind,occurrences,pages,note,covered_by
-T0001,attention,注意力,locked,phrase,204,1;2;3;4,supplied by the case,
-T0002,BLEU,,keep,acronym,12,1;6,metric name,
-T0003,transformer,变换器,proposed,word,57,1;2;3,confirm: rendering varies by venue,
-T0004,convolutional,卷积,locked,word,9,2,seed glossary,convolutional neural network
+```
+term_id,source,target,status,kind,note,occurrences,pages,authority,covered_by
 ```
 
-| column | notes |
-|-|-|
-| `term_id` | stable id; assigned by `prepare`, kept across rebuilds |
-| `source` | the source-language form. Matching is word-bounded, case-insensitive for ordinary words, case-sensitive for acronyms, and tolerant of a plural `s`/`es`/`ies` |
-| `target` | the required rendering. Several accepted renderings may be separated by `/`, `|` or `;` — any one satisfies the check |
-| `status` | `locked`, `keep`, `proposed`, `rejected` |
-| `kind` | `acronym`, `phrase`, `word` (informational) |
-| `occurrences` | how many times the term occurs in the document |
-| `pages` | where it occurs, `;`-separated |
-| `note` | provenance or a reviewer instruction; a note starting with `confirm` keeps the term out of `--accept` |
-| `covered_by` | filled automatically when every occurrence sits inside a longer enforced term |
+Only the first six columns are input. `occurrences`, `pages`, `authority` and
+`covered_by` are computed by `prepare`; editing them by hand has no effect.
 
-## Statuses
+## Columns
 
-| status | enforced | effect |
+| Column | Required | Meaning |
 |-|-|-|
-| `locked` | yes | every paragraph containing the term must contain `target` |
-| `keep` | yes | every paragraph containing the term must still contain the source form (BLEU, softmax, ReLU, model names) |
-| `proposed` | no | injected into batch payloads as a suggestion, reported in the QA table |
-| `rejected` | no | never proposed or reported again |
+| `term_id` | computed | `G001`…, assigned in reading order of first appearance |
+| `source` | yes | the English term as it appears in the paper; lower case for ordinary nouns, exact case for names and acronyms |
+| `target` | yes (except `keep` rows during discovery) | the Chinese rendering; for `keep` rows this equals `source` |
+| `status` | yes | `locked`, `keep`, `proposed`, `rejected` |
+| `kind` | yes | `concept`, `method`, `metric`, `model`, `abbrev`, `task`, `dataset`, `unit`, `material`, `technique` |
+| `note` | recommended | one clause saying why, or who declared it |
 
-`proposed` is not a failure state: a document with no terminology requirement can
-legitimately end with everything proposed. `qa_report.md` says so explicitly.
+## Status semantics
 
-## Supplying a glossary with the case
+| Status | Enforced | How it gets there |
+|-|-|-|
+| `locked` | yes - the target must appear in every paragraph containing the source | `case.json` glossary, `terms --set`, or `terms --accept` |
+| `keep` | yes - the source form must survive verbatim | seed rows for acronyms/models, `terms --keep`, discovered acronym definitions |
+| `proposed` | no | seed match, discovered repeated names, unaccepted suggestions |
+| `rejected` | never reported | `terms --reject` |
 
-`case.json` may carry terms directly, and they win over everything else:
+## Authority (why violations have different severities)
 
-```json
-{"glossary": [{"source": "attention", "target": "注意力"}]}
-```
-```json
-{"terms": {"attention": "注意力", "BLEU": null}}
-```
-```json
-{"glossary_path": "terms.csv"}
-```
+| Authority | Violation severity | Meaning |
+|-|-|-|
+| `case` | error | the case file declared this term |
+| `agent` | error | a human/agent accepted it with `terms --set` or `--accept` |
+| `seed` | warning | matched `reference/glossary_seed.csv` |
+| `discovered` | warning | the document defines it (acronym) or repeats it |
 
-Accepted shapes: a list of `[source, target]` pairs, a list of objects
-(`source`/`src`/`term`/`en` plus `target`/`tgt`/`translation`/`zh`), or a mapping
-of source → target. Extra files can be layered with `--glossary path.csv`
-(repeatable); `--no-seed` disables the bundled seed glossary.
+A machine may suggest; only a declaration may block a run. That is deliberate -
+see `DESIGN.md` §2.
+
+## Coverage and overlap
+
+* `occurrences` counts matches in the segmented source, with tolerant spacing,
+  hyphens and spelling (`normalis/zation`, `model/models`).
+* `pages` lists every page the term occurs on.
+* `covered_by` names a longer term that contains **every** occurrence. Such a row
+  is not enforced separately: requiring both 卷积 and 卷积神经网络 in the same
+  paragraph is a contradiction. Partial coverage keeps both rows active.
 
 ## Recipes
 
-**Review what was proposed, most frequent first**
-
 ```bash
-python3 scripts/translate.py terms --out /app/output --status proposed --limit 40
+SKILL=/skills/weekly-skill
+TP="python3 $SKILL/scripts/translate_paper.py"
+
+# what did the seed and the document propose?
+$TP terms --out /app/output --status proposed --limit 40
+
+# lock the renderings that matter for this paper
+$TP terms --out /app/output --set "attention=注意力" --set "layer normalization=层归一化"
+
+# keep acronyms and model names verbatim
+$TP terms --out /app/output --keep BERT --keep ResNet
+
+# accept every proposal that occurs at least 3 times
+$TP terms --out /app/output --accept --min-occ 3
+
+# drop a bad proposal for good
+$TP terms --out /app/output --reject "paper"
+
+# after editing, rebuild with deterministic repairs for untranslated terms
+$TP assemble --out /app/output --repair
 ```
 
-**Lock a term you know, add one the extractor missed**
+`terms` writes back into the manifest and prints the table, so the same command
+is both "show me" and "change it". `glossary.csv` is regenerated by `assemble`
+from the manifest - edit the manifest through the CLI, not the CSV, or your edits
+will be overwritten.
 
-```bash
-python3 scripts/translate.py terms --out /app/output --set "attention=注意力"
-python3 scripts/translate.py terms --out /app/output --add "masked language model=掩码语言模型"
+## Providing a glossary in `case.json`
+
+All of these shapes are accepted:
+
+```json
+{"glossary": "glossary.csv"}                                  // path, header or no header
+{"glossary": "glossary.txt"}                                  // term<TAB>target per line
+{"glossary": {"attention": "注意力", "BLEU": "BLEU"}}          // mapping
+{"glossary": [{"source": "attention", "target": "注意力"}, ...]} // list of rows
 ```
 
-**Keep a Latin-script name**
+A header row is detected and mapped by name (`source`/`term`/`en`/`原文`,
+`target`/`zh`/`译文`, `note`/`备注`, `status`, `kind`); without a header the
+columns are read positionally as source, target, note. Terms declared in the case
+file are `locked` with authority `case` - the strongest constraint the skill has.
 
-```bash
-python3 scripts/translate.py terms --out /app/output --keep BLEU
-```
+## The bundled seed
 
-**Drop a bad suggestion** (it will not be re-proposed unless the document changes)
-
-```bash
-python3 scripts/translate.py terms --out /app/output --reject "paper"
-```
-
-**Demote a lock that turned out wrong**
-
-```bash
-python3 scripts/translate.py terms --out /app/output --unlock transformer
-```
-
-**Lock everything with a target and at least three occurrences**
-
-```bash
-python3 scripts/translate.py terms --out /app/output --accept --accept-min 3
-```
-
-Every one of these patches the batch payloads that are not yet translated and
-updates `lock_sha256`, so `result.json` always names the exact glossary that was
-enforced.
-
-## Seed glossary
-
-`reference/glossary_seed_ml.csv` holds ~220 CS/ML terms. It is a *suggestion
-source*, not authority:
-
-* rows carry `proposed` or `keep`; nothing is enforced until you accept or edit it;
-* rows whose note starts with `confirm` are deliberately never auto-locked
-  (e.g. whether *Transformer* stays in Latin script, whether *token* is 词元 or 标记);
-* `keep` rows are terms that Chinese ML papers conventionally leave in Latin script.
-
-To add a discipline, copy the file, edit it, and pass it with `--glossary`. The
-format is the same five columns the seed uses: `source,target,status,kind,note`.
-
-## Editing rules
-
-1. Do not edit `term_id` by hand; `prepare --force` reassigns ids but keeps your
-   decisions by matching `source`.
-2. Changing a `locked` target after some batches are translated will produce
-   `term_inconsistent` errors — that is the point. `review_queue.csv` lists the
-   affected paragraphs; fix them and re-assemble.
-3. If two terms would fight (one inside the other), the shorter one gets
-   `covered_by` and stops being enforced. Leave `covered_by` alone: it is computed
-   per document, not a decision.
+`reference/glossary_seed.csv` holds 150 EN→ZH terms with `status=proposed`
+(111) or `keep` (39), balanced across machine learning/NLP, chemistry and
+materials science, physics/mathematics, biology/bioinformatics and general
+research method. It is a starting point, not an authority: rows only enter the
+glossary when the term actually occurs in the document, and they stay warnings
+until accepted.

@@ -1,28 +1,31 @@
 #!/usr/bin/env bash
-# Minimal end-to-end run of the skill on the bundled synthetic fixture.
+# Minimal run of paper-translate on the bundled fixture.
 #
-#   ./run.sh            # uses /app/output as the output directory
-#   ./run.sh ./out      # any other output directory
+#   bash run.sh /tmp/pt-example
 #
-# The fixture is synthetic: it is not a paper and reports no experiment. The
-# translation written in step 2 is an illustration of the file format, not an
-# example of graded output quality.
-set -euo pipefail
+# Paths are relative to this directory so the example works from anywhere.
+# The output is an ILLUSTRATIVE example, not a formal case result.
 
-HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-SKILL="$(cd "$HERE/../.." && pwd)"
-OUT="${1:-/app/output}"
+set -eu
+HERE="$(cd "$(dirname "$0")" && pwd)"
+SKILL="${SKILL:-$(cd "$HERE/../.." && pwd)}"
+OUT="${1:-/tmp/pt-example}"
+TP="python3 $SKILL/scripts/translate_paper.py"
 
-python3 "$SKILL/scripts/translate.py" probe
-python3 "$SKILL/scripts/translate.py" prepare \
-  --input "$HERE/case.json" --out "$OUT" --accept-terms --force
+rm -rf "$OUT"
+mkdir -p "$OUT"
 
-# 2. translate work/batches/*.json -> work/translations/*.json
-#    (see README.md for the exact payload and the answer file shape)
-python3 "$SKILL/scripts/translate.py" next --out "$OUT" --path-only
+# 1. read the case, segment the paper, build the glossary, plan the batches
+$TP prepare --input "$HERE/case.json" --out "$OUT"
 
-# 3. after the translation files exist
-python3 "$SKILL/scripts/translate.py" ingest   --out "$OUT"
-python3 "$SKILL/scripts/translate.py" assemble --out "$OUT"
-echo "artifacts in $OUT: result.json bilingual.md bilingual.csv glossary.csv" \
-     "qa_report.md review_queue.csv"
+# 2. translate batch-001 by hand (a real run writes this file per batch)
+mkdir -p "$OUT/work/translations"
+cp "$HERE/example_output/work/translations/batch-001.json" "$OUT/work/translations/"
+
+# 3. merge, repair terms left in English, rebuild, verify
+$TP apply    --out "$OUT" --repair
+$TP verify   --out "$OUT"
+
+echo
+echo "written to $OUT:"
+ls -1 "$OUT"

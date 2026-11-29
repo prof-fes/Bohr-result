@@ -1,0 +1,4 @@
+term_id,source,target,status,kind,note
+G001,mixture-of-experts,专家混合,locked,concept,declared by the case
+G002,load-balancing loss,负载均衡损失,locked,concept,declared by the case
+G003,BLEU,BLEU,keep,metric,metric name kept verbatim

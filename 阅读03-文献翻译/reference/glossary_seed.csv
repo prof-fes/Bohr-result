@@ -1,0 +1,151 @@
+term_id,source,target,status,kind,note
+G001,machine learning,机器学习,proposed,concept,通用译名，全文统一使用
+G002,deep learning,深度学习,proposed,concept,通用译名，与“机器学习”区分层级
+G003,neural network,神经网络,proposed,concept,通用译名，指网络结构而非“神经系统”
+G004,CNN,CNN,keep,abbrev,卷积神经网络缩写，首次出现给出全称
+G005,LSTM,LSTM,keep,abbrev,长短期记忆网络缩写，保留原文
+G006,BERT,BERT,keep,model,预训练模型专名，保留原文且全大写
+G007,Transformer,Transformer,keep,model,架构专名保留原文，避免与电气“变换器”混淆
+G008,attention,注意力,proposed,concept,通用译名；与 self-attention 的自注意力区分
+G009,self-attention,自注意力,proposed,method,固定译名，不逐字译作“自我注意”
+G010,multi-head attention,多头注意力,proposed,method,固定译名；head 译作“头”而非“头部”
+G011,scaled dot-product attention,缩放点积注意力,proposed,method,固定译名；dot-product 译“点积”
+G012,embedding,嵌入,proposed,concept,通用译名；亦见“嵌入表示”
+G013,word embedding,词嵌入,proposed,concept,固定译名；不译作“单词嵌入物”
+G014,language model,语言模型,proposed,concept,通用译名
+G015,large language model,大语言模型,proposed,concept,通用译名；缩写 LLM 保留原文
+G016,fine-tuning,微调,proposed,method,通用译名；不译“精细调谐”
+G017,pre-training,预训练,proposed,method,通用译名；与 fine-tuning 对应
+G018,transfer learning,迁移学习,proposed,method,通用译名
+G019,reinforcement learning,强化学习,proposed,method,通用译名；不译“增强学习”
+G020,supervised learning,监督学习,proposed,method,通用译名
+G021,unsupervised learning,无监督学习,proposed,method,通用译名
+G022,few-shot learning,少样本学习,proposed,method,通用译名；shot 不作“射击”
+G023,overfitting,过拟合,proposed,concept,通用译名；与 underfitting 成对
+G024,underfitting,欠拟合,proposed,concept,通用译名；与 overfitting 成对
+G025,gradient descent,梯度下降,proposed,method,通用译名
+G026,backpropagation,反向传播,proposed,method,通用译名；亦作“误差反向传播”
+G027,loss function,损失函数,proposed,concept,通用译名；不译“损失功能”
+G028,learning rate,学习率,proposed,concept,通用译名
+G029,batch normalisation,批量归一化,proposed,method,通用译名；normalisation 亦拼 normalization
+G030,layer normalisation,层归一化,proposed,method,通用译名；与 batch normalisation 对应
+G031,dropout,随机失活,proposed,method,文献常直接保留 Dropout；此处取“随机失活”
+G032,convolution,卷积,proposed,concept,数学通用译名
+G033,pooling,池化,proposed,concept,神经网络固定译名；指下采样聚合操作
+G034,tokenisation,分词,proposed,method,NLP 中指切分 token；与中文“分词”同形
+G035,corpus,语料库,proposed,concept,语言学通用译名；复数作 corpora
+G036,named entity recognition,命名实体识别,proposed,task,固定任务名；缩写 NER 保留原文
+G037,machine translation,机器翻译,proposed,task,固定任务名；缩写 MT 保留原文
+G038,BLEU,BLEU,keep,metric,机器翻译评测指标名，保留原文
+G039,AUC,AUC,keep,metric,曲线下面积缩写，保留原文
+G040,ROC,ROC,keep,metric,受试者工作特征曲线缩写，保留原文
+G041,RMSE,RMSE,keep,metric,均方根误差缩写，保留原文
+G042,GPU,GPU,keep,abbrev,图形处理器缩写，保留原文
+G043,NLP,NLP,keep,abbrev,自然语言处理缩写，保留原文
+G044,LLM,LLM,keep,abbrev,大语言模型缩写，保留原文
+G045,ImageNet,ImageNet,keep,dataset,数据集专名，保留原文且大小写固定
+G046,DFT,DFT,keep,abbrev,密度泛函理论缩写，首次出现给出全称
+G047,XRD,XRD,keep,abbrev,X 射线衍射缩写，保留原文
+G048,SEM,SEM,keep,abbrev,扫描电子显微镜缩写，保留原文
+G049,TEM,TEM,keep,abbrev,透射电子显微镜缩写，保留原文
+G050,NMR,NMR,keep,abbrev,核磁共振缩写，保留原文
+G051,FTIR,FTIR,keep,abbrev,傅里叶变换红外光谱缩写，保留原文
+G052,MD,MD,keep,abbrev,材料计算语境指分子动力学，保留原文
+G053,VASP,VASP,keep,method,第一性原理计算软件名，保留原文
+G054,XPS,XPS,keep,abbrev,X 射线光电子能谱缩写，保留原文
+G055,BET,BET,keep,method,比表面积测试法名，保留原文
+G056,TGA,TGA,keep,abbrev,热重分析缩写，保留原文
+G057,DSC,DSC,keep,abbrev,差示扫描量热法缩写，保留原文
+G058,HPLC,HPLC,keep,abbrev,高效液相色谱缩写，保留原文
+G059,band gap,带隙,proposed,concept,固体物理固定译名；不译“带间隙”
+G060,specific surface area,比表面积,proposed,metric,材料表征固定译名；不译“特定表面积”
+G061,yield strength,屈服强度,proposed,metric,材料力学固定译名；与 tensile strength 区分
+G062,Young's modulus,杨氏模量,proposed,metric,以人名命名的力学量，按通行译名
+G063,molecular dynamics,分子动力学,proposed,method,计算材料学固定译名；缩写 MD 保留原文
+G064,density functional theory,密度泛函理论,proposed,method,量子化学固定译名；缩写 DFT 保留原文
+G065,differential scanning calorimetry,差示扫描量热法,proposed,technique,热分析固定译名；缩写 DSC 保留原文
+G066,reaction mechanism,反应机理,proposed,concept,化学固定译名；不译“反应机器”
+G067,crystal structure,晶体结构,proposed,concept,结晶学通用译名
+G068,lattice constant,晶格常数,proposed,metric,结晶学固定译名；亦称“晶格参数”
+G069,unit cell,晶胞,proposed,concept,结晶学固定译名；不译“单元电池”
+G070,scanning electron microscopy,扫描电子显微镜,proposed,technique,表征技术固定译名；缩写 SEM 保留原文
+G071,transmission electron microscopy,透射电子显微镜,proposed,technique,表征技术固定译名；缩写 TEM 保留原文
+G072,Fourier transform infrared spectroscopy,傅里叶变换红外光谱,proposed,technique,光谱技术固定译名；缩写 FTIR 保留原文
+G073,X-ray photoelectron spectroscopy,X 射线光电子能谱,proposed,technique,表面分析固定译名；缩写 XPS 保留原文
+G074,sol-gel method,溶胶-凝胶法,proposed,method,材料合成固定译名；连字符不可省
+G075,hydrothermal synthesis,水热合成,proposed,method,无机合成固定译名；不译“热水合成”
+G076,calcination,煅烧,proposed,method,化工固定译名；与“焙烧”近义
+G077,photocatalysis,光催化,proposed,concept,催化领域固定译名
+G078,adsorption,吸附,proposed,concept,表面化学固定译名；与 absorption（吸收）区分
+G079,specific capacity,比容量,proposed,metric,电池领域固定译名；与 specific capacitance 区分
+G080,cycling stability,循环稳定性,proposed,metric,电池评测固定译名；亦作“循环性能”
+G081,electrode material,电极材料,proposed,material,电化学通用译名
+G082,electrolyte,电解质,proposed,material,电化学通用译名；液态语境亦作“电解液”
+G083,graphene,石墨烯,proposed,material,材料专名，固定译名
+G084,perovskite,钙钛矿,proposed,material,矿物与材料结构名，固定译名
+G085,phase transition,相变,proposed,concept,热力学固定译名；不译“相位转换”
+G086,FFT,FFT,keep,abbrev,快速傅里叶变换缩写，保留原文
+G087,PDE,PDE,keep,abbrev,偏微分方程缩写，保留原文
+G088,ODE,ODE,keep,abbrev,常微分方程缩写，保留原文
+G089,eV,eV,keep,unit,电子伏特为单位符号，保留原文
+G090,Hamiltonian,哈密顿量,proposed,concept,以人名命名的力学量，按通行译名
+G091,Lagrangian,拉格朗日量,proposed,concept,以人名命名的力学量，按通行译名
+G092,Schrödinger equation,薛定谔方程,proposed,concept,量子力学固定译名；人名按通行音译
+G093,Maxwell's equations,麦克斯韦方程组,proposed,concept,电动力学固定译名；人名按通行音译
+G094,Navier-Stokes equations,纳维-斯托克斯方程,proposed,concept,流体力学固定译名；亦作“纳维尔-斯托克斯方程”
+G095,angular momentum,角动量,proposed,concept,力学固定译名；不译“角度动量”
+G096,eigenvalue,特征值,proposed,concept,线性代数固定译名；与 eigenvector 成对
+G097,eigenvector,特征向量,proposed,concept,线性代数固定译名；亦作“特征矢量”
+G098,tensor,张量,proposed,concept,数学与物理通用译名
+G099,boundary condition,边界条件,proposed,concept,数学物理固定译名；不译“边界状况”
+G100,finite element method,有限元法,proposed,method,计算力学固定译名；缩写 FEM 保留原文
+G101,Monte Carlo method,蒙特卡罗方法,proposed,method,随机模拟固定译名；亦作“蒙特卡洛方法”
+G102,entropy,熵,proposed,concept,热力学核心概念；信息论中另有含义
+G103,wave function,波函数,proposed,concept,量子力学固定译名；不译“波浪函数”
+G104,density of states,态密度,proposed,concept,固体物理固定译名；缩写 DOS 保留原文
+G105,Fermi level,费米能级,proposed,concept,固体物理固定译名；与 Fermi energy 区分
+G106,Brillouin zone,布里渊区,proposed,concept,固体物理固定译名；人名按通行音译
+G107,phonon,声子,proposed,concept,固体物理固定译名；与 photon（光子）区分
+G108,thermal conductivity,热导率,proposed,metric,热物性固定译名；工程亦作“导热系数”
+G109,viscosity,黏度,proposed,metric,规范用“黏度”；亦作“粘度”
+G110,standard deviation,标准差,proposed,metric,统计通用译名；与 standard error 区分
+G111,PCR,PCR,keep,abbrev,聚合酶链式反应缩写，保留原文
+G112,RNA-seq,RNA-seq,keep,technique,转录组测序技术名，连字符不可省
+G113,DNA,DNA,keep,abbrev,脱氧核糖核酸缩写，通常保留原文
+G114,RNA,RNA,keep,abbrev,核糖核酸缩写，通常保留原文
+G115,CRISPR,CRISPR,keep,technique,基因编辑技术名，保留原文
+G116,ELISA,ELISA,keep,technique,酶联免疫吸附测定缩写，保留原文
+G117,TLR4,TLR4,keep,abbrev,基因与蛋白符号，大小写和数字均须保留
+G118,GWAS,GWAS,keep,method,全基因组关联分析缩写，保留原文
+G119,SNP,SNP,keep,concept,单核苷酸多态性缩写，保留原文
+G120,KEGG,KEGG,keep,dataset,生物信息数据库名，保留原文
+G121,gene expression,基因表达,proposed,concept,分子生物学通用译名
+G122,differentially expressed genes,差异表达基因,proposed,concept,转录组固定译名；缩写 DEGs 保留原文
+G123,transcriptome,转录组,proposed,concept,组学通用译名；与 transcript（转录本）区分
+G124,bioinformatics,生物信息学,proposed,concept,学科固定译名
+G125,sequence alignment,序列比对,proposed,method,生物信息固定译名；不译“序列队列”
+G126,multiple sequence alignment,多序列比对,proposed,method,固定译名；缩写 MSA 保留原文
+G127,phylogenetic tree,系统发育树,proposed,concept,进化生物学固定译名；亦称“系统发生树”
+G128,single-cell sequencing,单细胞测序,proposed,technique,组学技术固定译名；缩写 scRNA-seq 保留原文
+G129,fold change,差异倍数,proposed,metric,差异分析固定译名；不译“折叠变化”
+G130,false discovery rate,错误发现率,proposed,metric,统计与组学固定译名；缩写 FDR 保留原文
+G131,Western blot,蛋白质印迹,proposed,technique,实验技术固定译名；文献亦常保留 Western blot
+G132,flow cytometry,流式细胞术,proposed,technique,实验技术固定译名；不译“流动细胞术”
+G133,binding affinity,结合亲和力,proposed,metric,生化固定译名；不译“绑定亲和性”
+G134,mass spectrometry,质谱,proposed,technique,分析化学固定译名；不译“质量光谱法”
+G135,knockout,敲除,proposed,method,遗传学固定译名；与 knockdown（敲低）区分
+G136,ablation study,消融实验,proposed,method,机器学习论文常用；指移除模块的对照实验
+G137,baseline,基线,proposed,concept,亦译“基准”；本表统一用“基线”
+G138,reproducibility,可重复性,proposed,concept,与 replicability（可复制性）区分
+G139,peer review,同行评议,proposed,concept,学术出版固定译名；亦作“同行评审”
+G140,statistical significance,统计显著性,proposed,concept,统计通用译名；不译“统计重要性”
+G141,sample size,样本量,proposed,concept,统计通用译名
+G142,control group,对照组,proposed,concept,实验设计固定译名
+G143,error bar,误差棒,proposed,concept,图表规范用语；不译“错误条”
+G144,dataset,数据集,proposed,concept,通用译名；不译“数据集合”作术语
+G145,benchmark,基准测试,proposed,concept,评测语境译“基准测试”；作名词亦可单用“基准”
+G146,state of the art,当前最优,proposed,concept,常缩写 SOTA；首次出现可注“当前最优（SOTA）”
+G147,hyperparameter,超参数,proposed,concept,机器学习固定译名；与 parameter 区分
+G148,cross-validation,交叉验证,proposed,method,统计与机器学习固定译名
+G149,data leakage,数据泄露,proposed,concept,亦作“数据泄漏”；本表统一用“数据泄露”
+G150,ground truth,真值,proposed,concept,通译“真值”；亦作“真实值”
