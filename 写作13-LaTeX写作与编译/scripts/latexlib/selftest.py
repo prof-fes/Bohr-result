@@ -722,7 +722,21 @@ def t_frontmatter(tmp, log):
         keys[mm.group(1)] = val
     _ok("name" in keys and "description" in keys, "frontmatter needs name and description")
     _ok(len(keys["description"]) > 100, "description is too short to trigger the skill")
-    return "name=%s description=%d chars" % (keys["name"], len(keys["description"]))
+
+    # The platform precheck refuses some plain-text extensions as Skill
+    # resources - ".log" was rejected on 2026-11-29 with
+    # "unsupported Skill resource: build_compile.log".  Shipping a compile log
+    # inside a LaTeX skill is an easy mistake, so the package is checked here.
+    banned = {".log", ".aux", ".blg", ".bbl", ".out", ".toc"}
+    offenders = []
+    for dirpath, dirnames, filenames in os.walk(root):
+        dirnames[:] = [d for d in dirnames if d not in ("__pycache__", ".git")]
+        for name in filenames:
+            if os.path.splitext(name)[1].lower() in banned:
+                offenders.append(os.path.relpath(os.path.join(dirpath, name), root))
+    _ok(not offenders, "package contains platform-rejected resource types: %s" % offenders[:4])
+    return "name=%s description=%d chars, %d banned-type files" % (
+        keys["name"], len(keys["description"]), len(offenders))
 
 
 CHECKS = [
@@ -759,7 +773,7 @@ CHECKS = [
     ("engine: real TeX smoke test (when installed)", t_real_engine_smoke),
     ("catalog: every error signature is a valid regex", t_catalog_regexes),
     ("catalog: known TeX messages map to the right category", t_catalog_matches),
-    ("package: SKILL.md frontmatter parses and carries name/description", t_frontmatter),
+    ("package: SKILL.md frontmatter parses, no rejected resource types", t_frontmatter),
 ]
 
 

@@ -15,10 +15,12 @@ python3 scripts/latexforge.py run \
    因此编译闭环用的是测试替身 `scripts/latexlib/mocktex.py`，它按 pdflatex 的协议应答
    （`.log` 版式、`file:line` 前缀、`l.N` 上下文、`.aux`、返回码、多遍 rerun）。
    `result.json.toolchain.mock_engine` 里写着替身路径 —— 这是有意的标记，真实运行时它不存在。
-2. **Skill 资源只收 UTF-8 文本文件**，所以这里删掉了运行产物里的二进制：
+2. **Skill 资源只收特定的 UTF-8 文本类型**，所以这里删掉了运行产物里的
    `main.pdf`（替身写出的 3 页占位文档）、`figures/loss-curve.png`（自动生成的缺图占位）、
    以及只对当次运行成立的 `main.aux`/`run.log`/`verification.json`。
-   也就是说：`result.json` 里 `artifacts.pdf` 指向的文件不在本目录。
+   `build_compile.log` 也删掉了：平台预检明确拒绝 `.log` 作为 Skill 资源
+   （`unsupported Skill resource: build_compile.log`）。也就是说：`result.json` 里
+   `artifacts.pdf` / `artifacts.log` 指向的文件不在本目录 —— 这是平台格式限制，不是运行失败。
 3. 因此**不要对这个目录跑 `verify`** —— 它要求声明的 PDF 真的存在。请对自己的 `run` 输出跑：
 
    ```bash
@@ -40,7 +42,6 @@ python3 scripts/latexforge.py run \
 | `checks.csv` | `C01`–`C10` 全 pass（10/10） |
 | `gaps.csv` | 1 条：图片缺失，需要作者提供原图 |
 | `compile_report.md` | 人读版本：状态、根因、检查、改动、缺口、复现命令 |
-| `build_compile.log` | 第 2 遍收敛的日志（`Output written on main.pdf (3 pages, ...)`） |
 | `result.json` | 契约：9 个 `output_contract.fields` 全部路由成功，`missing` 为空 |
 | `main.tex` | 交付源码 = 作者的源文件 + 4 处改动；没有为了方便调试插入的 `\listfiles` |
 
