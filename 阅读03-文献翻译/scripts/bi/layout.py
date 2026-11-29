@@ -38,6 +38,10 @@ _BULLET_RE = re.compile(r"^\s*(?:[\u2022\-\*\u00b7\u25cf\u25aa]|\(\d{1,2}\)|\d{1
 _EMAIL_RE = re.compile(r"[\w.+-]+@[\w-]+\.[\w.]+")
 _PAGE_NUMBER_RE = re.compile(r"^\s*(?:page\s*)?\d{1,3}\s*(?:/\s*\d{1,3})?\s*$", re.IGNORECASE)
 _TERMINAL = ".!?:;。！？：；"
+# A line where letter case flips inside words far more often than real text does
+# ("pightrconteBEnT") is a line the PDF reader could not reconstruct: two text
+# fragments interleaved at the same baseline. Reported, never silently translated.
+_CASE_FLIP = re.compile(r"[a-z][A-Z]")
 
 
 # --------------------------------------------------------------------- helpers
@@ -191,6 +195,7 @@ def _line_records(page):
             "size": float(line.get("size") or 0.0),
             "font": line.get("font") or "",
             "page": page.get("number"),
+            "interleave": len(_CASE_FLIP.findall(text)) if len(text) >= 40 else 0,
         })
     return out
 
@@ -281,6 +286,7 @@ def _page_blocks(page, ordered, body_size, stats):
 def _start_block(line, kind=None):
     return {
         "text": line["text"],
+        "interleave": line.get("interleave") or 0,
         "size": line["size"],
         "font": line["font"],
         "bbox": [line["x0"], line["y1"], line["x1"], line["y0"]],
@@ -526,6 +532,7 @@ def _finish_blocks(blocks, body_size):
     for block in blocks:
         block["text"] = base.norm_ws(block["text"])
         block["body_size"] = body_size
+        block["interleave"] = max([block.get("interleave") or 0, len(_CASE_FLIP.findall(block["text"]))]) if len(block["text"]) >= 40 else 0
         if not block["text"]:
             continue
         numbers = len(re.findall(r"\d+(?:\.\d+)?", block["text"]))
@@ -594,6 +601,11 @@ def _classify_units(blocks, document, translate_references, warn):
             block["translatable"] = False
         block["kind"] = kind
         block["translatable"] = bool(block.get("translatable", kind in TRANSLATE_KINDS))
+        if (block.get("interleave") or 0) >= 4 and len(block["text"]) >= 40:
+            block["suspect"] = True
+            block["suspect_reason"] = ("the source line could not be reconstructed: the PDF "
+                                       "draws two text fragments over the same baseline")
+            block["translatable"] = False
         block.pop("_start", None)
         block.pop("_last_line", None)
         units.append(block)

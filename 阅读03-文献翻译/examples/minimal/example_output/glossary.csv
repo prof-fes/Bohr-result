@@ -2,3 +2,7 @@ term_id,source,target,status,kind,note,occurrences,pages,authority,covered_by
 G001,mixture-of-experts,专家混合,locked,concept,declared by the case,1,,case,
 G002,load-balancing loss,负载均衡损失,locked,concept,declared by the case,1,,case,
 G003,BLEU,BLEU,keep,metric,metric name kept verbatim,2,,case,
+G004,neural network,神经网络,proposed,concept,通用译名，指网络结构而非“神经系统”,1,,seed,
+G005,attention,注意力,proposed,concept,通用译名；与 self-attention 的自注意力区分,1,,seed,
+G006,machine translation,机器翻译,proposed,task,固定任务名；缩写 MT 保留原文,1,,seed,
+G007,baseline,基线,proposed,concept,亦译“基准”；本表统一用“基线”,1,,seed,

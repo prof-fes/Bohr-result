@@ -196,6 +196,13 @@ def build_result(manifest, check_results, metrics, status, extra=None):
     }
     uncertainty = list(manifest.get("uncertainty") or [])
     for unit in units:
+        if unit.get("suspect"):
+            uncertainty.append({
+                "unit_id": unit["id"],
+                "what": "source paragraph not translatable: it could not be read reliably",
+                "why": unit.get("suspect_reason") or "unreconstructable source line",
+            })
+    for unit in units:
         if unit.get("translatable") and not translations.get(unit["id"]):
             uncertainty.append({
                 "unit_id": unit["id"],
@@ -311,7 +318,20 @@ def build_bilingual_md(manifest, check_results, status):
     lines.append("")
     current_section = None
     for unit in units:
-        if not unit.get("translatable"):
+        if not unit.get("translatable") and not unit.get("suspect"):
+            continue
+        if unit.get("suspect"):
+            if unit.get("page") is None and unit.get("section") is None:
+                continue
+            lines.append("")
+            lines.append("### %s \u00b7 unreadable source line" % unit["id"])
+            lines.append("")
+            lines.append("**EN** %s" % _md_escape(unit["text"]))
+            lines.append("")
+            lines.append("**ZH** **\u5f85\u8bd1** - the source line could not be read "
+                         "reliably (two text fragments share one baseline in the PDF); "
+                         "see `result.json` `uncertainty`.")
+            lines.append("")
             continue
         section = unit.get("section") or "Body"
         if section != current_section:

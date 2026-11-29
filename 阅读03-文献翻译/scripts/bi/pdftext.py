@@ -112,8 +112,9 @@ _IDENT = (1.0, 0.0, 0.0, 1.0, 0.0, 0.0)
 # pdfTeX encodes an inter-word space as a -250 TJ offset, i.e. exactly 0.25 em,
 # so the threshold has to sit a little below that to be a strict comparison.
 _WORD_GAP = 0.2
-# A horizontal gap wider than this many em always starts a new line entry.
+# A horizontal gap at least this wide always starts a new line entry.
 _LINE_JUMP = 2.0
+_LINE_JUMP_MIN = 14.0
 
 
 _WHITESPACE = b"\x00\t\n\x0c\r "
@@ -1512,6 +1513,12 @@ class _GState(object):
         self.dirty = False
 
 
+def _line_jump(size):
+    """Largest horizontal gap (in points) still treated as the same line."""
+    two_em = _LINE_JUMP * size
+    return two_em if two_em > _LINE_JUMP_MIN else _LINE_JUMP_MIN
+
+
 def _band_width(band):
     """Widest contiguous stretch of one band, ignoring gaps wider than two em.
 
@@ -1524,7 +1531,7 @@ def _band_width(band):
     start = ordered[0][1]
     end = ordered[0][2]
     for run in ordered[1:]:
-        if run[1] - end > _LINE_JUMP * run[4]:
+        if run[1] - end >= _line_jump(run[4]):
             if end - start > best:
                 best = end - start
             start = run[1]
@@ -1636,10 +1643,12 @@ class _TextExtractor(object):
         for run in runs:
             center = run[0]
             size = run[4]
+            # The anchor stays at the first (highest) run of the band: letting
+            # it follow a larger run would let a chain of 6 pt steps weld
+            # several baselines together.
             if bands and abs(center - anchor) <= 0.6 * max(size, band_size):
                 bands[-1].append(run)
                 if size > band_size:
-                    anchor = center
                     band_size = size
                 continue
             bands.append([run])
@@ -1703,7 +1712,7 @@ class _TextExtractor(object):
         last_x = max(band[0][1], band[0][2])
         for run in band[1:]:
             gap = run[1] - last_x
-            if (gap > _LINE_JUMP * run[4]
+            if (gap >= _line_jump(run[4])
                     or (gap > 0.5 * run[4]
                         and self._gutter_between(last_x, run[1], run[4]))):
                 self._append_line(cluster, out)

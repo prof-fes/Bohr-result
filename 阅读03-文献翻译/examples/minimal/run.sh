@@ -23,7 +23,7 @@ mkdir -p "$OUT/work/translations"
 cp "$HERE/example_output/work/translations/batch-001.json" "$OUT/work/translations/"
 
 # 3. merge, repair terms left in English, rebuild, verify
-$TP apply    --out "$OUT" --repair
+$TP apply    --out "$OUT" --repair --no-docx
 $TP verify   --out "$OUT"
 
 echo

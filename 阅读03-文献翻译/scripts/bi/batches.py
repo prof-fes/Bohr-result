@@ -135,6 +135,10 @@ def plan(units, config):
     scope_note = None
     candidates, scope_note = _scope_filter(units, config.get("scope"), warn)
     translatable = [unit for unit in candidates if unit.get("translatable")]
+    unreadable = [unit["id"] for unit in units if unit.get("suspect")]
+    if unreadable:
+        warn("paragraphs with an unreconstructable source line were excluded from the plan",
+             count=len(unreadable))
     # priority order, but preserve reading order inside each priority class
     ordered = sorted(enumerate(translatable),
                      key=lambda pair: (PRIORITY.get(pair[1]["kind"], 9), pair[0]))
@@ -197,6 +201,7 @@ def plan(units, config):
             "deferred_chars": sum(base.char_len(unit["text"]) for unit in deferred),
         },
         "deferred_ids": [unit["id"] for unit in deferred],
+        "unreadable_ids": unreadable,
         "scope": scope_note,
     }
 
@@ -350,6 +355,41 @@ def _pairs_from_payload(data, problems, path):
             elif isinstance(value, dict) and (value.get("target") or value.get("translation")):
                 pairs.append((str(key), value.get("target") or value.get("translation")))
     return pairs
+
+
+def load_uncertainty(out_dir):
+    """Collect the translator's own uncertainty entries from the batch files.
+
+    The payload asks for `uncertainty: [{id, what, why}]`; dropping those on
+    ingest would throw away exactly the part of the contract that says "this bit
+    is not certain", so they are merged into the result.
+    """
+    out_dir = Path(out_dir)
+    folder = out_dir / "work" / "translations"
+    entries = []
+    if not folder.is_dir():
+        return entries
+    for path in sorted(folder.glob("*.json")):
+        try:
+            data = base.read_json(path)
+        except Exception:
+            continue
+        items = None
+        if isinstance(data, dict):
+            items = data.get("uncertainty") or data.get("uncertainties")
+        if not isinstance(items, list):
+            continue
+        for item in items:
+            if not isinstance(item, dict):
+                continue
+            unit_id = item.get("id") or item.get("unit_id")
+            what = item.get("what") or item.get("issue") or item.get("note")
+            why = item.get("why") or item.get("reason") or ""
+            if not what:
+                continue
+            entries.append({"unit_id": unit_id, "what": str(what)[:400],
+                            "why": str(why)[:400], "source_file": path.name})
+    return entries
 
 
 def coverage(units, translations):

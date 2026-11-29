@@ -660,9 +660,76 @@
    "unit_ids": [
     "P0003"
    ]
+  },
+  {
+   "term_id": "G004",
+   "source": "neural network",
+   "target": "神经网络",
+   "status": "proposed",
+   "kind": "concept",
+   "note": "通用译名，指网络结构而非“神经系统”",
+   "occurrences": 1,
+   "pages": [],
+   "authority": "seed",
+   "covered_by": "",
+   "unit_ids": [
+    "P0008"
+   ]
+  },
+  {
+   "term_id": "G005",
+   "source": "attention",
+   "target": "注意力",
+   "status": "proposed",
+   "kind": "concept",
+   "note": "通用译名；与 self-attention 的自注意力区分",
+   "occurrences": 1,
+   "pages": [],
+   "authority": "seed",
+   "covered_by": "",
+   "unit_ids": [
+    "P0008"
+   ]
+  },
+  {
+   "term_id": "G006",
+   "source": "machine translation",
+   "target": "机器翻译",
+   "status": "proposed",
+   "kind": "task",
+   "note": "固定任务名；缩写 MT 保留原文",
+   "occurrences": 1,
+   "pages": [],
+   "authority": "seed",
+   "covered_by": "",
+   "unit_ids": [
+    "P0001"
+   ]
+  },
+  {
+   "term_id": "G007",
+   "source": "baseline",
+   "target": "基线",
+   "status": "proposed",
+   "kind": "concept",
+   "note": "亦译“基准”；本表统一用“基线”",
+   "occurrences": 1,
+   "pages": [],
+   "authority": "seed",
+   "covered_by": "",
+   "unit_ids": [
+    "P0003"
+   ]
   }
  ],
- "uncertainty": [],
+ "uncertainty": [
+  {
+   "unit_id": "P0007",
+   "what": "logits 是否需要中文译名",
+   "why": "领域惯例保留英文，各刊用法不一致",
+   "source_file": "batch-001.json"
+  }
+ ],
  "changes": [
   {
    "action": "term_repaired",
@@ -1223,6 +1290,66 @@
     "unit_ids": [
      "P0003"
     ]
+   },
+   {
+    "term_id": "G004",
+    "source": "neural network",
+    "target": "神经网络",
+    "status": "proposed",
+    "kind": "concept",
+    "note": "通用译名，指网络结构而非“神经系统”",
+    "occurrences": 1,
+    "pages": [],
+    "authority": "seed",
+    "covered_by": "",
+    "unit_ids": [
+     "P0008"
+    ]
+   },
+   {
+    "term_id": "G005",
+    "source": "attention",
+    "target": "注意力",
+    "status": "proposed",
+    "kind": "concept",
+    "note": "通用译名；与 self-attention 的自注意力区分",
+    "occurrences": 1,
+    "pages": [],
+    "authority": "seed",
+    "covered_by": "",
+    "unit_ids": [
+     "P0008"
+    ]
+   },
+   {
+    "term_id": "G006",
+    "source": "machine translation",
+    "target": "机器翻译",
+    "status": "proposed",
+    "kind": "task",
+    "note": "固定任务名；缩写 MT 保留原文",
+    "occurrences": 1,
+    "pages": [],
+    "authority": "seed",
+    "covered_by": "",
+    "unit_ids": [
+     "P0001"
+    ]
+   },
+   {
+    "term_id": "G007",
+    "source": "baseline",
+    "target": "基线",
+    "status": "proposed",
+    "kind": "concept",
+    "note": "亦译“基准”；本表统一用“基线”",
+    "occurrences": 1,
+    "pages": [],
+    "authority": "seed",
+    "covered_by": "",
+    "unit_ids": [
+     "P0003"
+    ]
    }
   ],
   "qa": {
@@ -1242,7 +1369,14 @@
    "term_violations": 0,
    "term_consistency_rate": 1.0
   },
-  "uncertainty": [],
+  "uncertainty": [
+   {
+    "unit_id": "P0007",
+    "what": "logits 是否需要中文译名",
+    "why": "领域惯例保留英文，各刊用法不一致",
+    "source_file": "batch-001.json"
+   }
+  ],
   "status": "ok"
  },
  "missing_contract_fields": [],
@@ -1274,6 +1408,7 @@
    "deferred_chars": 0
   },
   "deferred_ids": [],
+  "unreadable_ids": [],
   "scope": null
  },
  "artifacts": [
@@ -1292,22 +1427,16 @@
   {
    "role": "glossary",
    "path": "glossary.csv",
-   "bytes": 311,
-   "sha256": "69c6706f64c52ed04e95ecee9510c1f784b8fbbd8d31fdb39a76731f19af7e56"
+   "bytes": 730,
+   "sha256": "8fcf8743a15811f1556f6cffc414414d3d77fd33e263f78bad4b72a050ce2488"
   },
   {
    "role": "review_queue",
    "path": "review_queue.csv",
    "bytes": 72,
    "sha256": "91a049c7a8204fa8754112f56f3c59f3cbb37d289fd85cf1a4553b5772c28f37"
-  },
-  {
-   "role": "bilingual_editable",
-   "path": "bilingual.docx",
-   "bytes": 38147,
-   "sha256": "a06a03dcf081e130ccbfcb5944d0b320e050d6c25db9bb17970b407a37ed3846"
   }
  ],
- "generated_at": "2026-11-29T17:39:36+0800",
+ "generated_at": "2026-11-29T17:46:36+0800",
  "gaps": []
 }

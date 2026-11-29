@@ -261,6 +261,14 @@ def apply(out_dir, log=None, repair=False, extra_config=None):
         manifest["uncertainty"].extend(
             {"what": "translation file problem",
              "why": "%s: %s" % (p.get("file"), p.get("problem"))} for p in problems)
+    stated = batches.load_uncertainty(out_dir)
+    if stated:
+        # keep the translator's own uncertainty, but never duplicate a unit entry
+        seen = {(u.get("unit_id"), u.get("what")) for u in manifest.get("uncertainty") or []}
+        fresh = [item for item in stated
+                 if (item.get("unit_id"), item.get("what")) not in seen]
+        manifest["uncertainty"] = (manifest.get("uncertainty") or []) + fresh
+        log("translator uncertainty merged", count=len(fresh))
     if extra_config:
         manifest["config"].update({k: v for k, v in extra_config.items() if v is not None})
     if repair:
