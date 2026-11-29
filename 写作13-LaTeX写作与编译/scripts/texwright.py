@@ -103,16 +103,46 @@ def cmd_inspect(args):
 
 
 def cmd_build(args):
-    ctx = session.run(args.input, args.out, args.work, {
-        "engine": args.engine,
-        "max_rounds": args.max_rounds,
-        "max_passes": args.max_passes,
-        "timeout": args.timeout,
-        "no_engine": args.no_engine,
-        "latexmk": not args.no_latexmk,
-        "default_input": args.default_input,
-        "tex_dirs": args.tex_dir,
-    })
+    try:
+        ctx = session.run(args.input, args.out, args.work, {
+            "engine": args.engine,
+            "max_rounds": args.max_rounds,
+            "max_passes": args.max_passes,
+            "timeout": args.timeout,
+            "no_engine": args.no_engine,
+            "latexmk": not args.no_latexmk,
+            "default_input": args.default_input,
+            "tex_dirs": args.tex_dir,
+        })
+    except Exception as exc:  # never leave the harness without a result.json
+        import traceback
+        trace = traceback.format_exc()
+        case_id = None
+        try:
+            case_id = input_case.load(args.input,
+                                      default_root=args.default_input)["case_id"]
+        except Exception:
+            pass
+        os.makedirs(args.out, exist_ok=True)
+        result = {
+            "skill": "texwright", "skill_version": evidence.SKILL_VERSION,
+            "case_id": case_id, "status": "failed",
+            "status_reasons": ["internal error: %s: %s" % (type(exc).__name__, exc)],
+            "mode": None, "deliverable": {"main_file": None}, "artifacts": [],
+            "build": {}, "diagnosis": {"findings": [], "root_causes": []},
+            "changes": [], "checks": [], "sources": [], "gaps": [],
+            "uncertainty": {"internal_error": trace[-2000:]},
+            "reproduce": {}, "output_contract": {"fields": [], "satisfied": [],
+                                                 "missing": [], "empty": [], "routes": {}},
+        }
+        try:
+            evidence.write_json(os.path.join(args.out, "result.json"), result)
+        except Exception:
+            pass
+        print("status    failed")
+        print("  reason  internal error: %s: %s" % (type(exc).__name__, exc))
+        print(trace)
+        return 1
     result = ctx.get("result") or {}
     if args.json:
         _print(result)

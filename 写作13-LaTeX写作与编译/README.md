@@ -40,7 +40,7 @@ scripts/
     session.py              the run loop
     audit.py                checks C01–C14 and independent verify
     evidence.py             result.json, CSV and Markdown evidence
-    selftest.py             45 invariants
+    selftest.py             54 invariants
     bench.py                10 fault fixtures + naive baseline
 examples/
   repair/                   broken project, materialised by run.sh (no .tex in the package)
@@ -74,7 +74,7 @@ python3 "$SKILL/scripts/texwright.py" selftest --out /tmp/tw-selftest
 python3 "$SKILL/scripts/texwright.py" bench    --out /tmp/tw-bench
 ```
 
-With TeX Live 2026 on the test machine: **45/45 invariants**, **10/10 benchmark
+With TeX Live 2026 on the test machine: **54/54 invariants**, **10/10 benchmark
 expectations met**, 8/10 fixtures compiled (the other two are deliberately not
 auto-repairable and end as `partial` with a root cause), against **3/10** for a
 single-pass naive baseline.  See `reference/VALIDATION.md`.

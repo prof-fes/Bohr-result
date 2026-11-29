@@ -67,22 +67,22 @@ def _finding(code, severity, rel, line, message, root, fix=None, **extra):
     return item
 
 
-def _exists_graphic(root, rel, name):
-    base = name.replace("\\", "/")
-    cand = os.path.join(root, base)
-    if os.path.isfile(cand):
-        return cand
-    if not os.path.splitext(base)[1]:
-        for ext in GRAPHIC_EXTS:
-            if os.path.isfile(cand + ext):
-                return cand + ext
-        for ext in (".pdf", ".png", ".jpg"):
-            if os.path.isfile(cand + ext):
-                return cand + ext
-    # relative to the including file as well
-    alt = os.path.join(root, os.path.dirname(rel), base)
-    if os.path.isfile(alt):
-        return alt
+def _exists_graphic(root, rel, name, prefixes=()):
+    bases = [name.replace("\\", "/")]
+    for prefix in prefixes or ():
+        bases.append(prefix.rstrip("/") + "/" + name.replace("\\", "/"))
+    for base in bases:
+        cand = os.path.join(root, base)
+        if os.path.isfile(cand):
+            return cand
+        if not os.path.splitext(base)[1]:
+            for ext in GRAPHIC_EXTS:
+                if os.path.isfile(cand + ext):
+                    return cand + ext
+        # relative to the including file as well
+        alt = os.path.join(root, os.path.dirname(rel), base)
+        if os.path.isfile(alt):
+            return alt
     return None
 
 
@@ -135,10 +135,22 @@ def run(project, root, engine_hint="pdflatex"):
     # ---- environments ---------------------------------------------------
     for env in project.envs:
         if not env.get("ok"):
+            if env.get("stray_end"):
+                findings.append(_finding(
+                    "LF204", "error", env["rel"], env.get("end") or 0,
+                    "\\end{%s} has no matching \\begin" % env["name"],
+                    "stray_environment_end"))
+                continue
+            if env.get("begin") is None:
+                continue
+            detail = ""
+            if env.get("closed_by"):
+                detail = "; it is closed by \\end{%s} on line %s" % (
+                    env["closed_by"], env.get("end"))
             findings.append(_finding(
                 "LF203", "error", env["rel"], env.get("begin") or 0,
-                "environment {%s} opened on line %s is never closed"
-                % (env["name"], env.get("begin")),
+                "environment {%s} opened on line %s is never closed%s"
+                % (env["name"], env.get("begin"), detail),
                 "unclosed_environment"))
 
     # ---- text-mode scripts ---------------------------------------------
@@ -166,7 +178,7 @@ def run(project, root, engine_hint="pdflatex"):
 
     # ---- graphics and includes -----------------------------------------
     for g in project.graphics:
-        if not _exists_graphic(root, g["rel"], g["name"]):
+        if not _exists_graphic(root, g["rel"], g["name"], project.graphicspath):
             findings.append(_finding(
                 "LF207", "error", g["rel"], g["line"],
                 "figure file not found: %s" % g["name"], "missing_graphic",

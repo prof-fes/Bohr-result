@@ -6,7 +6,7 @@ Produced by `python3 run.py` on TeX Live 2026 (Windows).
 status    partial
 reason    composed manuscript carries TODO placeholder(s): author
 engine    pdflatex (TeX Live 2026)
-command   latexmk -pdf -interaction=nonstopmode -file-line-error -synctex=0 -max-print-line=1000 main.tex
+command   latexmk -pdf -interaction=nonstopmode -file-line-error -synctex=0 main.tex
 passes    1
 pdf       main.pdf (2 pages)
 changes   0 (nothing in the materials was edited)

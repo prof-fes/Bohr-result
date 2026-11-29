@@ -115,8 +115,20 @@ def plan_from_log(facts, root, project, build_dir):
                                          "the file exists in the project but not on the build path",
                                          source=src, target=wanted))
                 elif not src:
+                    ext = os.path.splitext(wanted)[1].lower()
                     base = os.path.splitext(wanted)[0]
-                    if base in SUBSTITUTES and SUBSTITUTES[base]:
+                    if ext not in (".sty", ".cls"):
+                        # .bbl/.bst/.bib/.pdf: not an installable TeX package;
+                        # the driver's missing pass or the author is the cause.
+                        key = ("needs_review", wanted)
+                        if key not in seen:
+                            seen.add(key)
+                            plans.append(_record("needs_review", None, err.get("line"),
+                                                 wanted, "report the missing auxiliary file",
+                                                 "the engine wanted %s; this is not a package "
+                                                 "install problem" % wanted,
+                                                 applied=False))
+                    elif base in SUBSTITUTES and SUBSTITUTES[base]:
                         pkg = SUBSTITUTES[base]
                         key = ("substitute", base)
                         if key not in seen:
@@ -135,7 +147,7 @@ def plan_from_log(facts, root, project, build_dir):
                                                  wanted, "report as a gap",
                                                  "package %s is not installed and has no "
                                                  "known substitute" % base,
-                                                 package=base, applied=True))
+                                                 package=base, applied=False))
         elif cat == "unknown_option":
             m = re.search(r"Option `([^']+)' for package `([^']+)'", msg) or \
                 re.search(r"Unknown option `([^']+)' for package `([^']+)'", msg)
@@ -349,6 +361,9 @@ def _apply_one(root, plan, project, build_dir):
         _write(root, main_rel, text)
         return True, "inserted %s placeholder" % field
 
+    if action in ("needs_install", "needs_review"):
+        return False, plan.get("reason") or "reported only"
+
     return True, "recorded"
 
 
@@ -406,14 +421,20 @@ def _split_comment(line):
 def _wrap_token(line, col=None):
     body, comment = _split_comment(line)
     # Find a script token: identifier then _ or ^ then a simple operand.
-    m = None
+    # Pick the token whose script character is nearest to the reported column;
+    # earlier repairs on the same line shift the columns, so an exact match is
+    # not required (the nearest candidate within a small window is the one the
+    # scanner reported).
+    best = None
+    best_distance = None
     for cand in re.finditer(r"[A-Za-z0-9]+[_^](?:\{[^{}]*\}|[A-Za-z0-9]+)", body):
-        if col is None or abs(cand.start() + 1 - col) <= 3:
-            m = cand
-            break
-    if not m:
+        script_pos = cand.start() + cand.group(0).index("_" if "_" in cand.group(0) else "^")
+        distance = 0 if col is None else abs((script_pos + 1) - col)
+        if best is None or distance < best_distance:
+            best, best_distance = cand, distance
+    if best is None or (col is not None and best_distance > 16):
         return line
-    start, end = m.start(), m.end()
+    start, end = best.start(), best.end()
     # Do not wrap something already inside math.
     before = body[:start]
     if before.count("$") % 2 == 1:

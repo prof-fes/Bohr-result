@@ -60,9 +60,24 @@ def run(input_path, out_dir, work_dir=None, opts=None):
     for note in case["warnings"]:
         ctx["gaps"].append({"what": "输入", "where": case["case_dir"], "why": note})
 
+    if not case["case_dir"] or not os.path.isdir(case["case_dir"]):
+        # A missing input is a client error: say so instead of walking the
+        # current directory and inventing a manuscript from unrelated files.
+        ctx["status"] = "failed"
+        ctx["status_reasons"].append(
+            "input path does not exist or is not a directory: %s"
+            % (case["case_dir"] or input_path or opts.get("default_input")))
+        build = _empty_build(build_dir, None)
+        build["build_dir"] = build_dir
+        ctx["build"] = build
+        ctx["checks"] = audit.run_checks(ctx)
+        ctx["root_causes"] = []
+        _finish(ctx, case, out_dir, build_dir, build, None, t0)
+        return ctx
+
     # ---- stage the build copy -------------------------------------------
-    root = case["case_dir"] or work_dir
-    main_rel = input_case.find_main(case)
+    root = case["case_dir"]
+    main_rel = input_case.find_main(case) if root else None
     if main_rel:
         ctx["mode"] = "repair"
         compiler.copy_tree(root, build_dir)
@@ -175,6 +190,17 @@ def run(input_path, out_dir, work_dir=None, opts=None):
         if not fresh:
             break
         applied = mender.apply(build_dir, main_rel, fresh, build_dir)
+        for plan in fresh:
+            if plan["action"] == "needs_install":
+                ctx["gaps"].append({"what": "宏包 %s" % plan.get("package"),
+                                    "where": "%s:%s" % (main_rel, plan.get("line") or 0),
+                                    "why": plan.get("reason") or "环境未安装且无已知替代",
+                                    "needs": "安装宏包或提供 .sty"})
+            elif plan["action"] == "needs_review":
+                ctx["gaps"].append({"what": "缺失的辅助文件",
+                                    "where": "%s:%s" % (main_rel, plan.get("line") or 0),
+                                    "why": plan.get("reason") or "引擎需要的文件不存在",
+                                    "needs": "重新生成或由作者提供"})
         for item in applied:
             item["round"] = rnd + 1
             item["source"] = "compile_log"
@@ -200,7 +226,14 @@ def run(input_path, out_dir, work_dir=None, opts=None):
     # ---- status ---------------------------------------------------------
     _decide_status(ctx, build, final_findings, compose=(ctx["mode"] == "compose"))
     evidence.stage_deliverables(ctx)
+    ctx["artifacts"] = evidence.provisional_artifacts(ctx)
     ctx["checks"] = audit.run_checks(ctx)
+    failed_checks = [c for c in ctx["checks"] if c["status"] == "fail"]
+    if ctx["status"] == "ok" and failed_checks:
+        ctx["status"] = "partial"
+        ctx["status_reasons"].append(
+            "%d post-build check(s) failed: %s"
+            % (len(failed_checks), ", ".join(c["id"] for c in failed_checks)))
     ctx["root_causes"] = _root_causes(final_findings, build)
     ctx["duration_s"] = round(time.time() - t0, 2)
     _finish(ctx, case, out_dir, build_dir, build, chosen, t0)
@@ -288,6 +321,8 @@ def _root_causes(findings, build):
 def _diff(root, build_dir, main_rel):
     """Unified diff of the source files that changed."""
     chunks = []
+    if not root or not os.path.isdir(root):
+        return ""
     for dirpath, dirnames, filenames in os.walk(build_dir):
         dirnames[:] = [d for d in dirnames if d.lower() not in ("__pycache__", ".git")]
         for name in sorted(filenames):

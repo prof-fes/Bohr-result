@@ -135,7 +135,7 @@ TeX 引擎是外部依赖，用 `probe` 探测；找不到时按第 7 节降级�
 ## 7. 自测与基准（本机真实运行）
 
 ```bash
-python3 "$SKILL/scripts/texwright.py" selftest --out /tmp/tw-selftest   # 45 条不变量
+python3 "$SKILL/scripts/texwright.py" selftest --out /tmp/tw-selftest   # 54 条不变量
 python3 "$SKILL/scripts/texwright.py" bench    --out /tmp/tw-bench      # 10 个故障工程 + 朴素基线对照
 ```
 
@@ -164,4 +164,4 @@ python3 "$SKILL/scripts/texwright.py" bench    --out /tmp/tw-bench      # 10 个
 
 * 版本 **2.0.0**；纯标准库，无第三方依赖；Python 3.8+。
 * 设计来源：本 Skill 的规则来自 TeX 日志与 `.aux` 的公开格式，以及本机 TeX Live 2026 上的真实故障复现；没有引用任何未公开的评分细则。
-* 最近一次本机验证：TeX Live 2026（TinyTeX），`selftest 45/45`，`bench 10/10 预期命中`；平台评分是另一回事，本文件不声称任何平台分数。
+* 最近一次本机验证：TeX Live 2026（TinyTeX），`selftest 54/54`，`bench 10/10 预期命中`；平台评分是另一回事，本文件不声称任何平台分数。

@@ -245,6 +245,51 @@ def unit_tests(rows, out_dir):
         _invariant(rows, "M05", "placeholder figure is a valid one-page PDF",
                    head.startswith(b"%PDF-1.4") and os.path.getsize(pdf) > 300,
                    "%d bytes" % os.path.getsize(pdf))
+        _invariant(rows, "M06", "wrap_math handles a token longer than three characters",
+                   mender._wrap_token("loss_1 = 2", 5) == "$loss_1$ = 2",
+                   mender._wrap_token("loss_1 = 2", 5))
+
+        facts_bbl = texlog.parse_tex_log("! LaTeX Error: File `refs.bbl' not found.\n"
+                                         "l.12 \\bibliography{refs}\n", "main.tex")
+        plan_root = _fixture(tmp, "bibmiss", {
+            "main.tex": "\\documentclass{article}\\begin{document}x\\end{document}\n"})
+        proj_b = scanner.scan_project(plan_root, "main.tex")
+        bbl_plans = mender.plan_from_log(facts_bbl, plan_root, proj_b, plan_root)
+        _invariant(rows, "M07", "a missing .bbl is reported, never recorded as an applied change",
+                   any(p["action"] == "needs_review" for p in bbl_plans) and
+                   all(not p["applied"] for p in bbl_plans),
+                   str([(p["action"], p["applied"]) for p in bbl_plans]))
+
+        facts_fl = texlog.parse_tex_log("main.tex:42: Undefined control sequence.\n"
+                                        "l.42 \\toprule\n", "main.tex")
+        _invariant(rows, "L09", "file-line errors keep the offending source line",
+                   "toprule" in (facts_fl["errors"][0].get("context") or ""),
+                   str(facts_fl["errors"][:1]))
+
+        env_root = _fixture(tmp, "env", {
+            "main.tex": "\\documentclass{article}\n\\begin{document}\n\\begin{itemize}\n"
+                        "\\item a\n\\end{enumerate}\n\\end{document}\n"})
+        env_proj = scanner.scan_project(env_root, "main.tex")
+        env_find, _ = preflight.run(env_proj, env_root)
+        _invariant(rows, "P04", "mismatched environments are reported",
+                   any(f["code"] == "LF203" for f in env_find),
+                   ",".join(f["code"] for f in env_find))
+
+        gp_root = _fixture(tmp, "graphicspath", {
+            "main.tex": "\\documentclass{article}\n\\usepackage{graphicx}\n"
+                        "\\graphicspath{{figs/}}\n\\begin{document}\n"
+                        "\\includegraphics{plot}\n\\end{document}\n"})
+        compiler.placeholder_pdf("plot", os.path.join(gp_root, "figs", "plot.pdf"))
+        gp_proj = scanner.scan_project(gp_root, "main.tex")
+        gp_find, _ = preflight.run(gp_proj, gp_root)
+        _invariant(rows, "P05", "\\graphicspath is honoured (no false missing-figure error)",
+                   not any(f["code"] == "LF207" for f in gp_find),
+                   str([f["code"] for f in gp_find]))
+
+        missing_case = input_case.load(os.path.join(tmp, "no-such-input"))
+        _invariant(rows, "I01", "a missing input path never falls back to the filesystem root",
+                   missing_case["case_dir"] is None and not missing_case["materials"],
+                   "%s %s" % (missing_case["case_dir"], missing_case["warnings"]))
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 
@@ -368,6 +413,37 @@ def e2e_tests(rows, out_dir, tex_available):
                "## Gaps" in report_md)
     _invariant(rows, "E23", "changes.diff is delivered as .txt, never as .diff",
                not os.path.exists(os.path.join(out, "changes.diff")))
+
+    _invariant(rows, "E24", "contract fields exist as top-level result keys",
+               res.get("manuscript_tex") == "main.tex" and
+               res.get("compiled_pdf") == "main.pdf",
+               "manuscript_tex=%r compiled_pdf=%r" % (res.get("manuscript_tex"),
+                                                      res.get("compiled_pdf")))
+
+    ctx7, out7, _ = run_case("undefined-citation", {"main.tex": r"""\documentclass{article}
+\usepackage{natbib}
+\begin{document}
+Prior work~\citep{ghost2099}.
+\bibliographystyle{plainnat}
+\end{document}
+"""})
+    c06 = [c for c in ctx7["checks"] if c["id"] == "C06"]
+    _invariant(rows, "E25", "an unresolved citation demotes the status below ok",
+               ctx7["status"] == "partial" and
+               ((not tex_available) or (c06 and c06[0]["status"] == "fail")),
+               "%s %s" % (ctx7["status"], c06[0]["status"] if c06 else "no C06"))
+
+    ctx8, out8, _ = run_case("template-fields", {"main.tex": r"""\documentclass{article}
+\begin{document}
+\maketitle
+Body text.
+\end{document}
+"""})
+    _invariant(rows, "E26", "missing template fields become a placeholder and a partial status",
+               ctx8["status"] == "partial" and
+               len([c for c in ctx8["changes"] if c["action"] == "template_field"]) == 2,
+               "%s %s" % (ctx8["status"],
+                          [c["action"] for c in ctx8["changes"]]))
 
 
 def run(out_dir, opts=None):

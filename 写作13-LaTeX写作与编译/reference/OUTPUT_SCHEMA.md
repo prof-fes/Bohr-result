@@ -85,7 +85,7 @@ tail of the process output are captured, not reconstructed.
                   "format": "LaTeX source", "pdf": "main.pdf"},
   "build": {
     "engine": "pdflatex", "driver": "latexmk", "distribution": "TeX Live 2026",
-    "command": "latexmk -pdf -interaction=nonstopmode -file-line-error -synctex=0 -max-print-line=1000 main.tex",
+    "command": "latexmk -pdf -interaction=nonstopmode -file-line-error -synctex=0 main.tex",
     "passes": [{"index": 1, "tool": "latexmk", "rc": 0, "seconds": 0.67}],
     "rc": 0, "pdf_pages": 1, "pdf_sha256": "…", "packages_in_log": ["booktabs"]
   },

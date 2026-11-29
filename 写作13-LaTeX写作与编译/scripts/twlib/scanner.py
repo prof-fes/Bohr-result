@@ -217,6 +217,7 @@ class Project:
         self.commands = {}
         self.bib_files = []
         self.tex_files = []
+        self.graphicspath = []
 
     def rel_label(self, rel):
         return rel.replace("\\", "/")
@@ -372,6 +373,11 @@ def _scan_file(proj, rel, text):
                                    "rel": rel, "line": line_of(clean, m.start())})
 
     # ---- graphics / includes -------------------------------------------
+    for m in re.finditer(r"\\graphicspath\s*\{((?:\{[^}]*\})+)\}", clean):
+        for item in re.finditer(r"\{([^}]*)\}", m.group(1)):
+            prefix = item.group(1).strip().strip("/")
+            if prefix and prefix not in proj.graphicspath:
+                proj.graphicspath.append(prefix)
     for m in re.finditer(r"\\includegraphics\*?\s*(?:\[[^\]]*\])?\s*\{([^}]*)\}", clean):
         proj.graphics.append({"name": m.group(1).strip(), "rel": rel,
                               "line": line_of(clean, m.start())})
@@ -461,9 +467,15 @@ def _scan_file(proj, rel, text):
                                     math = math or ("env", env)
                             else:
                                 if env_stack:
-                                    env, bline, brel = env_stack.pop()
-                                    proj.envs.append({"name": env, "rel": rel, "begin": bline,
-                                                      "end": idx + 1, "ok": env_stack == [] or True})
+                                    top, bline, brel = env_stack.pop()
+                                    proj.envs.append({
+                                        "name": top, "rel": rel, "begin": bline,
+                                        "end": idx + 1, "ok": top == env,
+                                        "closed_by": env if top != env else None})
+                                else:
+                                    proj.envs.append({"name": env, "rel": rel, "begin": None,
+                                                      "end": idx + 1, "ok": False,
+                                                      "stray_end": True})
                                 if math and math[0] == "env" and math[1] == env:
                                     math = None
                             i += bm.end()

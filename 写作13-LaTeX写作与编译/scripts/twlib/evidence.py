@@ -130,7 +130,7 @@ def route_contract(fields, ctx):
             satisfied.append(name)
             routes[name] = route
     return {"fields": [str(f) for f in fields], "satisfied": satisfied,
-            "missing": missing, "empty": empty, "routes": routes}
+            "missing": missing, "empty": empty, "routes": routes, "values": out}
 
 
 def inventory(project):
@@ -213,6 +213,7 @@ def assemble(ctx):
             artifacts.append(artifact(out_dir, name, role))
 
     contract = route_contract(ctx.get("contract_fields") or [], ctx)
+    values = contract.pop("values", {})
     result = {
         "skill": "texwright",
         "skill_version": SKILL_VERSION,
@@ -266,10 +267,8 @@ def assemble(ctx):
         "inventory": inventory(project),
         "generated_at": _now(),
     }
-    for name, value in contract.items():
-        if name in ("fields", "satisfied", "missing", "empty", "routes"):
-            continue
-        result[name] = value
+    for name, value in values.items():
+        result.setdefault(name, value)
     return result
 
 
@@ -300,6 +299,28 @@ def stage_deliverables(ctx):
                             (p.get("command"), p.get("rc"), p.get("seconds") or 0,
                              p.get("output") or ""))
     scanner.write_text(os.path.join(out_dir, "build_stdout.txt"), "\n".join(stdout_parts))
+
+
+def provisional_artifacts(ctx):
+    """The artifacts that already exist right after staging.
+
+    C14 runs before the report/CSV files are written, so it must be given the
+    staged files (source, PDF, logs) rather than an empty list; otherwise it
+    would pass without looking at anything.
+    """
+    out_dir = ctx["out_dir"]
+    deliverable = ctx.get("deliverable") or {}
+    rows = []
+    main_rel = deliverable.get("main_file")
+    if main_rel and os.path.isfile(os.path.join(out_dir, main_rel)):
+        rows.append(artifact(out_dir, main_rel, "main_source"))
+    pdf = "main.pdf"
+    if os.path.isfile(os.path.join(out_dir, pdf)):
+        rows.append(artifact(out_dir, pdf, "pdf"))
+    for name, role in (("build.log", "build_log"), ("build_stdout.txt", "build_log")):
+        if os.path.isfile(os.path.join(out_dir, name)):
+            rows.append(artifact(out_dir, name, role))
+    return rows
 
 
 def write_outputs(ctx):

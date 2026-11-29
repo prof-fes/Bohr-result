@@ -7,7 +7,7 @@ from that run; a machine without a TeX engine ends as `partial` with
 ```
 status    ok
 engine    pdflatex (TeX Live 2026)
-command   latexmk -pdf -interaction=nonstopmode -file-line-error -synctex=0 -max-print-line=1000 main.tex
+command   latexmk -pdf -interaction=nonstopmode -file-line-error -synctex=0 main.tex
 passes    1
 pdf       main.pdf (1 page)
 changes   4

@@ -122,6 +122,14 @@ def parse_tex_log(text, default_file="main.tex"):
         if em and not line.startswith("("):
             err = {"file": os.path.basename(em.group(1)), "line": int(em.group(2)),
                    "message": em.group(3).strip(), "raw": line.strip()}
+            # -file-line-error suppresses the "!" line but the following "l.N"
+            # line still carries the offending source text; repairs that need to
+            # name a control sequence depend on it.
+            for k in range(i + 1, min(i + 6, len(lines))):
+                lm = LINE_MARK.match(lines[k])
+                if lm:
+                    err["context"] = lm.group(2).strip()[:160]
+                    break
         else:
             cm = ERR_CLASSIC.match(line)
             if cm:

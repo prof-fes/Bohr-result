@@ -75,7 +75,10 @@ def load(input_path, default_root="/input"):
                 break
     else:
         info["warnings"].append("input path does not exist: %s" % input_path)
-        info["case_dir"] = os.path.dirname(path)
+        # Never fall back to the parent of a missing path: for the harness
+        # default /input that would be "/" and the material walk would scan the
+        # whole filesystem.
+        info["case_dir"] = None
 
     raw = {}
     if case_file:
@@ -124,19 +127,19 @@ def load(input_path, default_root="/input"):
     info["declared"] = declared
 
     # task.md travels with the case and is a requirement source, not a material.
-    task_md = os.path.join(info["case_dir"] or "", "task.md")
-    if os.path.isfile(task_md):
+    task_md = os.path.join(info["case_dir"], "task.md") if info["case_dir"] else None
+    if task_md and os.path.isfile(task_md):
         text = scanner.read_text(task_md) or ""
         if not info["task"]:
             info["task"] = text
         info["task_md"] = text
 
-    root = info["case_dir"] or "."
+    root = info["case_dir"]
     resolved = []
-    for rel in declared:
+    for rel in (declared if root else []):
         rel = rel.replace("\\", "/")
         full = os.path.join(root, rel)
-        if os.path.isfile(full):
+        if os.path.isfile(full) or os.path.isdir(full):
             resolved.append(rel)
         else:
             info["missing_declared"].append(rel)
@@ -144,18 +147,19 @@ def load(input_path, default_root="/input"):
     # Everything else in the case directory is a candidate material too; the
     # harness often drops files next to case.json without listing them.
     present = []
-    for dirpath, dirnames, filenames in os.walk(root):
-        dirnames[:] = [d for d in dirnames if d.lower() not in SKIP_DIRS and not d.startswith(".")]
-        for name in sorted(filenames):
-            full = os.path.join(dirpath, name)
-            rel = os.path.relpath(full, root).replace("\\", "/")
-            if name.lower() in SKIP_NAMES:
-                continue
-            ext = os.path.splitext(name)[1].lower()
-            if ext not in TEXT_EXTS and ext not in (".pdf", ".png", ".jpg", ".jpeg", ".eps", ".bib"):
-                continue
-            if rel not in present:
-                present.append(rel)
+    if root and os.path.isdir(root):
+        for dirpath, dirnames, filenames in os.walk(root):
+            dirnames[:] = [d for d in dirnames if d.lower() not in SKIP_DIRS and not d.startswith(".")]
+            for name in sorted(filenames):
+                full = os.path.join(dirpath, name)
+                rel = os.path.relpath(full, root).replace("\\", "/")
+                if name.lower() in SKIP_NAMES:
+                    continue
+                ext = os.path.splitext(name)[1].lower()
+                if ext not in TEXT_EXTS and ext not in (".pdf", ".png", ".jpg", ".jpeg", ".eps", ".bib"):
+                    continue
+                if rel not in present:
+                    present.append(rel)
 
     info["materials"] = [{"rel": r, "declared": r in resolved, "kind": _kind(r)}
                          for r in present]
@@ -200,6 +204,8 @@ def project_root(case):
 def find_main(case):
     """Best candidate for the main .tex file, or None."""
     root = project_root(case)
+    if not root or not os.path.isdir(root):
+        return None
     rels = [m["rel"] for m in case.get("materials", []) if m["kind"] == "tex"]
     for rel in case.get("materials", []):
         if rel["rel"] == case.get("main_hint"):

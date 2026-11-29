@@ -28,7 +28,7 @@ python3 scripts/texwright.py selftest --out /tmp/tw-selftest
 ```
 
 ```
-selftest: 45/45 invariants passed (TeX engine: latexmk, lualatex, pdflatex, xelatex)
+selftest: 54/54 invariants passed (TeX engine: latexmk, lualatex, pdflatex, xelatex)
 ```
 
 Coverage: scanner (brace balance, environment pairing, math state, verbatim,
@@ -51,22 +51,22 @@ produce (two fixtures are deliberately not auto-repairable).
 
 | fixture | expect | skill | compiled | naive | fixes | skill s |
 |---|---|---|---|---|---|---|
-| 01-unclosed-brace | ok | **ok** | yes | failed | 1 | 1.06 |
-| 02-missing-package | ok | **ok** | yes | failed | 1 | 1.13 |
-| 03-text-mode-script | ok | **ok** | yes | failed | 2 | 0.88 |
-| 04-table-columns | partial | **partial** | no | failed | 0 | 0.89 |
-| 05-missing-figure | partial | **partial** | yes | failed | 1 | 1.21 |
-| 06-refs-and-labels | partial | **partial** | yes | compiled | 0 | 1.06 |
-| 07-clean | ok | **ok** | yes | compiled | 0 | 1.08 |
-| 08-cjk-pdftex | partial | **partial** | no | failed | 0 | 0.91 |
-| 09-local-class | ok | **ok** | yes | failed | 1 | 1.43 |
-| 10-missing-bib-entry | partial | **partial** | yes | compiled | 0 | 1.58 |
+| 01-unclosed-brace | ok | **ok** | yes | failed | 1 | 1.10 |
+| 02-missing-package | ok | **ok** | yes | failed | 1 | 1.09 |
+| 03-text-mode-script | ok | **ok** | yes | failed | 2 | 0.94 |
+| 04-table-columns | partial | **partial** | no | failed | 0 | 0.92 |
+| 05-missing-figure | partial | **partial** | yes | failed | 1 | 1.22 |
+| 06-refs-and-labels | partial | **partial** | yes | compiled | 0 | 1.07 |
+| 07-clean | ok | **ok** | yes | compiled | 0 | 1.07 |
+| 08-cjk-pdftex | partial | **partial** | no | failed | 0 | 0.90 |
+| 09-local-class | ok | **ok** | yes | failed | 1 | 1.51 |
+| 10-missing-bib-entry | partial | **partial** | yes | compiled | 0 | 1.67 |
 
 ```
 expectations met : 10/10
 skill compiled   : 8/10
 naive compiled   : 3/10
-wall time        : skill 11.23 s, naive 1.41 s (10 fixtures)
+wall time        : skill 11.51 s, naive 1.48 s (10 fixtures)
 ```
 
 The naive baseline is faster because it fails fast; the comparison that matters
@@ -182,6 +182,26 @@ main.tex  delivered
 ```
 
 No PDF is written, `status_reasons` says why, and the static checks still run.
+
+## 6b. Independent review
+
+Before submission the code went through a second, adversarial static review.
+The defects it found are now covered by invariants rather than fixed by hand:
+
+| finding | invariant |
+|---|---|
+| a missing `--input` fell back to the filesystem root and walked/copied it | `I01` plus an early `failed` status |
+| contract values were computed but never written as top-level `result.json` keys | `E24` |
+| a failing check could still leave `status: ok` | `E25` |
+| `loss_1` (a token longer than three characters) was never wrapped | `M06` |
+| a missing `.bbl` was reported as an uninstalled package and recorded as an applied change | `M07` |
+| `-file-line-error` lost the offending source line, so log-driven repairs could not name a command | `L09` |
+| mismatched environments (`\begin{itemize}` … `\end{enumerate}`) were never reported | `P04` |
+| `\graphicspath` was ignored, producing a false missing-figure error | `P05` |
+| missing template fields stayed `ok` | `E26` |
+
+The review also checked path handling, Python 3.8 syntax, loop bounds and
+argument parsing; those needed no change.
 
 ## 7. What was NOT verified
 

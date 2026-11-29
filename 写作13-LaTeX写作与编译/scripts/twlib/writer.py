@@ -304,6 +304,8 @@ class Composer:
         lines = list(preamble)
         lines.append("")
         title = self.title or self.case.get("title")
+        if not isinstance(title, str) or not title.strip():
+            title = None
         authors = self.case.get("authors") or []
         if title:
             lines.append("\\title{%s}" % self._inline(title))
@@ -384,6 +386,10 @@ def compose(case, build_dir):
                               "why": "图片/PDF 只能被引用，不能被转写为正文"})
             continue
         if kind == "tex":
+            comp.gaps.append({"what": "LaTeX 片段", "where": rel,
+                              "why": "该文件没有 \\documentclass，不能单独作为文档根；"
+                                     "compose 模式不会擅自把它包进模板",
+                              "needs": "提供主文件，或说明用哪个模板迁入"})
             continue
         text = comp._read(rel)
         if kind == "csv":

@@ -197,6 +197,14 @@ def _run(cmd, cwd, timeout, env_extra=None):
             "output": out.decode("utf-8", "replace")}
 
 
+def _has_pdf_header(path):
+    try:
+        with open(path, "rb") as fh:
+            return fh.read(5) == b"%PDF-"
+    except (OSError, IOError):
+        return False
+
+
 def _pages(pdf_path):
     """Page count from the PDF itself, not from the log."""
     try:
@@ -236,8 +244,11 @@ def build(project_dir, main_rel, engine, opts=None):
             os.remove(stale)
 
     if use_latexmk:
+        # Note: max_print_line is an environment variable (set in _run), not a
+        # latexmk/pdflatex option; passing it as an option makes latexmk forward
+        # it to the engine, which rejects it.
         cmd = ["latexmk", "-pdf", "-interaction=nonstopmode", "-file-line-error",
-               "-synctex=0", "-max-print-line=1000", main_name]
+               "-synctex=0", main_name]
         record["command"] = " ".join(cmd)
         res = _run(cmd, cwd, timeout)
         record["rc"] = res["rc"]
@@ -264,9 +275,14 @@ def build(project_dir, main_rel, engine, opts=None):
         _direct_passes(cwd, engine, main_name, stem, record, timeout, max_passes)
 
     if os.path.isfile(pdf_path):
-        record["pdf"] = pdf_path
-        record["pdf_pages"] = _pages(pdf_path)
-        record["pdf_sha256"] = file_sha256(pdf_path)
+        # pdflatex writes a zero-byte file when a document has no pages; an
+        # empty file is not a compiled artifact.
+        if os.path.getsize(pdf_path) >= 64 and _has_pdf_header(pdf_path):
+            record["pdf"] = pdf_path
+            record["pdf_pages"] = _pages(pdf_path)
+            record["pdf_sha256"] = file_sha256(pdf_path)
+        else:
+            os.remove(pdf_path)
     log_text = texlog.read_text(os.path.join(cwd, stem + ".log"))
     record["log_facts"] = texlog.parse_tex_log(log_text, main_name)
     if record["pdf_pages"] is None:
