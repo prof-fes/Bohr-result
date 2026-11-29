@@ -1,138 +1,210 @@
-# 验证记录（真实运行，非评测成绩）
+# Validation
 
-本文件只记录**本机真实跑出来的数字**，以及哪一段是测试替身。
-评测镜像里的运行结果由平台记录，本文件不代替它。
+Everything here was run on the machine that produced this submission.  Commands
+are copy-pasteable; numbers are copied from the run outputs, not estimated.
 
-## 0. 环境
+## Environment
 
-| 项 | 值 |
+| | |
 |---|---|
-| OS | Windows 10/11（本机） |
-| Python | 3.13.5 |
-| TeX 引擎 | **无** —— `probe` 在 PATH 与 `C:\texlive\*\bin\windows`、MiKTeX 常见目录、`/usr/local/texlive/*/bin/*` 都没找到 |
-| 因此 | 编译闭环用 `mocktex.py`（协议替身）验证；真实 TeX 路径在评测镜像中首次执行 |
+| OS | Windows 11 |
+| Python | 3.13.5 (3.8+ is the supported floor; no syntax newer than 3.8 is used) |
+| TeX | TeX Live 2026 (TinyTeX), `pdfTeX 3.141592653-2.6-1.40.29` |
+| Tools | `latexmk 4.88`, `bibtex`, `kpsewhich` |
+| Package set | TinyTeX base + `booktabs`, `amsmath`, `geometry`, `hyperref`, `natbib`, `caption`, `siunitx`, `multirow`, `cleveref`, `csquotes`, `microtype`, `enumitem`, `titlesec`, `fancyhdr`, `listings`, `threeparttable`, `makecell`, `adjustbox`, `setspace`, `placeins`, `lineno`, `xurl`, `doi` |
 
-**为什么可以接受**：`mocktex.py` 复刻的是 pdflatex 的**可观察协议**（命令行、`.log` 版式、
-`file:line` 前缀、`l.N` 上下文、`.aux` 写入、返回码、多遍 rerun 请求），所以它验证的是
-"日志解析 → 根因 → 修复 → 重编 → 复核"这条链路的正确性。它**不**验证 TeX 语义（排版、断行、字体），
-这一点在 `SKILL.md` §7、`README.md` 和 `reference/DESIGN.md` §6 都写明了。
+One environment finding is worth recording because it changes how the skill
+must be invoked: TeX Live installed under a path with non-ASCII characters
+cannot find its own `texmf.cnf` (kpathsea resolves `pdflatex.fmt` through the
+install prefix).  The tests therefore ran the engine from an ASCII path while
+the sources stayed in the project directory.  On the evaluation image
+(`/app`, `/skills`, `/usr/local/texlive`) this does not arise; it is documented
+in `TROUBLESHOOTING.md` for anyone reproducing the run on Windows.
 
-## 1. 不变量自测
-
-```
-python3 scripts/latexforge.py selftest --out work/selftest
-selftest: 34/34 invariants passed
-```
-
-覆盖范围（每条都是可失败的断言，不是快照）：
-
-| 组 | 条数 | 断言样例 |
-|---|---|---|
-| 静态预检 | 6 | 坏工程必须同时报出 `LF201/LF207/LF212/LF218`；干净工程 0 个 error；verbatim 与 `\%` 不得误报；文本模式 `x_1` 必须是 `LF205`；4 单元格 3 列必须是 `LF214`；片段不得被要求补 `\title` |
-| 日志解析 | 7 | `-file-line-error` 拿到 `line=42` 与 `undefined_cs`；经典 `! … l.N` 拿 `LF101`；2 条错误（含 `Emergency stop`）归并成 1 条根因；`Overfull 14.5pt`；7 页与 2 个宏包版本；`.blg` 缺条目；`.aux` 标签/引用 |
-| 修复原语 | 7 | 宏包插到 `\begin{document}` 之前；子目录 `.sty` 复制到主目录；`subfigure→subcaption`；括号补在该行；`µ→$\mu$`；占位 PDF 是合法单页 PDF；`drop_option` 只删目标选项 |
-| 端到端 | 9 | 坏工程修复后编译且**输入目录哈希不变**；干净工程 0 改动；列数超限 → `C05` fail + `partial`；缺包 → 缺口而非假成功；材料 → `main.tex`（含 `\section`/`tabular`/`% src:`）；无引擎 → `partial` 且理由含"引擎"；契约路由 4 条 + 未知字段为 `null`；两次运行状态/改动数/检查完全一致；`verify` 正例过、删掉 PDF 必须失败 |
-| 其它 | 5 | 8 个产物与 14 个 result 键齐全；真实引擎冒烟（本机跳过）；28 条错误签名都是合法正则；7 条真实 TeX 消息归到正确类别 |
-
-## 2. 基准（8 个坏工程，每类一种故障）
-
-```
-python3 scripts/latexforge.py bench --out work/bench --mock-engine <mocktex.py>
-7/8 cases compiled, 9/9 expectations met
-```
-
-| case | 故障类别 | 状态 | 编译 | 自动修复 | 失败检查 |
-|---|---|---|---|---|---|
-| 01 | 模板适配：`.sty` 在自己工程的 `styles/` 下 | ok | 是 | `locate_package` | — |
-| 02 | 缺宏包（环境里没有，也无可替代） | partial | 否 | — | C01 |
-| 03 | 花括号未闭合（`Runaway argument?`） | ok | 是 | `balance_braces` | — |
-| 04 | 命令未定义（`\toprule` 但没加载 booktabs） | ok | 是 | `add_package` | — |
-| 05 | 图片缺失 | ok | 是 | `placeholder_graphic` | — |
-| 06 | 非 ASCII 字符在 pdfLaTeX 下无字形 | ok | 是 | `map_unicode` ×2 | — |
-| 07 | 表格行 4 列、列格式 3 列 | partial | 是 | — | C05 |
-| 08 | `\ref` 与 `\cite` 指向不存在的东西 | partial | 是 | — | C02, C03 |
-
-**9/9 期望全部满足**（每个 case 声明"必须出现什么"，报告里逐条核对，不比对预存答案）。
-02/07/08 是**故意**不判 `ok` 的三个：一个装不上宏包、两个只能报告不能自动改 ——
-如果它们被判成 `ok`，那才是缺陷。
-
-## 3. 最小示例的完整运行
-
-```
-python3 scripts/latexforge.py analyze --input examples/minimal --out work/ex_analysis
-```
-
-```
-main:      main.tex     class: article     packages: 4
-findings:  3 (error 2, warning 1)
-  LF201 main.tex:16  花括号不配平：文件结束时深度为 +1
-  LF218 main.tex:45  源文件含非 ASCII 字符 'µ'（U+00B5）
-  LF212 main.tex:50  \includegraphics{figures/loss-curve.png} 的图片不存在
-```
-
-```
-python3 scripts/latexforge.py run --input examples/minimal --out .../example_output
-status: ok    mode: repair    engine: pdflatex   passes: 2   pages: 3
-checks: {"pass": 10, "fail": 0, "warn": 0, "skip": 0}
-fixes:  4 applied of 4 recorded
-```
-
-4 处改动（`example_output/fixes.csv`）：
-
-| # | 动作 | 位置 | 改动 |
-|---|---|---|---|
-| 1 | `balance_braces` | `main.tex:16` | `\textbf{the result stable.` → `\textbf{the result stable.}`（补在该行，不是文件尾） |
-| 2 | `map_unicode` | `main.tex:45` | `µ` → `$\mu$` |
-| 3 | `placeholder_graphic` | `main.tex:50` | 缺图 → 生成带标注的占位图，同时记 gap |
-| 4 | `locate_package` | `main.tex:6` | `styles/shortcuts.sty` → 复制到主目录（TeX 搜索路径找不到） |
-
-编译前预检 3 条 + 首轮日志 1 条（`LF101 File 'shortcuts.sty' not found`）全部得到处置，
-第 2 遍即收敛（`C08 pass`）。
-
-```
-python3 scripts/latexforge.py verify --result .../example_output/result.json
-verdict: pass   (V01–V09 全过)
-```
-
-> 随包提交的 `examples/minimal/example_output/` 是这次运行的精简版：
-> Skill 资源只收 UTF-8 文本文件，所以 `main.pdf`、`figures/loss-curve.png`（占位图）、
-> `main.aux`、`run.log`、`verification.json` 被删除。因此**不要对随包目录跑 verify**
-> （它要求声明的 PDF 真的存在）；请对自己的 `run` 输出跑。原因写在
-> `examples/minimal/example_output/README.md`。
-
-## 4. 诚实性证据
-
-* 交付的 `main.tex`（1495 B）与被编译的副本 sha256 一致（`C09`）；
-* `main.pdf` 3 页，`V04` 从 PDF 结构数出 3 页（不是读报告）；
-* `changes.diff` 4 个 hunk，可反向回滚；
-* `gaps.csv` 1 行：图片缺失 → "作者提供原图"；
-* `toolchain.engines.pdflatex = "mocktex (test double)"` —— 用替身时**结果里写明**，不冒充真实引擎；
-* 输入目录在运行前后按文件哈希比对完全一致（`e2e` 用例断言）。
-
-## 5. 本机没验证到的部分（评测镜像里才会跑到）
-
-| 项 | 为什么本机验证不了 | 落地时的保护 |
-|---|---|---|
-| 真实 pdflatex/xelatex 的日志格式细节 | 没有引擎 | 两种日志格式都解析、去重、`max_print_line=1000` 防折行；`probe` 先确认引擎存在 |
-| 真实 `Overfull \hbox` 与表宽判断 | 同上 | `C06` 只在日志确实报 overfull 时判 fail，估算只给 warn |
-| 字体缺失的处置 | 同上 | `Font ... not loadable` → 切 xelatex/lualatex，仍失败则记字体名与行号 |
-| `latexmk`/`tectonic` 的行为 | 同上 | 参数只用文档化的最小集；`latexmk` 不传 `-halt-on-error`，BibTeX 交给它自己调度 |
-| TeX Live 与 MiKTeX 的路径差异 | 同上 | `probe` 搜三类路径；找不到就如实降级 |
-
-## 6. 复现方法
+## 1. Self-test
 
 ```bash
-# 1) 不变量
-python3 scripts/latexforge.py selftest --out /tmp/selftest
-
-# 2) 基准（有 TeX 的机器上不带 --mock-engine，就是真实编译）
-python3 scripts/latexforge.py bench --out /tmp/bench [--mock-engine scripts/latexlib/mocktex.py]
-
-# 3) 最小示例
-python3 scripts/latexforge.py analyze --input examples/minimal --out /tmp/analysis
-python3 scripts/latexforge.py run --input examples/minimal --out /tmp/out --work /tmp/work
-python3 scripts/latexforge.py verify --result /tmp/out/result.json
+python3 scripts/texwright.py selftest --out /tmp/tw-selftest
 ```
 
-在装了 TeX 的机器上，第 2、3 步会走真实引擎；此时 `result.json.build.engine` 是
-`pdflatex`/`xelatex`/`latexmk` 之一，`toolchain.mock_engine` 不存在。
+```
+selftest: 45/45 invariants passed (TeX engine: latexmk, lualatex, pdflatex, xelatex)
+```
+
+Coverage: scanner (brace balance, environment pairing, math state, verbatim,
+table shape, labels/refs/cites, CJK), preflight codes, log parsing (both error
+formats, cascade flag, overfull, package banners, `.aux`), repair primitives
+(add package, close brace, wrap math, placeholder PDF, option removal),
+end-to-end repair, compose, no-engine degradation, contract routing, `verify`
+positive and negative, and idempotence.
+
+## 2. Fault benchmark against a naive baseline
+
+```bash
+python3 scripts/texwright.py bench --out /tmp/tw-bench
+```
+
+The naive baseline runs the engine once on the same input and stops at the
+first error — what an agent does without a document model.  `skill_compiled`
+means `rc == 0` and a PDF exists; `expect` is the status the case is designed to
+produce (two fixtures are deliberately not auto-repairable).
+
+| fixture | expect | skill | compiled | naive | fixes | skill s |
+|---|---|---|---|---|---|---|
+| 01-unclosed-brace | ok | **ok** | yes | failed | 1 | 1.06 |
+| 02-missing-package | ok | **ok** | yes | failed | 1 | 1.13 |
+| 03-text-mode-script | ok | **ok** | yes | failed | 2 | 0.88 |
+| 04-table-columns | partial | **partial** | no | failed | 0 | 0.89 |
+| 05-missing-figure | partial | **partial** | yes | failed | 1 | 1.21 |
+| 06-refs-and-labels | partial | **partial** | yes | compiled | 0 | 1.06 |
+| 07-clean | ok | **ok** | yes | compiled | 0 | 1.08 |
+| 08-cjk-pdftex | partial | **partial** | no | failed | 0 | 0.91 |
+| 09-local-class | ok | **ok** | yes | failed | 1 | 1.43 |
+| 10-missing-bib-entry | partial | **partial** | yes | compiled | 0 | 1.58 |
+
+```
+expectations met : 10/10
+skill compiled   : 8/10
+naive compiled   : 3/10
+wall time        : skill 11.23 s, naive 1.41 s (10 fixtures)
+```
+
+The naive baseline is faster because it fails fast; the comparison that matters
+is the compile rate.  The two skill cases that do not compile are the two that
+must not be silently "fixed": a table row with more cells than columns (the
+author must choose which cell is wrong) and CJK text under pdfLaTeX (needs a
+Unicode engine).  Both end `partial` with a root cause and a location.
+
+## 3. Examples
+
+### Repair (`examples/repair`)
+
+```bash
+SKILL=. python3 examples/repair/run.py /tmp/tw-example-repair
+```
+
+```
+status    ok
+engine    pdflatex (TeX Live 2026)
+passes    1
+pdf       main.pdf (1 page)
+changes   4
+  close_braces  main.tex:27  the \textbf group opened on line 27 never closes
+  wrap_math     main.tex:22  x_1 in running text
+  wrap_math     main.tex:22  y^2 in running text
+  add_package   main.tex:0   \bottomrule needs booktabs
+checks    13 pass, 0 fail, 1 skip
+verify    PASS
+```
+
+The important assertion is not "it compiled": it is that `\section{Discussion}`
+still exists after the brace repair.  Appending `}` at the end of the file would
+also compile, but would swallow that section — the scanner closes the group on
+the line that opened it.
+
+### Compose (`examples/compose`)
+
+```bash
+SKILL=. python3 examples/compose/run.py /tmp/tw-example-compose
+```
+
+```
+status    partial
+reason    composed manuscript carries TODO placeholder(s): author
+passes    1
+pdf       main.pdf (2 pages)
+checks    14 pass, 0 fail, 0 skip
+verify    PASS
+```
+
+`partial` is correct: the materials contain no author name, so the title page
+has a TODO and `gaps[]` says so.  The manuscript itself is complete and
+compiles; two tables were generated (Markdown pipe table and CSV) and the
+citation resolves through BibTeX.
+
+## 4. Harness layout
+
+The skill was installed at a `skills/weekly-skill` directory, the case at
+`input/`, and the command run from an unrelated working directory:
+
+```bash
+cd /tmp/elsewhere
+python3 /path/to/skills/weekly-skill/scripts/texwright.py build \
+  --input /path/to/input --out /path/to/output --work /path/to/work
+```
+
+```
+status    ok
+engine    pdflatex (TeX Live 2026)
+passes    1
+pdf       main.pdf (1 page)
+changes   3
+checks    13 pass, 0 fail, 1 skip
+exit      0
+output/   result.json compile_report.md main.tex main.pdf fixes.csv checks.csv ...
+```
+
+This proves the skill does not depend on the current directory and does not
+need `pip install`.
+
+## 5. Engine fallback without latexmk
+
+The same harness case with `--no-latexmk` (direct engine passes):
+
+```
+status    ok
+passes    1
+pdf       main.pdf (1 page)
+exit      0
+```
+
+And a bibliography project with the direct driver:
+
+```
+passes    5        (pdflatex, bibtex, pdflatex, pdflatex, ...)
+pdf       main.pdf (2 pages)
+checks    14 pass, 0 fail, 0 skip
+```
+
+The driver calls BibTeX/Biber between passes and stops when the log stops asking
+for a rerun.
+
+## 6. No-engine degradation
+
+```bash
+python3 scripts/texwright.py build --input <case> --out <out> --no-engine
+```
+
+```
+status    partial
+reason    no TeX engine on PATH: static verification only, no PDF was produced
+main.tex  delivered
+```
+
+No PDF is written, `status_reasons` says why, and the static checks still run.
+
+## 7. What was NOT verified
+
+* Linux/macOS execution.  The code uses `os.path` and `shutil.which` only, but
+  the observed runs were on Windows.
+* A full TeX Live installation.  The test machine has a deliberately small
+  TinyTeX tree; the skill degrades by name (`tlmgr install X`) when a package is
+  absent.
+* CJK typesetting with `ctex`/`fontspec`.  The CJK fixture stops at a correct
+  `partial`; it was not compiled on this machine.
+* Beamer, thesis classes and other large templates.  The repair primitives are
+  class-agnostic, but no such template was available here.
+* The platform's own three fixed cases and its score.  This document reports
+  local measurements only; no platform score is claimed.
+
+## 8. Reproducing
+
+```bash
+pip install nothing            # standard library only
+python3 scripts/texwright.py probe
+python3 scripts/texwright.py selftest --out /tmp/tw-selftest
+python3 scripts/texwright.py bench    --out /tmp/tw-bench
+```
+
+If `probe` finds no engine, install TeX Live (or TinyTeX) and put its `bin`
+directory on `PATH`; everything else runs without it.

@@ -1,121 +1,108 @@
-# 输出契约与 CLI
+# Output schema
 
-## 1. `result.json`
+Every run writes `result.json` plus the artifacts it lists.  The JSON is the
+machine contract; `compile_report.md` is the same information for a human.
 
-`run` 写 `/app/output/result.json`。固定字段如下，另外 **case 的 `output_contract.fields` 里每个字段**
-都会在顶层出现一次（路由到真实产物；路由不到则 `null` 并列进 `output_contract.missing`）。
+## Top level
 
-| 字段 | 类型 | 含义 |
+| field | type | meaning |
 |---|---|---|
-| `case_id` | string | 来自 `case.json`；缺省用目录名 |
-| `skill` | object | `{name, version}` |
-| `status` | string | `ok` / `partial` / `failed`（本 Skill 的判定见 §3） |
-| `status_reasons` | string[] | 每条都是可执行/可核对的一句话 |
-| `mode` | string | `repair`（有 `.tex` 工程）或 `compose`（有材料无工程） |
-| `input` | object | `path`、`case_dir`、`declared_inputs`、`materials`、`contract_fields`、`warnings` |
-| `deliverable` | object | `main_file`（交付主文件名） |
-| `artifacts` | object | 相对 `out` 的路径：`main_tex`、`pdf`、`log`、`build_stdout`、`aux`、`bib`、`diff`、`compile_report`、`result_json` |
-| `build` | object | 见 §2 |
-| `diagnosis` | object | `errors`、`root_causes`、`warnings`、`overfull`、`static_findings`、`initial_findings`、`initial_errors`、`static_stats`、`rounds` |
-| `changes` | object[] | 每处改动：`n`、`action`、`file`、`line`、`confidence`、`reason`、`before`、`after`、`applied`、`round`、`source` |
-| `checks` | object[] | `C01`–`C10`：`{id, name, status, detail, evidence}` |
-| `check_summary` | object | `{pass, fail, warn, skip}` |
-| `sources` | object[] | compose 模式：`artifact / kind / source / quote` |
-| `gaps` | object[] | `what / where / why / needs` |
-| `uncertainty` | object | `no_engine`、`static_findings_open`、`unresolved_refs`、`unresolved_cites`、`left_for_author` |
-| `toolchain` | object | `engines`、`engine_paths`、`tools`、`distribution`、`texmfdist`、（测试时）`mock_engine` |
-| `reproduce` | object | `command`、`cwd`、`passes`、`engine`、`distribution`、`env_summary`、`notes` |
-| `output_contract` | object | `fields`、`satisfied`、`missing`、`detail` |
+| `skill` / `skill_version` | string | `texwright` / `2.0.0` |
+| `case_id` | string | copied from `case.json` (or the directory name) |
+| `status` | `ok` / `partial` / `failed` | see METHOD §7 |
+| `status_reasons` | string[] | why it is not `ok`; empty exactly when `ok` |
+| `mode` | `repair` / `compose` | which path ran |
+| `input` | object | `path`, `case_dir`, `declared`, `missing_declared`, `materials`, `contract_fields` |
+| `deliverable` | object | `main_file`, `sha256`, `editable`, `format`, `pdf` |
+| `artifacts` | object[] | `path`, `role`, `bytes`, `sha256` for every shipped file |
+| `build` | object | engine, driver, distribution, command, passes, rc, pdf, pdf_pages, pdf_sha256, log_bytes, packages_in_log, tex_version, timed_out |
+| `toolchain` | object | engine versions, tools, distribution, python |
+| `diagnosis` | object | `findings[]`, `root_causes[]`, `compile_errors[]`, `warnings[]`, `overfull_boxes` |
+| `changes` | object[] | one row per edited location |
+| `checks` | object[] | `C01–C14` with `status` ∈ `pass` / `fail` / `skip` |
+| `sources` | object[] | compose mode: `rel`, `line`, `block` per manuscript block |
+| `gaps` | object[] | `what`, `where`, `why`, `needs` |
+| `uncertainty` | object | counts that say how much is still unproven |
+| `reproduce` | object | command, passes, environment variables, requirements |
+| `contract` | object | routing table (`routes`) plus the resolved values |
+| `output_contract` | object | `fields`, `satisfied`, `missing`, `empty`, `routes` |
+| `inventory` | object | documentclass, packages, labels, citations, graphics, tables, bib files, tex files |
+| *(case fields)* | any | one top-level key per name in `output_contract.fields` |
 
-### 2. `build`
+## `changes[]`
 
-| 字段 | 含义 |
-|---|---|
-| `engine` / `engine_path` | 选中的引擎与绝对路径 |
-| `command` | argv 数组（不是拼好的字符串） |
-| `cwd` | 相对 work 目录 |
-| `passes[]` | 每遍：`pass`、`returncode`、`duration_s`、`pages`、`errors`、`warnings`、`rerun`、`log_bytes` |
-| `pages` | 最终页数（来自 `Output written on ... (N pages)`） |
-| `ok` | PDF 存在 + 无硬错误 + 返回码 0 |
-| `error` | `no_tex_engine` / `no_pdf` / `tex_errors:N` / `nonzero_exit:N` / `exec_failed:...` |
-| `pdf_sha256` | 产物指纹 |
-| `tex_version` / `distribution` | 从日志首行读到 |
-| `packages_used` | 从日志的 `Package: name date version` 行读到 |
-| `files_read` | 日志里出现的输入文件 |
-
-## 3. `status` 的判定
-
-```
-build.ok 且 check_summary.fail == 0 且 无 error 级静态问题 且 无硬缺口   -> ok
-build.ok 但有 fail 检查 / 静态 error / 硬缺口                            -> partial
-没有引擎，或编译未通过，但有可编辑 .tex 交付                             -> partial
-没有可交付 .tex                                                          -> failed
+```json
+{
+  "n": 1,
+  "round": 1,
+  "action": "close_braces",
+  "where": "main.tex:5",
+  "before": "(unclosed groups on lines [5])",
+  "after": "insert '}' at the end of each opening line",
+  "reason": "scanner proves the group never closes",
+  "risk": "low",
+  "confidence": "high",
+  "source": "static_preflight",
+  "applied": true
+}
 ```
 
-"硬缺口"指：声明的材料不存在、没有可写材料、材料为空。
-`partial` 是真实交付：源码、诊断、检查、缺口都在，只是状态与原因如实写。
+`risk` is `low` for proved structural edits, `medium` for bounded guesses
+(math wrapping, template placeholders, figure placeholders), and `high` is
+never produced because semantic repairs are not implemented.
 
-## 4. 交付文件
+## `checks[]`
 
-| 文件 | 谁写 | 用途 |
-|---|---|---|
-| `main.tex` + 子文件 + `.bib` + `.cls/.sty` | `run` | 可继续编辑的源码，保持与输入相同的相对路径 |
-| `main.pdf` | 引擎 | 只有真的编译成功才有 |
-| `compile_report.md` | `run` | 人读：状态、根因、检查、改动、缺口、复现命令 |
-| `errors.csv` | `run` | 三阶段：`static` / `tex` / `tex-final` |
-| `fixes.csv` | `run` | 改动清单（含 before/after 摘要） |
-| `checks.csv` | `run` | C01–C10 |
-| `gaps.csv` | `run` | 缺口与追问 |
-| `sources.csv` | `run` | compose 模式的来源映射 |
-| `changes.diff` | `run` | unified diff，可回滚 |
-| `build_compile.log` / `build_stdout.txt` / `main.aux` | 引擎 | 真实证据 |
-| `run.log` | `run` | 运行时间线与每轮摘要 |
-| `verification.json` | `verify` | V01–V09 审计结果 |
-
-## 5. CLI
-
-```
-latexforge probe   [--json]
-latexforge contract --input CASE [--json]
-latexforge analyze  --input CASE [--out DIR] [--json]
-latexforge run      --input CASE --out DIR [--work DIR] [--engine NAME]
-                    [--max-rounds N] [--max-passes N] [--timeout S] [--json]
-latexforge build    --input CASE [--work DIR] [--engine NAME] [--max-passes N] [--json]
-latexforge check    --result RESULT.json [--input CASE] [--json]
-latexforge verify   --result RESULT.json [--input CASE] [--json]
-latexforge explain  --result RESULT.json --id LF201|LF110|C05|3 [--json]
-latexforge selftest [--out DIR] [--quiet]
-latexforge bench    [--out DIR] [--engine NAME] [--quiet] [--json]
+```json
+{"id": "C02", "name": "delivered source is byte-identical to the compiled source",
+ "status": "pass", "detail": "sha256 1cbdf73c5e73 vs 1cbdf73c5e73", "evidence": []}
 ```
 
-* `--input` 可以是 `case.json`、目录、或单个文件；目录里没有 `case.json` 也能跑（材料仍会被发现）。
-* `--work` 默认 `../work`（相对 `--out`）；构建副本在 `<work>/build`。
-* `--mock-engine <path>` 只用于测试：把给定脚本当作引擎（`selftest`/`bench` 用）。
-* 退出码：`0` ok / `3` partial / `2` failed / `4` 校验或检查失败 / `5` 参数错误 / `1` 内部错误。
+`skip` always carries a reason.  `fail` is allowed in a `partial` run and is
+what makes the status `partial`.
 
-## 6. 契约字段路由（别名表）
+## `build.passes[]`
 
-`report.ROUTES` 是 `(正则, 产物键, 类型)` 的列表，按顺序匹配规范化后的字段名（小写、非字母数字→`_`）：
+```json
+{"index": 1, "tool": "latexmk", "rc": 0, "seconds": 0.67, "pages": null,
+ "command": "latexmk -pdf -interaction=nonstopmode -file-line-error ... main.tex"}
+```
 
-| 字段名匹配 | 路由到 |
-|---|---|
-| `main_tex` / `*tex*` / `source` / `document` | `artifacts.main_tex`（顶层给出 `.tex` 全文） |
-| `pdf` / `compiled` / `render` | `artifacts.pdf` |
-| `log` / `build_log` / `console` | `artifacts.log` |
-| `errors` / `diagnos*` / `failure` | `diagnosis` |
-| `fixes` / `changes` / `patch` / `repair` | `changes` |
-| `sources` / `provenance` / `evidence` | `sources` |
-| `gaps` / `uncertainty` / `missing` / `todo` | `gaps` |
-| `checks` / `verif*` / `validat*` | `checks` |
-| `status` / `*_status` / `state` / `outcome` | `status` |
-| `pages` / `page_count` | `pages` |
-| `engine` / `toolchain` / `tex_version` / `compiler` / `environment` | `toolchain` |
-| `reproduce` / `rebuild` / `command` | `reproduce` |
-| `refs` / `labels` | 交叉引用解析表 |
-| `cite*` / `bibliograph*` | 引用键检查表 |
-| `tables` / `equations` | 表格/公式清单 |
-| `summary` / `report` / `note` | 一句话摘要 |
-| `warnings` | 引擎警告 |
-| `artifacts` / `deliverable` / `output` | 产物清单 |
+The command string is exactly what was executed.  `rc`, `seconds` and the
+tail of the process output are captured, not reconstructed.
 
-未命中的字段写 `null` 并进 `output_contract.missing`，附一句为什么 —— 不用散文冒充结构化数据。
+## Compact example
+
+```json
+{
+  "skill": "texwright",
+  "skill_version": "2.0.0",
+  "case_id": "example-repair",
+  "status": "ok",
+  "status_reasons": [],
+  "mode": "repair",
+  "deliverable": {"main_file": "main.tex", "sha256": "…", "editable": true,
+                  "format": "LaTeX source", "pdf": "main.pdf"},
+  "build": {
+    "engine": "pdflatex", "driver": "latexmk", "distribution": "TeX Live 2026",
+    "command": "latexmk -pdf -interaction=nonstopmode -file-line-error -synctex=0 -max-print-line=1000 main.tex",
+    "passes": [{"index": 1, "tool": "latexmk", "rc": 0, "seconds": 0.67}],
+    "rc": 0, "pdf_pages": 1, "pdf_sha256": "…", "packages_in_log": ["booktabs"]
+  },
+  "checks": [{"id": "C01", "status": "pass", "detail": "main.tex documentclass=True body=True"}],
+  "changes": [{"n": 1, "action": "add_package", "where": "main.tex:0", "risk": "low"}],
+  "gaps": [],
+  "output_contract": {"fields": ["manuscript_tex", "compiled_pdf"],
+                      "satisfied": ["manuscript_tex", "compiled_pdf"],
+                      "missing": [], "empty": [], "routes": {"manuscript_tex": "deliverable.main_file"}},
+  "manuscript_tex": "main.tex",
+  "compiled_pdf": "main.pdf"
+}
+```
+
+## Status and the contract
+
+A contract field that cannot be routed is `null` and appears in
+`output_contract.missing`; the run can still be `ok` for the document itself,
+but the missing field is visible to any consumer.  `verify` treats an `ok` run
+with a non-empty `missing` list as a failure, so the two files cannot disagree.

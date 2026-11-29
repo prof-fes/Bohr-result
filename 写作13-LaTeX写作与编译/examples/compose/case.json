@@ -1,0 +1,8 @@
+{
+  "case_id": "example-compose",
+  "task": "Turn the supplied notes, results table and bibliography into an editable LaTeX manuscript and compile it. Keep every number traceable to its source file.",
+  "inputs": ["notes.md", "results.csv", "refs.bib"],
+  "output_contract": {
+    "fields": ["manuscript_tex", "compiled_pdf", "citation_map", "compile_report"]
+  }
+}

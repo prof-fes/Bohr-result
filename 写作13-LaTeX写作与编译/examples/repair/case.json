@@ -1,0 +1,8 @@
+{
+  "case_id": "example-repair",
+  "task": "This manuscript does not compile. Repair it, keep the author's text, and deliver editable source plus a compile report. The paragraph after the broken group must survive.",
+  "inputs": ["main.tex"],
+  "output_contract": {
+    "fields": ["manuscript_tex", "compiled_pdf", "change_log", "compile_report"]
+  }
+}

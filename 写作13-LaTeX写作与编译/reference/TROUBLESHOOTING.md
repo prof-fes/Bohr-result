@@ -1,70 +1,169 @@
-# 排错手册
+# Troubleshooting
 
-按症状查。每条给"看到什么 → 判断 → 动作"。
+Symptom → cause → what to do.  Everything here was hit while testing this
+skill on Windows with TeX Live 2026; the same classes of problem appear on
+Linux.
 
-## A. 引擎与环境
+## The environment
 
-| 症状 | 判断 | 动作 |
-|---|---|---|
-| `probe` 显示没有引擎 | 环境里确实没有 TeX | `status: partial` 是**正确结果**；把 `build_tex` 的路径或 `tlmgr`/`apt install texlive-latex-extra` 写进报告，不要伪造 PDF |
-| `probe` 有 `pdflatex` 但找不到 `kpsewhich` | 只是宏包可用性查不了 | 不影响编译；`add_package` 会先试再复编 |
-| `no_tex_engine` 但明明装了 | 装在非标准路径 | `latexforge run --engine /full/path/to/pdflatex`，或把目录加进 `--tex-dirs` 等价逻辑（`probe` 已搜 `C:\texlive\*\bin\windows`、`/usr/local/texlive/*/bin/*`） |
-| `exec_failed: Permission denied` | 二进制不可执行 / 沙箱限制 | 换 `--engine`；或把工作目录换到可写位置 |
-| 编译超时 | 大文档或宏包递归 | `--timeout 300 --max-passes 2`；日志里 `TeX capacity exceeded` 说明是递归而不是慢 |
+### `probe` finds no engine
 
-## B. 编译错误
+`texwright` looks for `latexmk`, `pdflatex`, `xelatex`, `lualatex`, `tectonic`
+on `PATH` (and any `--tex-dir` given).  The evaluation image usually has a TeX
+distribution; a bare container may not.
 
-| 症状 | 判断 | 动作 |
-|---|---|---|
-| `File 'X.sty' not found` | 宏包没装，或工程自带但在子目录 | 本 Skill 先找工程里同名 `.sty` 复制到主目录，再试同义宏包（`subfigure`→`subcaption`）；都不行记缺口并给 `tlmgr install X` |
-| `File 'X.cls' not found` | 模板类文件缺失 | 同上找 `.cls`；仍不行降级 `article`（记为缺口：版式会变） |
-| `Undefined control sequence` 指向某个宏 | 提供它的宏包没加载 / 拼错 | `catalog.macro_provider` 命中则加载该宏包；`\R` 这类常见别名用 `\providecommand` 补；都不行报缺口 |
-| `Runaway argument?` | 某个命令的参数没闭合，TeX 吞到文件尾 | 静态预检的 `LF201` 会给出**未闭合左括号的行号**；修复补在该行行尾（不是文件尾） |
-| `Missing $ inserted` | 文本模式出现 `_`/`^`/数学符号 | `LF205` 在编译前就能列出位置；`\includegraphics{a_b.png}` 也是这种错，改成 `a\_b.png` 或换文件名 |
-| `Extra alignment tab has been changed to \cr` | 某行 `&` 多于列格式声明 | `LF214`/`C05` 给出具体行；**不要**擅自删列，报告并让作者决定 |
-| `Option clash for package X` | 同一宏包两套选项 | `merge_options` 合并成一次加载（取并集） |
-| `Unknown option 'X'` | 文档类不认识该选项 | `drop_option` 只删这个选项，其它保留 |
-| `! LaTeX Error: Environment X undefined` | 提供该环境的宏包没加载 | `ENV_PROVIDERS` 命中则加载（`tabularx`/`longtable`/`algorithm`…） |
-| `Unicode character … not set up for use with LaTeX` | pdfLaTeX 无该字形 | `map_unicode` 换成等价 LaTeX（`µ`→`$\mu$`，`—`→`---`…）；CJK 文本则改用 xelatex + ctex |
-| `Font … not loadable` | 字体缺失或引擎不支持 | 有 `fontspec`/`\setmainfont` 就切 xelatex/lualatex；否则报字体名与行号 |
-| BibTeX: `I couldn't open database file` | `.bib` 路径错 | 检查 `\bibliography{...}` 与文件位置；本 Skill 在 `.aux` 有 `\bibdata` 时自动跑 bibtex/biber |
-| 多遍之后仍有 `Rerun to get cross-references` | 引用未收敛 | `C08` 会报 `warn`；检查是否有 `\ref` 指向不存在的标签（`LF210`） |
+* If `pdflatex --version` works in a shell but `probe` does not see it, the
+  `PATH` seen by the Python process differs.  Pass the directory explicitly:
 
-## C. 结果与状态
+  ```bash
+  python3 "$SKILL/scripts/texwright.py" --tex-dir /usr/local/texlive/2026/bin/x86_64-linux probe
+  ```
 
-| 症状 | 判断 | 动作 |
-|---|---|---|
-| `status: partial` 但 PDF 有 | 有检查失败或静态 error 未消 | 看 `check_summary.fail` 与 `checks.csv` 的 `fail` 行 |
-| `status: ok` 但作者说"引用没解析" | 检查覆盖不到语义 | `C02` 只保证 `.aux` 里有该标签；内容对不对是作者的事 |
-| `verify` 失败 | 报告与产物不一致 | 逐条看 `verification.json` 的 `lines`；`V04` 页数不符通常是 PDF 被替换，`V06` 是改了没留 diff |
-| `C09` 失败 | 交付的 `.tex` 与被编译的不是同一份 | 不要手改 `out/main.tex`；改 `work/build` 里的再重跑 `run` |
-| `gaps.csv` 里全是 TODO 占位 | 模板必填项材料里没有 | 正常：这本来就是作者要补的；不要把它们写得像真内容 |
+* Without an engine the run is still useful: static findings, the repair plan,
+  the delivered `.tex` and the gap list are produced, and `status` is `partial`
+  with the reason `no TeX engine on PATH`.  No PDF is fabricated.
 
-## D. 输入形态
+### `I can't find the format file 'pdflatex.fmt'` or `texmf.cnf not found`
 
-| 症状 | 判断 | 动作 |
-|---|---|---|
-| `mode: compose` 但本该是 repair | 材料里没有含 `\documentclass` 的 `.tex` | 确认 `.tex` 是否在子目录；`contract` 会列出发现的 `.tex` 与主文件判定理由 |
-| 主文件判定错 | 多个文件都含 `\documentclass` | `gaps` 里有判定理由；用 `--input <具体文件>` 指定 |
-| 声明的材料找不到 | `case.json` 写的路径相对了别的目录 | `gaps` 里有缺失路径；`contract` 会列 `missing_declared` |
-| 中文文档报一堆 Unicode | 用了 pdfLaTeX | 用 `ctexart` 或 `\usepackage{ctex}`/`xeCJK`，本 Skill 会自动选 xelatex/lualatex |
+Seen on Windows when the TeX installation lives under a path with non-ASCII
+characters (for example a Chinese working directory).  kpathsea cannot resolve
+its own `texmf.cnf` and the engine cannot start, even though `pdflatex.exe`
+exists.
 
-## E. 测试与自测
+Fixes, in order of preference:
 
-| 症状 | 判断 | 动作 |
-|---|---|---|
-| `selftest` 某条 FAIL | 那条不变量被破坏 | 失败信息里有期望与实际；先看是不是刚改的模块 |
-| `bench` 期望没满足 | 某类故障没被识别 | 看 `benchmark.md` 的 Expectations 表，对应 `catalog`/`static` 的规则 |
-| `bench` 的 `engine` 是 `pdflatex` 但没装 TeX | 用了测试替身 | `--mock-engine` 的路径；这是预期行为，`toolchain.mock_engine` 会写出来 |
-| 想用真实引擎跑 bench | 机器上装了 TeX | `latexforge bench --out DIR`（不要带 `--mock-engine`） |
+1. install TeX under an ASCII path (`C:\texlive\2026`, `/usr/local/texlive`);
+2. expose the same tree through an ASCII path (an NTFS junction or a symlink)
+   and run the binaries through that path;
+3. move the build tree to an ASCII path and keep only the sources in the
+   non-ASCII directory.
 
-## F. 已知陷阱（踩过的）
+The build tree this skill creates under `--work` is where the engine runs, so
+option 3 is enough when the TeX installation itself is ASCII.
 
-1. **补括号补在文件尾**：能过编译但吞内容。现在补在未闭合那一行，并避开行尾注释。
-2. **占位文本带 `%`**：`\title{% TODO ...}` 会把右花括号注释掉，下一遍变成 `Runaway argument`。所有注入片段禁止 `%`。
-3. **占位文本带中文**：pdfLaTeX 直接 `inputenc` 报错。所有注入片段只允许 ASCII。
-4. **不要为了拿版本号去改作者的源码**：`\listfiles` 只作为 `--listfiles` 选项插入构建副本，默认不改；交付源码与作者文件一致，`C09` 的哈希比对才有意义。
-5. **`TEXINPUTS` 递归搜索**：模板把 `.sty` 放在子目录时必需；否则 `File not found` 明明文件就在工程里。
-6. **`pdflatex` 必须在主文件所在目录跑**：`paper/main.tex` 从 build 根跑会找不到文件，`\input` 也会错。
-7. **日志折行**：不设 `max_print_line=1000`，错误信息会被 79 列切断，解析出来是半句。
-8. **`-file-line-error` 与经典格式重复计数**：同一条错误会以 `file:line:` 和 `! ...` 出现两次，解析器必须去重。
+### `latexmk` fails but `pdflatex` works
+
+`latexmk` is a Perl script on most distributions.  If Perl is missing or the
+wrapper cannot find its script, drive the engine directly:
+
+```bash
+python3 "$SKILL/scripts/texwright.py" build --input /input/case.json \
+  --out /app/output --no-latexmk
+```
+
+The fallback runs the engine pass by pass, calls BibTeX/Biber between passes and
+stops when the log stops asking for a rerun.
+
+## Missing packages and classes
+
+`! LaTeX Error: File 'booktabs.sty' not found.` — three cases:
+
+1. **The file exists in the project but not next to the main file.**  The skill
+   copies it (`copy_local_package`).  If you are doing this by hand:
+   `cp styles/journal.cls .` and rerun.
+2. **A maintained replacement exists.**  The skill substitutes `subfigure` →
+   `subcaption`, `epsfig` → `graphicx`, `times` → `mathptmx`, `caption2` →
+   `caption`.  The substitution is recorded in `changes[]`.
+3. **The package is genuinely not installed.**  Recorded as a gap with an
+   install hint.  Install and rerun:
+
+   ```bash
+   tlmgr install booktabs caption siunitx   # TeX Live
+   # or, without a working tlmgr, unpack the package archive into texmf-dist
+   ```
+
+   In an offline image, look for a local `texmf` tree or a `.sty` in the
+   project before concluding the case is unsolvable.
+
+`! LaTeX Error: Unknown option 'utf8x' for package 'inputenc'.` — the installed
+version does not define the option; the skill removes just that option and keeps
+the rest of the list.
+
+## Compilation
+
+### It keeps failing on the same error
+
+The repair is applied once per signature.  If the second compile returns the
+same error, the skill stops instead of looping and reports the error as
+unresolved (status `partial`).  Two common reasons:
+
+* the fix needs a semantic decision (which cell to drop, which label to rename);
+* the error is a cascade reported at a line far from the cause — read
+  `diagnosis.root_causes`, not the last log line.
+
+### `Extra alignment tab has been changed to \cr`
+
+A row has more `&` than the preamble declares columns.  This is not repaired:
+which cell belongs elsewhere is an editorial decision.  The report quotes the
+row and the declared column spec; fix it in `main.tex` and rerun.
+
+### Overfull boxes
+
+Reported, never hidden.  `\resizebox`, `\small` and negative `\hspace` make the
+warning disappear while making the table unreadable.  Prefer `tabularx`,
+`siunitx` `S` columns, or a deliberate `\multicolumn`.
+
+### Compile timeout
+
+Default 180 s per pass.  A pathological document (infinite macro recursion,
+`\loop` without exit) hits the timeout; the partial log is kept and the status
+says `timed out`.  Raise `--timeout` only when the document is known to be
+slow, not to paper over a hang.
+
+## Inputs and contracts
+
+### The case has no `.tex` file
+
+Compose mode.  Markdown headings become sections, pipe tables and CSV files
+become booktabs tables, `.bib` becomes `\bibliography`.  Every block is
+preceded by `% src: file:line`.  If the materials have no prose at all the
+status is `partial` and the gap says so; a compilable skeleton is still
+delivered.
+
+### A declared material is missing
+
+`input.missing_declared` lists it and a gap is recorded.  The run continues with
+what is present — a missing file is not a reason to deliver nothing.
+
+### `output_contract.missing` is not empty
+
+The case asked for a field name the skill could not route to a real artefact.
+Read `output_contract.routes` to see what was tried.  Add a route in
+`evidence.route_contract` only when a real artefact exists; do not fill the
+field with prose.
+
+### `verify` fails
+
+`verify` re-reads `result.json` and checks every artifact hash, the deliverable
+hash, the PDF claim and the failing checks `C01/C02/C03/C14`.  A failure means
+the directory was edited after the run or the run lied; re-run `build` rather
+than editing the JSON.
+
+## Invocation
+
+### `can't open file .../texwright.py`
+
+The skill is installed at `/skills/weekly-skill`; use the absolute path:
+
+```bash
+SKILL=/skills/weekly-skill
+python3 "$SKILL/scripts/texwright.py" build --input /input/case.json --out /app/output
+```
+
+If the path differs, locate it:
+
+```bash
+SKILL=$(dirname "$(find /skills /app -maxdepth 4 -name SKILL.md 2>/dev/null | head -1)")
+```
+
+### Exit codes
+
+`0` ok · `3` partial (read `status_reasons`) · `2` failed · `4` verification or
+selftest failure · `5` usage · `1` internal bug.  An agent can branch on these
+without parsing prose.
+
+### The input is a directory or a single file
+
+`--input` accepts `case.json`, a directory (with or without `case.json`) or one
+`.tex` file.  Relative paths inside `case.json` are resolved against the case
+directory.

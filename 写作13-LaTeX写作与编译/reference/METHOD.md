@@ -1,85 +1,146 @@
-# 方法说明：四个问题怎么变成可执行的判据
+# Method
 
-题面的四个问题（编译得通 / 改得对 / 交得可用 / 复现得了）在这里各对应一组机械判据，
-以及一组"不满足时怎么记录"的约定。
+This document explains why the pipeline is shaped the way it is.  The short
+version: **compute what TeX would fail on, compile for real, group symptoms into
+root causes, repair only what is proved, then re-read the delivered files.**
 
-## 1. 编译得通
+## 1. Two modes, one contract
 
-| 判据 | 实现 | 失败时 |
+| mode | trigger | what happens |
 |---|---|---|
-| 能选到引擎 | `engine.probe/choose_engine`：`latexmk`→`pdflatex`→`xelatex`→`lualatex`→`tectonic`；`fontspec`/`ctex` 工程改走 Unicode 引擎 | `status: partial`，理由写明"没有引擎" |
-| 编译命令正确 | 在 `work/build` 的副本里跑；`-interaction=nonstopmode -file-line-error -recorder`；`max_print_line=1000` 保证日志不被折行 | 命令写进 `build.command` 供复现 |
-| 多遍收敛 | 每遍解析日志；`rc=0` 且无 `Rerun` 且无未解析引用即停；上限 `max_passes`（默认 4） | 把"仍有 rerun"写进 `C08`（`warn`） |
-| 报错能定位到文件行号 | 解析 `file:line:` 前缀与经典 `l.N`；未标行号的错误按"当前文件"归属 | 无法定位的条目 `line: 0`，并在 `evidence` 里保留原日志片段 |
-| 不停在第一条错误 | 静态预检全量列出；日志全量解析；`summarize_errors` 归并根因并保留级联 | 根因表 + 级联计数写进报告 |
+| `repair` | the case contains a `.tex` file with `\documentclass` | the project is copied to a build tree, preflighted, compiled, repaired, recompiled |
+| `compose` | no document root, but materials exist | Markdown / CSV / `.bib` are structured into `main.tex` with `% src: file:line` per block, then compiled like any project |
 
-**"不是停在第一条错误上"的具体含义**：一次运行至少给出三类信息 ——
-静态预检的全部条目、TeX 日志的全部错误（含级联）、每条错误的根因分类与建议动作。
+Both modes write the same `result.json` contract, so the consumer does not need
+to know which path produced the deliverable.
 
-## 2. 改得对
+## 2. The round
 
-四个子问题各有一条判据：
+```
+scan project ──► static preflight ──► plan (round 1 only)
+      │                                    │
+      ▼                                    ▼
+   compile ──► parse full log ──► errors? ──► group root causes ──► plan
+      │                                                     │
+      └────────────── converged? ◄──────────────────────────┘
+```
 
-* **公式符号与编号**：`C04` 用 `.aux` 里的 `\newlabel` 核对 `\eqref` 目标；
-  静态层统计编号公式环境数与 `\eqref` 数量，不匹配时给 `LF220` 级别的提示。
-* **表格数值与列宽**：`C05` 核对每行 `&` 数与列格式声明；`C06` 估算表宽与版心
-  （按 `\textwidth` 基准表：article 10/11/12pt = 345/360/390pt，IEEEtran 516pt 等），
-  并用日志里的 `Overfull \hbox` 交叉验证 —— **估计超宽只报 warn，日志超宽才判 fail**。
-* **交叉引用与参考文献**：`C02` 核对 `\ref`→`.aux` 标签；`C03` 核对 `\cite`→`.bib`/`.bbl` 键；
-  `LF209/LF210/LF140` 在编译前就能发现一半。
-* **版式与模板必填项**：`C07` 按文档类查必填项（article/report/ctexart/revtex/acmart/IEEEtran/elsarticle…），
-  缺失时插 ASCII TODO 占位并记缺口，**不编造内容**。
+Stopping rule: `rc == 0`, no non-cascade error, and the log asks for no rerun.
+A repair is applied at most once per signature, so a wrong repair cannot spin
+forever; every round re-scans the patched tree, so a fix that silently failed to
+apply is visible instead of being counted as a success.
 
-改动本身的可核验性：
+## 3. Static preflight
 
-* 每处改动记 `action / file / line / confidence / reason / before / after / applied`；
-* `changes.diff` 是 unified diff，可 `git apply` 反向回滚；
-* `C09` 要求交付的 `.tex` 与被编译的 `.tex` 哈希一致 —— 改了没重编会被抓出来。
+The engine only reports the first error, then often dies with `Emergency stop`
+which says nothing about the cause.  The scanner therefore builds a structural
+model first:
 
-## 3. 交得可用
+| fact | how it is computed | why it matters |
+|---|---|---|
+| brace balance | character scan with a stack, skipping comments, `\verb`, verbatim environments | a missing `}` surfaces 40 lines later as `Runaway argument` |
+| environment pairing | `\begin` / `\end` stack | an unclosed `table` swallows the rest of the document |
+| math state | `$`, `$$`, `\(`, `\[`, math environments, escaped `\$` | `x_1` outside math is `Missing $ inserted`; the same text inside `$...$` is fine |
+| table shape | column count from the preamble (`*{n}{}`, `p{}`, `X` included) vs `&` count per row, with `\multicolumn` accounted for | `Extra alignment tab` is reported at the row, not at the table |
+| labels / refs / cites | regexes over comment-stripped text with line offsets | dangling `\ref` and unknown `\cite` are warnings that become `??` in the PDF |
+| graphics / includes | path resolution against the project root and the including file | a missing figure or `\input` is a hard error |
+| packages vs commands | a command→provider table (`\toprule`→booktabs, `\cref`→cleveref, …) | "forgot the package" is the single most common undefined control sequence |
+| template fields | `\maketitle` with no `\title`/`\author` | the PDF renders an empty title block |
+| encoding | non-ASCII characters, CJK ranges | pdfLaTeX cannot set CJK; the fix is a Unicode engine, not a character hack |
 
-* 交付物是源码：`main.tex` + 子文件 + `.bib` + 模板文件，保持相对结构（`paper/main.tex` 仍是 `paper/main.tex`）。
-* `build/` 只放证据（`.log`、stdout、`.aux`），不混进交付源码。
-* `C10` 要求每条结论有证据：finding 带 `file:line`，fix 带 before/after。
-* `verify` 会重扫交付源码，因此"改完之后的状态"是它检查的对象，而不是"运行过程中的状态"。
+Findings carry `code` (`LF1xx` document, `LF2xx` structure), severity, `file`,
+`line`, a one-sentence root cause, and a `fix` only when the repair is
+mechanically provable.
 
-## 4. 复现得了
+## 4. Log reading
 
-记录项（`result.json.build` / `.toolchain` / `.reproduce`）：
+* Both message shapes are understood: `main.tex:42: LaTeX Error: ...` (from
+  `-file-line-error`) and the classic `! ...` followed by `l.N`.
+* The file a message belongs to is resolved from the open-file stack that TeX
+  prints as `(file.tex` / `)`.
+* `-file-line-error` duplicates the classic pair; identical neighbours are
+  deduplicated.
+* `Emergency stop`, `Fatal error occurred`, `no output PDF file produced` are
+  marked `cascade` and never treated as a cause.
+* Package versions come from `Package: <name> <date> <version>` lines, not from
+  editing the author's source with `\listfiles` (that would make the delivered
+  file differ from the compiled one).
 
-| 项 | 来源 |
+## 5. Repair policy
+
+Three confidence classes decide what may be edited:
+
+| class | examples | action |
+|---|---|---|
+| structural, proved | unclosed brace, missing package for a used command, class file present in a subdirectory, option the installed package does not define | edit, record before/after |
+| probabilistic but bounded | wrapping a simple `x_1` token in `$...$`, TODO placeholder for a required template field | edit, mark `risk: medium`, record a gap for the author |
+| semantic | duplicate label meaning, a table row with the wrong number of cells, a metric that contradicts the text | **never** edit; report with location |
+
+Repairs that hide the problem (`\resizebox` to mask an overfull table, deleting
+a `\ref` to silence a warning, merging cells to fix a column count) are not
+implemented on purpose.  They turn a visible defect into an invisible one.
+
+## 6. The checks
+
+`C01–C14` are machine-decidable and run after the deliverables are staged:
+
+| id | question |
 |---|---|
-| 引擎与路径 | `engine.probe()` |
-| TeX 版本与发行版 | 日志首行 `This is pdfTeX, Version ... (TeX Live 2023)` |
-| 宏包版本 | 从日志的 `Package: name date version` 行读取；`--listfiles` 可额外在**构建副本**插入 `\listfiles`（默认关闭，交付源码不被改动） |
-| 字体 | 日志 `Font ... not loadable` / `Font shape ... undefined` 与 `.fls` 记录的文件清单 |
-| 编译命令 | `build.command`（argv 数组，不是拼好的字符串） |
-| 遍数 | `build.passes` 每遍的返回码、耗时、页数、日志字节数 |
-| 环境变量 | `max_print_line=1000`、`SOURCE_DATE_EPOCH`、`TEXMFVAR` 指向可写缓存 |
-| 产物指纹 | `build.pdf_sha256`、`C09` 的源码 sha256 |
+| C01 | is the delivered main file a complete LaTeX document? |
+| C02 | is the delivered source byte-identical to the compiled source? |
+| C03 | did the engine exit 0 and produce a PDF? |
+| C04 | does the PDF have at least one page and a valid header? |
+| C05 | does the final log have no non-cascade error? |
+| C06 | are all `\ref` / `\cite` resolved in the final log? |
+| C07 | are labels unique and references resolvable? |
+| C08 | does every table row match its column preamble? |
+| C09 | does every citation key exist in the bibliography? |
+| C10 | are there script characters outside math mode? |
+| C11 | are `\title` / `\author` present when `\maketitle` is used? |
+| C12 | does every finding name a file and line? |
+| C13 | are engine, command and pass count recorded? |
+| C14 | does every artifact listed in `result.json` exist? |
 
-`SOURCE_DATE_EPOCH` + `FORCE_SOURCE_DATE` 让 PDF 里的时间戳固定，便于比较两次构建是否一致。
+A check that cannot be evaluated (no engine, no bibliography) returns `skip`
+with a reason; it is never turned into `pass`.
 
-## 5. 不做什么（边界）
+## 7. Status semantics
 
-| 不做 | 原因 |
+| status | meaning |
 |---|---|
-| 自动包 `$...$` 修 `Missing $` | 数学边界无法机械判定，包错会把正文变成公式 |
-| 自动合并/拆分表格单元格 | 会改变语义；只报告列数不匹配 |
-| 删掉 `\ref`/`\cite` 消警告 | 让日志干净、内容变错 |
-| `\resizebox`/`\small` 掩盖超宽 | 题目明确说"避免溢出裁切和靠缩放掩盖" |
-| 编造作者/标题/摘要 | 占位 + 缺口，交作者确认 |
-| 无引擎时生成 PDF | 会让人以为排版成功 |
-| 改写学术论断 | 只搬运材料里的句子，并标 `% src:` |
+| `ok` | compiled, PDF present, no non-cascade error, no unresolved ref/cite, no error-level finding, checks pass or skip |
+| `partial` | an honest deliverable exists but one of the conditions above failed; `status_reasons` lists which |
+| `failed` | no deliverable source at all |
 
-## 6. 与基础 Agent 的差别在哪
+`partial` is never a euphemism for "did not try": it always ships the source,
+the diagnosis, the checks and the gap list.
 
-基础 Agent 也能跑 `pdflatex` 然后读第一条错误。本 Skill 多出的是：
+## 8. Contract routing
 
-1. **编译前的错误清单**（LF2xx）—— 不跑 TeX 就有 file:line 与根因；
-2. **根因归并** —— 30 条症状收敛成 1 条原因，避免 zig-zag 修复；
-3. **修复分级** —— 只自动做可证明的改动，其余写成带证据的待确认项；
-4. **闭合复核** —— 改完必须重编，`C09`/`verify` 抓住"改了没重编"和"报告与产物不一致"；
-5. **缺口有名字** —— 缺包/缺字体/缺图/缺字段各有一条带处置建议的记录，而不是一句"编译失败"。
+The case declares `output_contract.fields`.  Each name is routed by keyword to a
+real artefact:
 
-这五条都可以被独立复核：`selftest` 33 条不变量 + `bench` 8 个坏工程 + `verify` 的 V01–V09。
+| keyword in field name | value |
+|---|---|
+| manuscript, latex, tex, source_tex, main_tex | `deliverable.main_file` |
+| pdf, compiled | `main.pdf` |
+| report, diagnos, error, explain | `compile_report.md` |
+| change, diff, fix, edit | `changes[]` |
+| bib, reference, citation | `.bib` files |
+| check, verif, quality | checks summary |
+| gap, uncertainty, limitation, risk | gaps |
+| reproduc, version, command, pass | `reproduce` block |
+| figure, table, equation | inventory of floats |
+| status, summary, result | status object |
+| template, class, style | document class record |
+
+Unroutable names are written as `null` and listed in `output_contract.missing`.
+No field is ever filled with plausible prose.
+
+## 9. Why a naive loop is not enough
+
+The baseline in `bench` runs the engine once on the same input.  It compiles
+3 of 10 fault fixtures.  The difference is not typesetting quality; it is that a
+single pass (a) stops at the first error, (b) has no model of the document to
+know where a brace really opened, and (c) cannot tell a cascade from a cause.
+The round above is what turns those three failures into one reproducible run.

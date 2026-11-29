@@ -1,5 +1,0 @@
-stage,id,category,file,line,root_cause,message,evidence
-static,LF201,brace,main.tex,16,第 16 行附近有一个 左 花括号没有闭合,花括号不配平：文件结束时深度为 +1,is consistent across seeds and we consider \textbf{the result stable.
-static,LF218,unicode,main.tex,45,pdfLaTeX 在缺少 inputenc/fontenc 或该字形时无法排版,源文件含非 ASCII 字符 'µ'（U+00B5）,"The gap in Figure~\ref{fig:loss} is 3.5 µm wide, which matches the ablation in"
-static,LF212,graphics,main.tex,50,图片文件缺失，编译会在该行中断,\includegraphics{figures/loss-curve.png} 的图片不存在,
-tex,LF101,missing_package,main.tex,5,宏包未安装，或宏包名拼错（大小写敏感）,LaTeX Error: File `shortcuts.sty' not found.,

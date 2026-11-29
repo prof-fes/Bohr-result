@@ -1,5 +1,0 @@
-n,action,file,line,confidence,reason,applied,before,after
-1,balance_braces,main.tex,16,high,第 16 行有个花括号没闭合，已在行尾补上（不是补在文件尾）,True,is consistent across seeds and we consider \textbf{the result stable.,is consistent across seeds and we consider \textbf{the result stable.}
-2,map_unicode,main.tex,45,high,pdfLaTeX 字体编码无法排版这些字符，已换成等价 LaTeX 写法,True,µ,$\mu$
-3,placeholder_graphic,main.tex,50,high,图片缺失；生成带标注的占位图并记为 gap（不是原图）,True,(缺图),figures/loss-curve.png
-4,locate_package,main.tex,5,high,文件在工程子目录里，TeX 搜索路径找不到；已复制到主目录,True,styles/shortcuts.sty,shortcuts.sty
