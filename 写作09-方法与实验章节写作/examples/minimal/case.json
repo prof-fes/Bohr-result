@@ -1,7 +1,7 @@
 {
   "case_id": "example-toyseg",
   "task": "根据 config/log/notes 写出方法与实验章节，中文，不超过 1200 字。",
-  "inputs": ["configs/seg.json", "logs/train.log", "notes/procedure.md"],
+  "inputs": ["configs/seg.json", "logs/train.txt", "notes/procedure.md"],
   "output_contract": {
     "fields": ["methods_section", "parameter_table", "dataset_split",
                "reproducibility", "limitations", "open_questions"]

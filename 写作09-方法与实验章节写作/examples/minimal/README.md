@@ -10,7 +10,7 @@
 case.json            声明材料与输出契约（methods_section / parameter_table / dataset_split /
                      reproducibility / limitations / open_questions）
 configs/seg.json     JSON 配置：模型维度、优化器、批大小、轮数、数据名与比例
-logs/train.log       训练日志：命令、版本、GPU、commit、样本数、Namespace、test mIoU
+logs/train.txt       训练日志（纯文本）：命令、版本、GPU、commit、样本数、Namespace、test mIoU
 notes/procedure.md   作者写的三步流程 + 划分方式
 ```
 

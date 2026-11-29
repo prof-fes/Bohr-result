@@ -1,0 +1,11 @@
+2025-08-01 09:00:00 INFO Running command: python train_seg.py --config configs/seg.json --output ckpt/
+2025-08-01 09:00:01 INFO torch 2.3.0, numpy 1.26.4
+2025-08-01 09:00:01 INFO CUDA Version: 12.3, GPU: 1x NVIDIA V100 32GB
+2025-08-01 09:00:01 INFO ubuntu 20.04, Python 3.10.14, commit c0ffee1
+2025-08-01 09:00:07 INFO dataset ToyMasks v0.3 total 1400 samples
+2025-08-01 09:00:07 INFO Loaded 980 training samples
+2025-08-01 09:00:07 INFO val size = 210
+2025-08-01 09:00:07 INFO test size = 210
+2025-08-01 09:00:08 INFO Namespace(lr=0.001, batch_size=16, epochs=6, seed=123)
+2025-08-01 09:30:00 INFO epoch 6/6 loss=0.331
+2025-08-01 09:31:00 INFO test miou = 0.712, dice = 0.803

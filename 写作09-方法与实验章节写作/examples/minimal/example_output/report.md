@@ -28,5 +28,5 @@
 
 ## 来源
 - `configs\seg.json` (config, 9 lines)
-- `logs\train.log` (log, 12 lines)
+- `logs\train.txt` (log, 12 lines)
 - `notes\procedure.md` (notes, 10 lines)

@@ -146,23 +146,23 @@
       "kind": "composed",
       "bold": "",
       "evidence": [
-        "logs\\train.log:9",
-        "logs\\train.log:9",
-        "logs\\train.log:9",
+        "logs\\train.txt:9",
+        "logs\\train.txt:9",
+        "logs\\train.txt:9",
         "configs\\seg.json:5"
       ],
       "numbers": [
         {
           "value": "0.001",
-          "source": "logs\\train.log:9"
+          "source": "logs\\train.txt:9"
         },
         {
           "value": "16",
-          "source": "logs\\train.log:9"
+          "source": "logs\\train.txt:9"
         },
         {
           "value": "6",
-          "source": "logs\\train.log:9"
+          "source": "logs\\train.txt:9"
         },
         {
           "value": "128",
@@ -179,16 +179,16 @@
       "kind": "composed",
       "bold": "",
       "evidence": [
-        "logs\\train.log:3"
+        "logs\\train.txt:3"
       ],
       "numbers": [
         {
           "value": "32",
-          "source": "logs\\train.log:3"
+          "source": "logs\\train.txt:3"
         },
         {
           "value": "1",
-          "source": "logs\\train.log:3"
+          "source": "logs\\train.txt:3"
         },
         {
           "value": "3.10.14",
@@ -209,17 +209,17 @@
       "kind": "composed",
       "bold": "",
       "evidence": [
-        "logs\\train.log:2",
-        "logs\\train.log:2"
+        "logs\\train.txt:2",
+        "logs\\train.txt:2"
       ],
       "numbers": [
         {
           "value": "2.3.0",
-          "source": "logs\\train.log:2"
+          "source": "logs\\train.txt:2"
         },
         {
           "value": "1.26.4",
-          "source": "logs\\train.log:2"
+          "source": "logs\\train.txt:2"
         }
       ],
       "gap_refs": [],
@@ -299,12 +299,12 @@
       "kind": "composed",
       "bold": "",
       "evidence": [
-        "logs\\train.log:9"
+        "logs\\train.txt:9"
       ],
       "numbers": [
         {
           "value": "123",
-          "source": "logs\\train.log:9"
+          "source": "logs\\train.txt:9"
         }
       ],
       "gap_refs": [],
@@ -335,7 +335,7 @@
       "kind": "lead_in",
       "bold": "",
       "evidence": [
-        "logs\\train.log:1"
+        "logs\\train.txt:1"
       ],
       "numbers": [],
       "gap_refs": [],
@@ -348,7 +348,7 @@
       "kind": "code",
       "bold": "",
       "evidence": [
-        "logs\\train.log:1"
+        "logs\\train.txt:1"
       ],
       "numbers": [],
       "gap_refs": [],
@@ -430,7 +430,7 @@
       "kind": "bullet",
       "bold": "单卡设置",
       "evidence": [
-        "logs\\train.log:3"
+        "logs\\train.txt:3"
       ],
       "numbers": [],
       "gap_refs": [],

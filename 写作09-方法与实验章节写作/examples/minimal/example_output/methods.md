@@ -28,11 +28,11 @@
 
 | 编号 | 参数 | 取值 | 单位 | 作用对象 | 来源 |
 |---|---|---|---|---|---|
-| P01 | 学习率 | 0.001 |  | optimization | logs\train.log:9 |
-| P02 | 批大小 | 16 | 样本/步 | optimization | logs\train.log:9 |
-| P03 | 训练轮数 | 6 | epoch | training | logs\train.log:9 |
+| P01 | 学习率 | 0.001 |  | optimization | logs\train.txt:9 |
+| P02 | 批大小 | 16 | 样本/步 | optimization | logs\train.txt:9 |
+| P03 | 训练轮数 | 6 | epoch | training | logs\train.txt:9 |
 | P04 | 权重衰减 | 0.05 |  | optimization | configs\seg.json:4 |
-| P05 | 随机种子 | 123 |  | environment | logs\train.log:9 |
+| P05 | 随机种子 | 123 |  | environment | logs\train.txt:9 |
 | P06 | 最大长度 | 128 | token | data | configs\seg.json:5 |
 | P07 | 隐藏层维度 | 64 | 维 | model | configs\seg.json:3 |
 | P08 | 层数 | 2 | 层 | model | configs\seg.json:3 |
@@ -77,13 +77,13 @@ python train_seg.py --config configs/seg.json --output ckpt/
 
 | 项目 | 状态 | 取值/说明 | 来源 |
 |---|---|---|---|
-| 代码版本 / commit | 具备 | commit c0ffee1 | logs\train.log:4 |
-| 运行环境（OS/Python/GPU/CUDA） | 具备 | Ubuntu 20.04，Python 3.10.14，CUDA 12.3，NVIDIA V100 | logs\train.log:3 |
-| 框架与依赖版本 | 具备 | torch 2.3.0, numpy 1.26.4 | logs\train.log:2 |
+| 代码版本 / commit | 具备 | commit c0ffee1 | logs\train.txt:4 |
+| 运行环境（OS/Python/GPU/CUDA） | 具备 | Ubuntu 20.04，Python 3.10.14，CUDA 12.3，NVIDIA V100 | logs\train.txt:3 |
+| 框架与依赖版本 | 具备 | torch 2.3.0, numpy 1.26.4 | logs\train.txt:2 |
 | 数据集名称与版本 | 具备 | ToyMasks v0.3 | configs\seg.json:6 |
 | 划分方式与随机性 | 具备 | 数据按 7:1.5:1.5 随机划分 | notes\procedure.md:9 |
-| 随机种子 | 具备 | 123 | logs\train.log:9 |
-| 训练命令 | 具备 | python train_seg.py --config configs/seg.json --output ckpt/ | logs\train.log:1 |
+| 随机种子 | 具备 | 123 | logs\train.txt:9 |
+| 训练命令 | 具备 | python train_seg.py --config configs/seg.json --output ckpt/ | logs\train.txt:1 |
 | 评测命令 | 缺失 |  |  |
 | 重复次数与统计量 | 具备 | 3 次 | notes\procedure.md:7 |
 | 评价指标定义 | 缺失 |  |  |

@@ -1,9 +1,9 @@
 id,name,raw_name,value,unit,target,source,confidence
-P01,学习率,lr,0.001,,optimization,logs\train.log:9,high
-P02,批大小,batch_size,16,样本/步,optimization,logs\train.log:9,high
-P03,训练轮数,epochs,6,epoch,training,logs\train.log:9,high
+P01,学习率,lr,0.001,,optimization,logs\train.txt:9,high
+P02,批大小,batch_size,16,样本/步,optimization,logs\train.txt:9,high
+P03,训练轮数,epochs,6,epoch,training,logs\train.txt:9,high
 P04,权重衰减,weight_decay,0.05,,optimization,configs\seg.json:4,high
-P05,随机种子,seed,123,,environment,logs\train.log:9,high
+P05,随机种子,seed,123,,environment,logs\train.txt:9,high
 P06,最大长度,max_length,128,token,data,configs\seg.json:5,high
 P07,隐藏层维度,hidden_size,64,维,model,configs\seg.json:3,high
 P08,层数,num_layers,2,层,model,configs\seg.json:3,high
